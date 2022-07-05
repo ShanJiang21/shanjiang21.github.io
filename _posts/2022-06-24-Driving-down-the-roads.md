@@ -1,8 +1,17 @@
-Last Days in Shanghai
+---
+title:
+subtitle: Jump into my finale episode @SH
+author: "Shan J."
+header-img: "img/LIF.png"
+date: 2022-06-24 17:37:24.000000000 +08:00
+layout: post
+categories:
+ - Side notes for work
+ - Workaholic culture
+ - Collect myself
+---
 
-Collect myself
-
-
+Memos on my last few days in Shanghai City.
 
 #### 2022-05-04
 
@@ -30,9 +39,9 @@ When writing the PRDs, using `staffpower` instead of `manpower`  is usually a le
 
 May the health be with you.
 
-突如其来的，但也是意料之中的，送走了之前一起工作的同事。
+突如其来的，但也是意料之中的，送走了之前一起工作的老同事。
 
-愿：*星火遥相致意，各自发光*。
+愿：**星火遥相致意，各自发光**。
 
 #### 2022-05-22
 
@@ -56,9 +65,7 @@ May the health be with you.
 
 翻了一下桌上的日历，3.11.2022 到今天已经过去了整整三个月的时间。
 
-真实客观，价值中立，一直以来被认为是新闻人的原则，但是故事叙述
-
-Fame and Obscurity
+真实客观，价值中立，一直以来被认为是新闻人的原则，但是故事叙述体却不是，需要投入感情，投射立场，或许这种story-like articles才是我真正喜欢的东西吧，多一点点人情味，少一些些伪客观。
 
 If staying here as a known quantity, life will still go and even become worse as people take over.
 
@@ -74,7 +81,7 @@ Tech companies are cultivating its employees with cultural attraction. Uniformit
 
 I would say after the diclosure report of how crazy it is of the E-commerce department in TikTok by Wall Street Journal, my current employer is being red flagged for its toxic culture.
 
-The ugly side about silicon valley or chinese counterpart is obvious day after day.
+The ugly side about silicon valley or Chinese counterpart is obvious day after day.
 
 > We are entering a new era: the end of ambitions, and where a job might just be a job.
 
@@ -82,9 +89,6 @@ The ugly side about silicon valley or chinese counterpart is obvious day after d
 
 偶然读到于娟在十年前的病隙日记，心中多了些许感慨。
 
-code smells:
-
-gargantuan = enormous
 
 #### 2022-06-16
 
@@ -93,8 +97,6 @@ Shanghai is having a convalescence slowly but surely.
 #### 2022-06-19
 
 生气时迁怒于别人真的是dizziness，可能还是对于自己反思的不够吧。
-
-父母谈到的同居问题，所谓的合租问题，其实可能大多数都是出自于他们对于我的担心，设身处地地想想，这种念叨何尝不是一种关心呢？不知道父亲节的晚上小左会和姐姐讨论什么，但是作为从小到大在父母身边长大的孩子，其实没有经过真正的告别的。
 
 对自己爱的人要更加感激。
 
@@ -106,13 +108,12 @@ I will soon become a fish-out-of-water immigrant, just wait and see.
 
 I should not have blinded myself with the conflicts,  on the post-modern educated girl being raised by the pre-modern Buddhist.
 
-Apartment hunting is exhausting
+Apartment hunting is exhausting.
 
 #### 2022-06-20
 
 A milling crowd.
 Milling: moving around in a confused mass.
-
 
 
 #### 2022-06-27
@@ -129,13 +130,9 @@ Milling: moving around in a confused mass.
 * 21年8月 一年多的北京生涯结束  -> 来到服务端上海分部 漕宝路安营扎寨
 * 22年7月 上海浦东 -> 蕉风椰雨之地 至此将息
 
-#### 2022-06-28
+---
 
-
-
-
-
-
+Simple Notes:
 1. herculean = 大力神
 2. dud = 哑弹
 3. notched up = attain
@@ -145,3 +142,5 @@ Milling: moving around in a confused mass.
 7. goof-off 摸鱼
 8. Muppets 布偶
 9. blunders. 严重失误
+10. code smells: result of poor or misguided programming.
+11. Scope creep: a failure in project management

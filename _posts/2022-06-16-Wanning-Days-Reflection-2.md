@@ -3,7 +3,7 @@ title: Archived ByteDance Life 2 — Workaholic Culture
 subtitle: 字节生活存档小记2 - 早C晚A文化
 author: "Shan J."
 header-img: "img/Dayan-Green-Field.jpeg"
-date: 2022-06-21 17:37:24.000000000 +08:00
+date: 2022-06-16 17:37:24.000000000 +08:00
 layout: post
 categories:
  - Side notes for work
