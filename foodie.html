@@ -1,0 +1,155 @@
+---
+title: Foodie
+layout: default
+description: Meals worth remembering.
+permalink: /foodie/
+---
+
+{% assign meals = site.data.foodie | sort: 'date' | reverse %}
+
+<style>
+  .foodie {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 62px 28px 30px;
+  }
+  .foodie-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    align-items: end;
+    gap: 64px;
+    padding: 22px 0 76px;
+  }
+  .foodie .display { font-size: clamp(3rem, 7vw, 5.8rem); }
+  .foodie-header__intro { max-width: 580px; margin: 26px 0 0; }
+  .foodie-header__note { margin: 0; color: var(--muted); font-size: 0.94rem; }
+  .meal { padding: 34px 0 80px; }
+  .meal__head {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    gap: 22px;
+    align-items: start;
+    margin-bottom: 22px;
+  }
+  .meal__index,
+  .meal__meta {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .meal__title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4.8vw, 4rem);
+    font-weight: 560;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .meal__place {
+    display: block;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .meal__note { max-width: 650px; margin: 0 0 18px 94px; color: var(--muted); }
+  .meal__labels { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 38px 94px; }
+  .meal__label {
+    padding: 0;
+    color: var(--muted);
+    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meal__label + .meal__label::before { content: "·"; padding: 0 0.65rem; color: var(--line); }
+  .meal__gallery {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    gap: 30px;
+    margin-left: 94px;
+  }
+  .meal__photo { margin: 0; min-width: 0; }
+  .meal__photo:nth-child(odd) { grid-column: span 5; }
+  .meal__photo:nth-child(even) { grid-column: span 7; }
+  .meal__photo picture,
+  .meal__photo img { display: block; width: 100%; }
+  .meal__photo picture { background: transparent; }
+  .meal__photo img { height: auto; object-fit: contain; }
+  .meal__photo figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0 0;
+    color: var(--muted);
+    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 760px) {
+    .foodie { padding: 38px 20px 10px; }
+    .foodie-header { grid-template-columns: 1fr; gap: 22px; padding: 24px 0 48px; }
+    .meal__head { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; }
+    .meal__meta { grid-column: 2; }
+    .meal__note,
+    .meal__labels,
+    .meal__gallery { margin-left: 58px; gap: 16px; }
+  }
+  @media (max-width: 520px) {
+    .meal__head { grid-template-columns: 1fr; }
+    .meal__index,
+    .meal__meta { grid-column: 1; }
+    .meal__note,
+    .meal__labels,
+    .meal__gallery { margin-left: 0; }
+    .meal__gallery { grid-template-columns: 1fr; gap: 34px; }
+    .meal__photo:nth-child(odd),
+    .meal__photo:nth-child(even) { grid-column: 1; }
+  }
+</style>
+
+<div class="foodie">
+  <header class="foodie-header">
+    <div>
+      <p class="eyebrow">Foodie</p>
+      <h1 class="display">Meals worth<br>remembering.</h1>
+      <p class="lede foodie-header__intro">Not reviews. Just what was on the table, where I found it, and what I wanted to keep.</p>
+    </div>
+    <p class="foodie-header__note">A visual food diary from ordinary lunches and meals away from home.</p>
+  </header>
+
+  {% for meal in meals %}
+  <article class="meal">
+    <header class="meal__head">
+      <p class="meal__index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
+      <div>
+        <h2 class="meal__title">{{ meal.title }}</h2>
+        <span class="meal__place">{{ meal.place }} · {{ meal.cuisine }}</span>
+      </div>
+      <p class="meal__meta">{{ meal.date | date: "%d %b %Y" }} · {{ meal.time }}</p>
+    </header>
+
+    <p class="meal__note">{{ meal.note }}</p>
+    <div class="meal__labels" aria-label="Meal labels">
+      {% for label in meal.labels %}<span class="meal__label">{{ label }}</span>{% endfor %}
+    </div>
+
+    <div class="meal__gallery">
+      {% for photo in meal.photos %}
+      <figure class="meal__photo">
+        <picture>
+          <source type="image/webp" srcset="{{ site.baseurl }}/img/foodie/{{ meal.slug }}/{{ photo.id }}-640.webp 640w, {{ site.baseurl }}/img/foodie/{{ meal.slug }}/{{ photo.id }}-1200.webp 1200w" sizes="(max-width:520px) calc(100vw - 40px), 50vw">
+          <img src="{{ site.baseurl }}/img/foodie/{{ meal.slug }}/{{ photo.id }}-1200.webp" alt="{{ photo.label }}" loading="lazy" decoding="async">
+        </picture>
+        <figcaption><span>{{ photo.label }}</span><span>{{ photo.taken_at | date: "%H:%M" }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+</div>

@@ -6,114 +6,112 @@ description: "Go through the mirror."
 multilingual: true
 ---
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
   :root {
-    --ab-red:    #c8001d;
-    --ab-blue:   #2d6a8f;
-    --ab-ink:    #1a1a1a;
-    --ab-muted:  #6b6b6b;
-    --ab-rule:   #d9d3c5;
-    --ab-paper:  #f8efe2;
-    --ab-bg:     #fff;
+    --ab-red:    var(--coral);
+    --ab-blue:   var(--blue);
+    --ab-ink:    var(--ink);
+    --ab-muted:  var(--muted);
+    --ab-rule:   var(--line);
+    --ab-paper:  var(--soft);
+    --ab-bg:     var(--bg);
   }
 
   .ab-wrap {
-    max-width: 760px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 3rem 1.5rem 5rem;
+    padding: 4.5rem 1.5rem 1.25rem;
     color: var(--ab-ink);
-    font-family: 'EB Garamond', Georgia, serif;
+    font-family: var(--sans);
   }
 
-  /* ── Cup-of-Jo style centered intro header ── */
   .ab-head {
-    text-align: center;
-    margin: 1rem 0 3rem;
+    display: grid;
+    grid-template-columns: 152px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    column-gap: 2.6rem;
+    text-align: left;
+    margin: 0 0 3.8rem;
+  }
+  .ab-head picture {
+    grid-column: 1;
+    grid-row: 1 / span 3;
   }
   .ab-head__photo {
-    width: 168px;
-    height: 168px;
-    border-radius: 50%;
+    width: 152px;
+    height: 184px;
+    border-radius: 18px;
     object-fit: cover;
     display: block;
-    margin: 0 auto 1.6rem;
-    box-shadow:
-      0 0 0 6px #fff,
-      0 0 0 7px var(--ab-rule),
-      0 12px 32px -10px rgba(30,25,20,.3);
-    filter: grayscale(15%) contrast(1.02);
+    margin: 0;
+    box-shadow: none;
+    filter: grayscale(10%) contrast(1.01);
     transition: filter 0.5s ease, transform 0.5s ease;
   }
-  .ab-head__photo:hover { filter: grayscale(0) contrast(1); transform: rotate(-1deg); }
-  /* "ABOUT THE EDITOR" — Austin Kleon style: clean humanist sans, generous tracking */
+  .ab-head__photo:hover { filter: grayscale(0) contrast(1); transform: translateY(-2px); }
   .ab-head__kicker {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 0.92rem;
-    letter-spacing: 0.18em;
+    grid-column: 2;
+    font-family: var(--sans);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ab-ink);
-    font-weight: 600;
-    margin: 0 0 0.9rem;
+    color: var(--ab-blue);
+    font-weight: 700;
+    margin: 0 0 0.7rem;
   }
   .ab-head__name {
-    font-family: 'Fraunces', serif;
-    font-size: 1.67rem;          /* 20pt */
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: 0;
-    margin: 0 0 0.8rem;
+    grid-column: 2;
+    font-family: var(--display);
+    font-size: clamp(2.7rem, 6vw, 4.4rem);
+    font-weight: 560;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    margin: 0 0 1rem;
     color: var(--ab-ink);
     font-variation-settings: "opsz" 96;
   }
-  .ab-head__name em { font-style: italic; color: var(--ab-blue); font-weight: 500; }
   .ab-head__lede {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 1.3rem;
-    line-height: 1.5;
-    color: #2a2a2a;
-    margin: 0 auto 1.6rem;
-    max-width: 32em;
+    grid-column: 2;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    letter-spacing: -0.015em;
+    color: var(--ab-muted);
+    margin: 0;
+    max-width: 36em;
   }
-  .ab-head__lede em { font-style: normal; color: var(--ab-blue); font-weight: 500; }
-  .ab-head__line {
-    width: 56px;
-    height: 1px;
-    background: var(--ab-ink);
-    margin: 1.4rem auto 0;
-  }
-
-  /* ── Language tabs (replaces the ugly native select) ── */
+  .ab-head__lede em { font-style: normal; color: var(--ab-ink); font-weight: 600; }
   .ab-tabs {
     display: inline-flex;
-    background: var(--ab-paper);
-    border-radius: 999px;
-    padding: 4px;
-    margin: 2rem 0 2.8rem;
-    border: 1px solid var(--ab-rule);
+    gap: 1.35rem;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    margin: 0 0 3rem 194px;
+    border: 0;
     position: relative;
   }
   .ab-tab {
     appearance: none;
     background: transparent;
     border: 0;
+    border-bottom: 1px solid transparent;
     cursor: pointer;
-    padding: 0.55rem 1.4rem;
-    font-family: 'Fraunces', serif;
-    font-size: 0.95rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
+    padding: 0 0 0.3rem;
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
     color: var(--ab-muted);
-    border-radius: 999px;
-    transition: color 0.2s ease, background 0.2s ease;
+    border-radius: 0;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
   .ab-tab.is-active {
-    background: var(--ab-ink);
-    color: #fff;
+    background: transparent;
+    color: var(--ab-ink);
+    border-bottom-color: var(--ab-ink);
   }
   .ab-tab:hover:not(.is-active) { color: var(--ab-ink); }
 
@@ -121,7 +119,7 @@ multilingual: true
   .sel-lang { display: none !important; }
 
   /* ── Markdown content (flat editorial) ── */
-  .post-container { text-align: left; }
+  .post-container { width: calc(100% - 194px); max-width: 706px; margin-left: 194px; text-align: left; }
   .post-container h4,
   .post-container h5 {
     /* CJK fallback ensures Chinese headings render in a serif companion
@@ -147,27 +145,94 @@ multilingual: true
     font-family: 'EB Garamond', 'Songti SC', 'STSong', Georgia, serif;
     font-style: italic;
     font-size: 1.2rem;
-    border-left: 2px solid var(--ab-ink);
-    padding: 0.1em 0 0.1em 1.2em;
+    border: 0;
+    padding: 0.9em 1.1em;
     margin: 1.5em 0;
+    background: color-mix(in srgb, var(--ab-blue) 7%, transparent);
     color: #444;
   }
-  .post-container a {
+
+  /* Quiet editorial pull quote. */
+  .post-container blockquote.ab-pull {
+    border: 0;
+    border-left: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    margin: 2.5rem 0;
+    box-shadow: none;
     color: var(--ab-ink);
+    font-style: normal;
+  }
+  .post-container blockquote.ab-pull::before { display: none; }
+  .post-container blockquote.ab-pull > .ab-pull__body {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 450;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: #1a1a1a;
+    margin: 0 0 .8rem;
+    padding: 0;
+  }
+  .post-container blockquote.ab-pull--zh > .ab-pull__body {
+    font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'EB Garamond', Georgia, serif;
+    font-style: normal;
+    font-size: 1.06rem;
+    line-height: 1.9;
+    letter-spacing: 0.025em;
+  }
+  .post-container blockquote.ab-pull > .ab-pull__cite {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-style: normal;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ab-muted);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .post-container blockquote.ab-pull > .ab-pull__cite em {
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    color: var(--ab-ink);
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 0.98rem;
+  }
+  .post-container blockquote.ab-pull .ab-pull__rule { display: none; }
+  @media (max-width: 640px) {
+    .ab-wrap { padding: 3rem 1.25rem 1.25rem; }
+    .ab-head { grid-template-columns: 1fr; gap: 0; margin-bottom: 2.8rem; }
+    .ab-head picture { grid-column: 1; grid-row: 1; }
+    .ab-head__photo { width: 112px; height: 136px; margin-bottom: 1.5rem; border-radius: 14px; }
+    .ab-head__kicker, .ab-head__name, .ab-head__lede { grid-column: 1; }
+    .ab-head__name { font-size: 3rem; }
+    .ab-tabs { margin: 0 0 2.7rem; }
+    .post-container { width: 100%; margin-left: 0; }
+    .post-container blockquote.ab-pull { padding-left: 1rem; }
+    .post-container blockquote.ab-pull > .ab-pull__body { font-size: 1.05rem; }
+  }
+  .post-container a {
+    color: var(--link);
     text-decoration: underline;
-    text-decoration-color: rgba(45,106,143,0.4);
+    text-decoration-color: color-mix(in srgb,var(--link) 42%,transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: text-decoration-color 0.18s, color 0.18s;
   }
-  .post-container a:hover { color: var(--ab-blue); text-decoration-color: var(--ab-blue); }
+  .post-container a:hover { color: var(--link-hover); text-decoration-color: var(--link-hover); }
 
   /* Classical-Chinese / verse prose blocks (rendered from ```` fenced blocks).
      Drops the generic 'code box' look — no border, gentle indent, serif. */
   .post-container pre,
   .post-container .highlight,
   .post-container .highlighter-rouge {
-    background: #faf6ee;
+    background: #f3f5f6;
     border: 0;
     border-radius: 0;
     padding: 1.6rem 1.8rem;
@@ -198,7 +263,7 @@ multilingual: true
     padding: 1.2rem 1.4rem;
     border: 1px solid var(--ab-rule);
     border-radius: 4px;
-    background: #fafaf6;
+    background: #f7f8f9;
   }
   .post-container details.ab-archive[open] { background: #fff; }
   .post-container details.ab-archive > summary {
@@ -230,15 +295,13 @@ multilingual: true
   .post-container details.ab-archive h4,
   .post-container details.ab-archive h5 { margin-top: 1.6rem; }
 
-  /* ── Life-Journey card (flat: hairline frame, no inner bevel, no shadow) ── */
+  /* A compact chronological map. */
   .about-journey {
     background: transparent;
     border: 0;
-    border-top: 1px solid var(--ab-ink);
-    border-bottom: 1px solid var(--ab-ink);
     border-radius: 0;
-    padding: 1.6rem 0 1.4rem;
-    margin: 2.5rem 0;
+    padding: 0;
+    margin: 1.5rem 0 2.4rem;
     position: relative;
   }
   .about-journey::before { content: none; }
@@ -249,26 +312,103 @@ multilingual: true
     text-transform: uppercase;
     color: var(--ab-ink);
     font-weight: 600;
-    margin: 0 0 1rem;
+    margin: 0 0 0.8rem;
   }
-  .about-journey__list { list-style: none; padding: 0; margin: 0 0 1.25rem; border-top: 1px solid rgba(0,0,0,0.08); }
+  .about-journey__list {
+    --journey-progress: 0;
+    position: relative;
+    display: block;
+    list-style: none;
+    padding: 0.15rem 0;
+    margin: 0 0 1.1rem;
+    overflow: visible;
+  }
+  .about-journey__list::before {
+    content: "";
+    position: absolute;
+    left: 4.15rem;
+    top: 1.75rem;
+    bottom: 1.75rem;
+    width: 1px;
+    background: color-mix(in srgb, var(--ab-rule) 90%, transparent);
+  }
+  .about-journey__list::after {
+    content: "";
+    position: absolute;
+    left: 4.15rem;
+    top: 1.75rem;
+    width: 1px;
+    height: calc((100% - 3.5rem) * var(--journey-progress));
+    background: var(--ab-blue);
+    transition: height 0.12s linear;
+  }
   .about-journey__list li {
     display: grid;
-    grid-template-columns: 70px 1fr auto;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid rgba(0,0,0,0.08);
-    font-family: 'EB Garamond', Georgia, serif;
+    grid-template-columns: 4.15rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1.65rem;
+    min-width: 0;
+    min-height: 3.45rem;
+    padding: 0.55rem 0;
+    border-bottom: 0;
+    text-align: left;
+    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+    position: relative;
   }
-  .aj-year { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.08rem; color: var(--ab-ink); letter-spacing: 0.02em; }
-  .aj-place { font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.25rem; color: var(--ab-ink); }
-  .aj-coord { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 1rem; color: var(--ab-muted); white-space: nowrap; }
-  .about-journey__link {
-    font-family: 'Fraunces', serif;
-    font-size: 0.9rem;
+  .about-journey__list li:last-child { border-bottom: 0; }
+  .about-journey__list li::before {
+    content: "";
+    position: absolute;
+    left: calc(4.15rem - 4px);
+    top: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    border: 2px solid var(--ab-bg);
+    border-radius: 50%;
+    background: var(--ab-bg);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ab-blue) 55%, var(--ab-rule));
+    z-index: 2;
+    transition: transform 0.28s ease,background-color 0.28s ease,box-shadow 0.28s ease;
+  }
+  .about-journey__list li::after { content: none; }
+  .about-journey__list li:hover::before { transform: scale(1.3); }
+  .about-journey__list li.is-passed::before {
+    background: var(--ab-blue);
+    box-shadow: 0 0 0 1px var(--ab-blue),0 0 0 4px color-mix(in srgb, var(--ab-blue) 12%, transparent);
+  }
+  .aj-year {
+    grid-column: 1;
+    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--ab-ink);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .aj-place {
+    grid-column: 2;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--ab-ink);
+    letter-spacing: -0.012em;
+  }
+  .aj-coord {
+    grid-column: 3;
+    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+    font-style: normal;
     font-weight: 500;
-    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+    letter-spacing: 0.025em;
+    color: var(--ab-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .about-journey__link {
+    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ab-ink) !important;
     border-bottom: 1px solid var(--ab-ink) !important;
@@ -280,28 +420,43 @@ multilingual: true
   }
   .about-journey__link:hover { color: var(--ab-blue) !important; border-color: var(--ab-blue) !important; gap: 0.7rem; }
   @media (max-width: 640px) {
-    .about-journey { padding: 1.5rem 1.25rem 1.25rem; }
-    .about-journey__list li { grid-template-columns: 60px 1fr; gap: 0.5rem; }
-    .aj-coord { grid-column: 1 / -1; padding-left: 70px; }
+    .about-journey__list::before { left: 3.4rem; }
+    .about-journey__list::after { left: 3.4rem; }
+    .about-journey__list li { grid-template-columns: 3.4rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 1.2rem; padding: 0.65rem 0; }
+    .about-journey__list li::before { left: calc(3.4rem - 4px); }
+    .aj-year { grid-column: 1; grid-row: 1 / span 2; }
+    .aj-place { grid-column: 2; grid-row: 1; }
+    .aj-coord { grid-column: 2; grid-row: 2; margin-top: 0.12rem; }
+  }
+
+  .site-footer { padding-top: 0.75rem; }
+  .site-footer__inner { border-top: 0; }
+  .site-footer__note {
+    max-width: 520px;
+    font-size: 0.84rem;
+    line-height: 1.45;
   }
 </style>
 
 <div class="ab-wrap">
 
   <header class="ab-head">
-    <img class="ab-head__photo" src="{{ site.baseurl }}/img/avatar.jpg" alt="Shan">
-    <p class="ab-head__kicker">About the Editor</p>
-    <h1 class="ab-head__name">Shan <em>Jiang</em></h1>
+    <picture>
+      <source type="image/webp" srcset="{{ site.baseurl }}/img/generated/640/avatar.jpg.webp 640w">
+      <img class="ab-head__photo" src="{{ site.baseurl }}/img/avatar.jpg" alt="Shan" width="514" height="640" decoding="async">
+    </picture>
+    <p class="ab-head__kicker"><span class="ab-lang-copy" data-copy-lang="zh">关于作者</span><span class="ab-lang-copy" data-copy-lang="en" hidden>About the writer</span></p>
+    <h1 class="ab-head__name">Shan Jiang</h1>
     <p class="ab-head__lede">
-      A new <em>mother</em>. A returning <em>runner</em>. A daughter, and an annoying reader who still gives harsh comments.
+      <span class="ab-lang-copy" data-copy-lang="zh">新手<em>妈妈</em>，重新开始跑步的人，女儿，也是一个依然会认真对待每一句话的挑剔读者。</span>
+      <span class="ab-lang-copy" data-copy-lang="en" hidden>A new <em>mother</em>, a returning <em>runner</em>, a daughter, and a demanding reader who still cares about every sentence.</span>
     </p>
-    <div class="ab-head__line" aria-hidden="true"></div>
   </header>
 
-  <div style="text-align: center;">
+  <div>
     <div class="ab-tabs" role="tablist" aria-label="Language">
       <button type="button" class="ab-tab is-active" data-lang="zh" role="tab" aria-selected="true">中文</button>
-      <button type="button" class="ab-tab" data-lang="en" role="tab" aria-selected="false">English</button>
+      <button type="button" class="ab-tab" data-lang="en" role="tab" aria-selected="false">EN</button>
     </div>
   </div>
 
@@ -320,6 +475,7 @@ multilingual: true
 <script>
   (function(){
     var tabs = document.querySelectorAll('.ab-tab');
+    var copies = document.querySelectorAll('.ab-lang-copy');
     var zhPane = document.querySelector('.post-container.zh');
     var enPane = document.querySelector('.post-container.en');
     if (!tabs.length || !zhPane || !enPane) return;
@@ -335,10 +491,13 @@ multilingual: true
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+      copies.forEach(function(copy){ copy.hidden = copy.dataset.copyLang !== lang; });
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       try {
         var p = new URLSearchParams(location.search);
         p.set('lang', lang);
         history.replaceState(null, '', '?' + p.toString() + location.hash);
+        localStorage.setItem('shan-language', lang);
       } catch(e){}
     }
 
@@ -347,27 +506,10 @@ multilingual: true
     });
 
     // Initial state from URL or default zh
-    var initial = (new URLSearchParams(location.search).get('lang')) || 'zh';
+    var initial = (new URLSearchParams(location.search).get('lang'));
+    if (!initial) { try { initial = localStorage.getItem('shan-language'); } catch(e){} }
+    if (!initial) initial = 'zh';
     if (initial !== 'zh' && initial !== 'en') initial = 'zh';
     show(initial);
   })();
 </script>
-
-{% if site.disqus_username %}
-<div class="ab-wrap">
-  <div class="comment">
-    <div id="disqus_thread" class="disqus-thread"></div>
-  </div>
-</div>
-
-<script type="text/javascript">
-  var disqus_shortname = "{{site.disqus_username}}";
-  var disqus_identifier = "{{site.disqus_username}}/{{page.url}}";
-  var disqus_url = "{{site.url}}{{page.url}}";
-  (function () {
-    var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-    dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-  })();
-</script>
-{% endif %}

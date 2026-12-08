@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="A reading log, slowly.">
+  <title>Reading · Shan's hub</title>
+  <link rel="canonical" href="https://shanj21.com//reading/">
+  <link rel="icon" href="/img/favicon.ico">
+  <link rel="manifest" href="/pwa/manifest.json">
+  <meta property="og:site_name" content="Shan&#39;s hub">
+  <meta property="og:title" content="Reading">
+  <meta property="og:description" content="A reading log, slowly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shanj21.com//reading/">
+  <meta property="og:image" content="https://shanj21.com//img/avatar.jpg">
+  <link rel="stylesheet" href="/css/site.css?v=20261208a">
+  <script defer src="/js/site-motion.js?v=20261023d"></script>
+</head>
+
+<body class="page-default">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="/" aria-label="Shan — home">
+      <span>Shan</span><span class="site-brand__dot" aria-hidden="true">.</span>
+    </a>
+    <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span class="sr-only">Toggle navigation</span>
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="/writings/">
+        <span class="site-nav__icon site-nav__icon--writing" aria-hidden="true"></span><span>Writing</span>
+      </a>
+      <a href="/reading/" aria-current="page">
+        <span class="site-nav__icon site-nav__icon--reading" aria-hidden="true"></span><span>Reading</span>
+      </a>
+      <a href="/photos/">
+        <span class="site-nav__icon site-nav__icon--photos" aria-hidden="true"></span><span>Photos</span>
+      </a>
+      <a href="/about/">
+        <span class="site-nav__icon site-nav__icon--about" aria-hidden="true"></span><span>About</span>
+      </a>
+    </nav>
+  </div>
+</header>
+<script>
+  (function () {
+    var button = document.querySelector('.site-menu');
+    var nav = document.getElementById('site-navigation');
+    if (!button || !nav) return;
+    button.addEventListener('click', function () {
+      var open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', open ? 'false' : 'true');
+      nav.classList.toggle('is-open', !open);
+    });
+  }());
+</script>
+
+  <main id="main-content">
+    <style>
+  /* ── Tokens ── */
+  :root {
+    --rd-red:    var(--coral);
+    --rd-blue:   var(--blue);
+    --rd-ink:    var(--ink);
+    --rd-muted:  var(--muted);
+    --rd-rule:   var(--line);
+    --rd-paper:  var(--soft);
+    --rd-card:   #ffffff;
+    --rd-bg:     var(--bg);
+    --rd-ff-head: var(--sans);
+    --rd-ff-body: var(--sans);
+  }
+
+  .rd-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+    color: var(--rd-ink);
+    background: var(--rd-bg);
+  }
+
+  /* ── Header ── */
+  .rd-head { margin: 1rem 0 4rem; }
+  .rd-head__kicker {
+    font-family: var(--rd-ff-body);
+    font-size: 0.95rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--rd-red);
+    margin: 0 0 0.6rem;
+  }
+  .rd-head__title {
+    font-family: var(--rd-ff-head);
+    font-weight: 600;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1;
+    color: var(--rd-ink);
+    margin: 0 0 0.6rem;
+    letter-spacing: -0.005em;
+    font-variation-settings: "opsz" 144;
+  }
+  .rd-head__sub {
+    font-family: var(--rd-ff-body);
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--rd-muted);
+    margin: 0;
+    max-width: 38em;
+  }
+  .rd-head__sub em { color: var(--rd-blue); font-style: italic; font-weight: 500; }
+  .rd-head__line {
+    margin-top: 2.2rem;
+    height: 1px;
+    background: var(--rd-ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: rd-line 1.1s cubic-bezier(.2,.7,.2,1) 0.35s forwards;
+  }
+  @keyframes rd-line { to { transform: scaleX(1); } }
+
+  /* ── Section labels ── */
+  .rd-section { margin-top: 4.5rem; }
+  .rd-section__head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+  }
+  .rd-section__num {
+    font-family: var(--rd-ff-head);
+    font-size: 1.05rem;
+    color: var(--rd-blue);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .rd-section__title {
+    font-family: var(--rd-ff-head);
+    font-weight: 600;
+    font-size: 2.2rem;
+    margin: 0;
+    color: var(--rd-ink);
+    line-height: 1;
+    font-variation-settings: "opsz" 96;
+  }
+  .rd-section__count {
+    font-family: var(--rd-ff-body);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--rd-muted);
+    margin-left: auto;
+  }
+
+  /* ── Now reading (featured) ── */
+  .rd-now {
+    background: var(--rd-paper);
+    border: 0;
+    border-radius: 4px;
+    padding: 2rem 2.25rem;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 2rem;
+    align-items: center;
+    position: relative;
+  }
+  .rd-now::before { content: none; }
+  .rd-now__cover {
+    aspect-ratio: 2/3;
+    background: var(--rd-card);
+    border: 1px solid var(--rd-rule);
+    box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 12px 28px -16px rgba(30,25,20,.35);
+    object-fit: cover;
+    width: 100%;
+    display: block;
+  }
+  .rd-now__cover--placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0.6rem 0.5rem;
+    font-family: var(--rd-ff-head);
+    font-weight: 600;
+    font-size: 0.7rem;
+    line-height: 1.15;
+    color: var(--rd-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .rd-now__meta {}
+  .rd-now__eyebrow {
+    font-family: var(--rd-ff-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--rd-red);
+    font-weight: 600;
+    margin: 0 0 0.7rem;
+  }
+  .rd-now__title {
+    font-family: var(--rd-ff-head);
+    font-size: 1.95rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 0.35rem;
+    color: var(--rd-ink);
+    font-variation-settings: "opsz" 96;
+  }
+  .rd-now__author {
+    font-family: var(--rd-ff-body);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--rd-muted);
+    margin: 0 0 0.9rem;
+  }
+  .rd-now__takeaway {
+    font-family: var(--rd-ff-body);
+    font-size: 1.18rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: #2a2a2a;
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--rd-blue) 7%, transparent);
+  }
+
+  /* ── Year shelf grid ── */
+  .rd-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .rd-book {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .rd-book__cover {
+    aspect-ratio: 2/3;
+    background: var(--rd-card);
+    border: 1px solid var(--rd-rule);
+    box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 14px 28px -18px rgba(30,25,20,.4);
+    object-fit: cover;
+    width: 100%;
+    display: block;
+    transition: transform 0.45s cubic-bezier(.2,.7,.2,1), box-shadow 0.45s;
+  }
+  .rd-book:hover .rd-book__cover {
+    transform: translateY(-4px) rotate(-0.5deg);
+    box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 22px 40px -22px rgba(30,25,20,.5);
+  }
+  /* Typographic placeholder when no cover */
+  .rd-book__cover--placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.75rem 0.7rem 0.85rem;
+    font-family: var(--rd-ff-head);
+    color: var(--rd-ink);
+    background:
+      linear-gradient(to bottom right, rgba(255,255,255,.7), rgba(0,0,0,.04)),
+      var(--rd-card);
+  }
+  .rd-book__cover--placeholder .ph-title {
+    font-weight: 600;
+    font-size: 1.18rem;
+    line-height: 1.2;
+    letter-spacing: 0.005em;
+  }
+  .rd-book__cover--placeholder .ph-author {
+    font-family: var(--rd-ff-body);
+    font-style: italic;
+    font-size: 1rem;          /* 12pt floor */
+    color: var(--rd-muted);
+    line-height: 1.2;
+  }
+  .rd-book__title {
+    font-family: var(--rd-ff-head);
+    font-weight: 600;
+    font-size: 1.3rem;        /* was 1.05rem — too small */
+    line-height: 1.25;
+    color: var(--rd-ink);
+    margin: 0;
+    font-variation-settings: "opsz" 72;
+  }
+  .rd-book__author {
+    font-family: var(--rd-ff-body);
+    font-style: italic;
+    font-size: 1.1rem;        /* was 0.95rem */
+    color: var(--rd-muted);
+    margin: 0;
+  }
+  .rd-book__rating {
+    display: inline-flex;
+    gap: 3px;
+    margin-top: 2px;
+  }
+  .rd-book__rating .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rd-blue);
+  }
+  .rd-book__rating .dot.empty { background: rgba(45,106,143,0.18); }
+
+  /* ── Hover card / takeaway tooltip on hover ── */
+  .rd-book__takeaway {
+    font-family: var(--rd-ff-body);
+    font-style: italic;
+    font-size: 1.08rem;       /* bumped from 0.92rem */
+    line-height: 1.5;
+    color: #333;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+  .rd-book:hover .rd-book__takeaway {
+    max-height: 200px;
+    opacity: 1;
+  }
+
+  /* ── Empty state ── */
+  .rd-empty {
+    padding: 4rem 0;
+    text-align: center;
+    font-family: var(--rd-ff-body);
+    color: var(--rd-muted);
+    font-style: italic;
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: 720px) {
+    .rd-head__title { font-size: clamp(2.4rem, 12vw, 4rem); }
+    .rd-now { grid-template-columns: 90px 1fr; padding: 1.4rem 1.4rem; gap: 1.2rem; }
+    .rd-now__title { font-size: 1.5rem; }
+    .rd-now__takeaway { font-size: 1.05rem; }
+    .rd-section__title { font-size: 1.6rem; }
+    .rd-shelf { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1.2rem 1rem; }
+  }
+</style><div class="rd-wrap">
+
+  <header class="rd-head">
+    <p class="rd-head__kicker">Marginalia</p>
+    <h1 class="rd-head__title">Reading.</h1>
+    <p class="rd-head__sub">Books, slowly. <em>Notes in the margins</em> — what stuck, and why.</p>
+    <div class="rd-head__line" aria-hidden="true"></div>
+  </header>
+
+  
+  <section class="rd-section" aria-label="Currently reading">
+    <div class="rd-section__head">
+      <span class="rd-section__num">— Now —</span>
+      <h2 class="rd-section__title">Currently reading</h2>
+    </div>
+    
+    <article class="rd-now">
+      
+      <img class="rd-now__cover" src="https://covers.openlibrary.org/b/isbn/9781590171998-M.jpg" alt="Stoner" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      
+      <div class="rd-now__meta">
+        <p class="rd-now__eyebrow">In progress</p>
+        <h3 class="rd-now__title">Stoner</h3>
+        <p class="rd-now__author">by John Williams</p>
+        <p class="rd-now__takeaway">A quiet life can still be a complete one.</p>
+      </div>
+    </article>
+    
+    <article class="rd-now">
+      
+      <img class="rd-now__cover" src="https://covers.openlibrary.org/b/isbn/9780205309023-M.jpg" alt="The Elements of Style" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      
+      <div class="rd-now__meta">
+        <p class="rd-now__eyebrow">In progress</p>
+        <h3 class="rd-now__title">The Elements of Style</h3>
+        <p class="rd-now__author">by William Strunk Jr. & E. B. White</p>
+        
+      </div>
+    </article>
+    
+  </section>
+  
+
+  <section class="rd-section">
+          <div class="rd-section__head">
+            <span class="rd-section__num">— 2026 —</span>
+            <h2 class="rd-section__title">Finished</h2>
+            
+            
+            <span class="rd-section__count">3 books</span>
+          </div>
+          <div class="rd-shelf"><article class="rd-book" tabindex="0">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9780593318171-M.jpg" alt="Klara and the Sun" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">Klara and the Sun</h3>
+        <p class="rd-book__author">Kazuo Ishiguro</p>
+        
+        
+      </article><article class="rd-book" tabindex="0">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9787108043467-M.jpg" alt="巨流河" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">巨流河</h3>
+        <p class="rd-book__author">齐邦媛</p>
+        
+        
+      </article><article class="rd-book" tabindex="0">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9780063250833-M.jpg" alt="Yellowface" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">Yellowface</h3>
+        <p class="rd-book__author">R. F. Kuang</p>
+        
+        
+      </article></div></section><section class="rd-section">
+          <div class="rd-section__head">
+            <span class="rd-section__num">— 2024 —</span>
+            <h2 class="rd-section__title">Finished</h2>
+            
+            
+            <span class="rd-section__count">3 books</span>
+          </div>
+          <div class="rd-shelf"><article class="rd-book" tabindex="0">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9789573305286-M.jpg" alt="台北人" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">台北人</h3>
+        <p class="rd-book__author">白先勇</p>
+        
+        
+      </article><article class="rd-book" tabindex="0">
+        
+        
+        
+        <img class="rd-book__cover" src="/img/books/lyt_1949.jpg" alt="大江大海1949" loading="lazy" decoding="async">
+        
+        <h3 class="rd-book__title">大江大海1949</h3>
+        <p class="rd-book__author">龙应台</p>
+        
+        <div class="rd-book__rating" aria-label="5 of 5">
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+        </div>
+        
+        <p class="rd-book__takeaway">所有的颠沛流离，最终都由大江走向大海。</p>
+      </article><article class="rd-book" tabindex="0">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9787208061644-M.jpg" alt="追风筝的人" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">追风筝的人</h3>
+        <p class="rd-book__author">卡勒德·胡赛尼</p>
+        
+        
+      </article></div></section><section class="rd-section">
+          <div class="rd-section__head">
+            <span class="rd-section__num">— 2023 —</span>
+            <h2 class="rd-section__title">Finished</h2>
+            
+            
+            <span class="rd-section__count">2 books</span>
+          </div>
+          <div class="rd-shelf"><article class="rd-book" tabindex="0">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg" alt="Pride and Prejudice" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">Pride and Prejudice</h3>
+        <p class="rd-book__author">Jane Austen</p>
+        
+        <div class="rd-book__rating" aria-label="4 of 5">
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot empty"></span>
+          
+        </div>
+        
+        <p class="rd-book__takeaway">A witty, insightful commentary on 19th-century English society.</p>
+      </article><article class="rd-book" tabindex="0">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9780451524935-M.jpg" alt="1984" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">1984</h3>
+        <p class="rd-book__author">George Orwell</p>
+        
+        <div class="rd-book__rating" aria-label="5 of 5">
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+        </div>
+        
+        <p class="rd-book__takeaway">A dystopian masterpiece that remains relevant today.</p>
+      </article></div></section><section class="rd-section">
+          <div class="rd-section__head">
+            <span class="rd-section__num">— 2022 —</span>
+            <h2 class="rd-section__title">Finished</h2>
+            
+            
+            <span class="rd-section__count">2 books</span>
+          </div>
+          <div class="rd-shelf"><article class="rd-book" tabindex="0">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9780316769174-M.jpg" alt="The Catcher in the Rye" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">The Catcher in the Rye</h3>
+        <p class="rd-book__author">J. D. Salinger</p>
+        
+        <div class="rd-book__rating" aria-label="4 of 5">
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot empty"></span>
+          
+        </div>
+        
+        <p class="rd-book__takeaway">Holden's voice is more useful at thirty than at sixteen.</p>
+      </article><article class="rd-book" tabindex="0">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9780316489263-M.jpg" alt="Little Women" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">Little Women</h3>
+        <p class="rd-book__author">Louisa May Alcott</p>
+        
+        <div class="rd-book__rating" aria-label="4 of 5">
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot"></span>
+          
+            <span class="dot empty"></span>
+          
+        </div>
+        
+        <p class="rd-book__takeaway">Sisters as a structure for thinking about ambition.</p>
+      </article></div></section>
+
+  
+  <section class="rd-section" aria-label="All-time favourites">
+    <div class="rd-section__head">
+      <span class="rd-section__num">— Forever —</span>
+      <h2 class="rd-section__title">All-time favourites</h2>
+    </div>
+    <div class="rd-shelf">
+      
+      <article class="rd-book">
+        
+        
+        
+        <img class="rd-book__cover" src="/img/books/lyt_1949.jpg" alt="大江大海1949" loading="lazy" decoding="async">
+        
+        <h3 class="rd-book__title">大江大海1949</h3>
+        <p class="rd-book__author">龙应台</p>
+      </article>
+      
+      <article class="rd-book">
+        
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/9780451524935-M.jpg" alt="1984" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        
+        <h3 class="rd-book__title">1984</h3>
+        <p class="rd-book__author">George Orwell</p>
+      </article>
+      
+    </div>
+  </section>
+  
+
+  
+
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__note">Writing about work, books, places, and the life around them.</p>
+    <div class="site-footer__meta">
+      <span>© 2026 Shan Jiang</span>
+      <div class="site-footer__links">
+        <a href="https://github.com/shanjiang21" rel="me">GitHub</a>
+        <a href="https://www.linkedin.com/in/shanj21" rel="me">LinkedIn</a>
+        <a href="mailto:sj2921@columbia.edu">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
