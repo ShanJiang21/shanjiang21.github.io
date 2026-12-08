@@ -23,4 +23,11 @@
 {%- endif -%}
 {%- assign _loading = include.loading | default: 'lazy' -%}
 {%- assign _alt = include.alt | default: include.post.title -%}
-<img src="{{ site.baseurl }}/{{ _src }}" alt="{{ _alt }}" class="{{ include.class }}" loading="{{ _loading }}">
+{%- assign _clean = _src | remove_first: 'img/' -%}
+<picture>
+  <source type="image/webp"
+    srcset="{{ site.baseurl }}/img/generated/640/{{ _clean }}.webp 640w, {{ site.baseurl }}/img/generated/1200/{{ _clean }}.webp 1200w"
+    sizes="{{ include.sizes | default: '(max-width: 760px) 100vw, 50vw' }}">
+  <img src="{{ site.baseurl }}/{{ _src }}" alt="{{ _alt }}" class="{{ include.class }}"
+    loading="{{ _loading }}" decoding="async" width="1200" height="800">
+</picture>

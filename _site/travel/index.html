@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Photo dumps and field notes from elsewhere.">
+  <title>Travel · Shan's hub</title>
+  <link rel="canonical" href="https://shanj21.com//travel/">
+  <link rel="icon" href="/img/favicon.ico">
+  <link rel="manifest" href="/pwa/manifest.json">
+  <meta property="og:site_name" content="Shan&#39;s hub">
+  <meta property="og:title" content="Travel">
+  <meta property="og:description" content="Photo dumps and field notes from elsewhere.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shanj21.com//travel/">
+  <meta property="og:image" content="https://shanj21.com//img/avatar.jpg">
+  <link rel="stylesheet" href="/css/site.css?v=20261208a">
+  <script defer src="/js/site-motion.js?v=20261023d"></script>
+</head>
+
+<body class="page-default">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="/" aria-label="Shan — home">
+      <span>Shan</span><span class="site-brand__dot" aria-hidden="true">.</span>
+    </a>
+    <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span class="sr-only">Toggle navigation</span>
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+      <a href="/writings/">
+        <span class="site-nav__icon site-nav__icon--writing" aria-hidden="true"></span><span>Writing</span>
+      </a>
+      <a href="/reading/">
+        <span class="site-nav__icon site-nav__icon--reading" aria-hidden="true"></span><span>Reading</span>
+      </a>
+      <a href="/photos/">
+        <span class="site-nav__icon site-nav__icon--photos" aria-hidden="true"></span><span>Photos</span>
+      </a>
+      <a href="/about/">
+        <span class="site-nav__icon site-nav__icon--about" aria-hidden="true"></span><span>About</span>
+      </a>
+    </nav>
+  </div>
+</header>
+<script>
+  (function () {
+    var button = document.querySelector('.site-menu');
+    var nav = document.getElementById('site-navigation');
+    if (!button || !nav) return;
+    button.addEventListener('click', function () {
+      var open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', open ? 'false' : 'true');
+      nav.classList.toggle('is-open', !open);
+    });
+  }());
+</script>
+
+  <main id="main-content">
+    <style>
+  .travel { max-width: var(--wide); margin: 0 auto; padding: 78px 28px 30px; }
+  .travel-header { display: grid; grid-template-columns: minmax(0,1fr) 280px; align-items: end; gap: 70px; padding: 34px 0 82px; }
+  .travel-header__intro { max-width: 590px; margin: 26px 0 0; }
+  .travel-header__aside { display: grid; gap: 26px; align-items: end; }
+  .travel-header__art { width: 178px; margin: 0 12px 0 auto; }
+  .travel-header__art picture, .travel-header__art img { display: block; width: 100%; height: auto; }
+  .travel-ledger { display: grid; gap: 8px; }
+  .travel-ledger__row { display: flex; justify-content: space-between; gap: 20px; padding: 3px 0; font-family: ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
+  .travel-ledger__row span:first-child { color: var(--muted); }
+  .travel-tools { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 25px 0; }
+  .travel-tools__label { margin: 0; font-family: ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .travel-filters { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .travel-filter { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-family: ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace; font-size: .7rem; cursor: pointer; }
+  .travel-filter:hover, .travel-filter.is-active { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .travel-dumps { display: grid; gap: 34px; }
+  .travel-dump { padding: 52px 0 60px; }
+  .travel-dump__head { display: grid; grid-template-columns: 110px minmax(0,1fr) auto; align-items: start; gap: 28px; margin-bottom: 28px; }
+  .travel-dump__number, .travel-dump__meta { margin: 5px 0 0; color: var(--muted); font-family: ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace; font-size: .72rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  .travel-dump__title { margin: 0; font-family: var(--display); font-size: clamp(2rem,5vw,4rem); font-weight: 560; letter-spacing: -.045em; line-height: 1; }
+  .travel-dump__country { display: block; margin-top: 8px; color: var(--muted); font-family: ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .travel-dump__note { max-width: 620px; margin: 0 0 30px 138px; color: var(--muted); font-size: 1rem; }
+  .travel-cover { margin: 0 0 24px 138px; overflow: hidden; border-radius: 12px; background: var(--soft); }
+  .travel-cover picture, .travel-cover img { display: block; width: 100%; }
+  .travel-cover img { max-height: 680px; aspect-ratio: 16/10; object-fit: cover; }
+  .travel-dump__details { margin-left: 138px; }
+  .travel-dump__details > summary { display: flex; justify-content: space-between; gap: 20px; padding: 13px 16px; border-radius: 10px; background: var(--soft); list-style: none; cursor: pointer; font-family: ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .travel-dump__details > summary::-webkit-details-marker { display: none; }
+  .travel-dump__details > summary::before { content: "+"; margin-right: 12px; }
+  .travel-dump__details[open] > summary::before { content: "−"; }
+  .travel-dump__details > summary span:last-child { margin-left: auto; color: var(--muted); font-weight: 500; }
+  .travel-gallery { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 8px; padding-top: 8px; }
+  .travel-photo { grid-column: span 4; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: hidden; text-align: left; cursor: zoom-in; }
+  .travel-photo:nth-child(6n+1), .travel-photo:nth-child(6n+6) { grid-column: span 8; }
+  .travel-photo picture, .travel-photo img { display: block; width: 100%; }
+  .travel-photo img { aspect-ratio: 4/5; object-fit: cover; transition: transform .3s ease; }
+  .travel-photo:nth-child(6n+1) img, .travel-photo:nth-child(6n+6) img { aspect-ratio: 8/5; }
+  .travel-photo:hover img { transform: scale(1.012); }
+  .travel-photo__caption { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 9px 2px 15px; color: var(--muted); font-family: ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace; font-size: .62rem; letter-spacing: .035em; line-height: 1.4; }
+  .travel-photo__caption span:last-child { text-align: right; }
+  .travel-empty { max-width: 760px; padding: 72px 0 88px; }
+  .travel-empty h2 { margin: 0 0 18px; font-family: var(--display); font-size: clamp(2rem,5vw,3.7rem); font-weight: 560; letter-spacing: -.045em; }
+  .travel-empty p { max-width: 580px; margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .travel-lightbox { width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 28px; border: 0; background: rgba(16,16,15,.96); }
+  .travel-lightbox::backdrop { background: rgba(16,16,15,.96); }
+  .travel-lightbox figure { display: grid; grid-template-rows: minmax(0,1fr) auto; width: 100%; height: 100%; margin: 0; }
+  .travel-lightbox img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .travel-lightbox figcaption { min-height: 34px; padding-top: 12px; color: rgba(255,255,255,.72); font-family: ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace; font-size: .68rem; letter-spacing: .05em; text-align: center; }
+  .travel-lightbox__close { position: fixed; top: 18px; right: 20px; z-index: 2; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(0,0,0,.3); color: #fff; cursor: pointer; }
+  .is-filtered { display: none; }
+  @media (max-width:760px) {
+    .travel { padding: 38px 20px 10px; }
+    .travel-header { grid-template-columns: 1fr; gap: 36px; padding: 24px 0 54px; }
+    .travel-header__aside { grid-template-columns: minmax(0,178px) minmax(0,260px); align-items: end; gap: 28px; }
+    .travel-header__art { width: 100%; margin: 0; }
+    .travel-ledger { max-width: 260px; }
+    .travel-tools { align-items: start; flex-direction: column; }
+    .travel-filters { justify-content: flex-start; }
+    .travel-dump { padding: 38px 0 44px; }
+    .travel-dump__head { grid-template-columns: 54px minmax(0,1fr); gap: 14px; }
+    .travel-dump__meta { grid-column: 2; }
+    .travel-dump__note, .travel-cover, .travel-dump__details { margin-left: 68px; }
+    .travel-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .travel-photo, .travel-photo:nth-child(6n+1), .travel-photo:nth-child(6n+6) { grid-column: span 1; }
+    .travel-photo:nth-child(5n+1) { grid-column: 1 / -1; }
+    .travel-photo:nth-child(5n+1) img { aspect-ratio: 16/10; }
+  }
+  @media (max-width:480px) {
+    .travel-header__aside { grid-template-columns: minmax(0,136px) minmax(0,1fr); gap: 18px; }
+    .travel-dump__head { grid-template-columns: 1fr; }
+    .travel-dump__number, .travel-dump__meta { grid-column: 1; }
+    .travel-dump__note, .travel-cover, .travel-dump__details { margin-left: 0; }
+  }
+</style>
+
+<div class="travel">
+  <header class="travel-header">
+    <div>
+      <p class="eyebrow">A personal field atlas</p>
+      <h1 class="display">Photo dumps<br>from elsewhere.</h1>
+      <p class="lede travel-header__intro">Trips kept as they felt: a place, a date, a few words, and more photographs than a polished story needs.</p>
+    </div>
+    <div class="travel-header__aside">
+      <figure class="travel-header__art" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/img/illustrations/travel-frame.webp">
+          <img src="/img/illustrations/travel-frame.png" alt="" width="488" height="510" decoding="async" fetchpriority="high">
+        </picture>
+      </figure>
+      <aside class="travel-ledger" aria-label="Travel archive summary">
+        <div class="travel-ledger__row"><span>Dumps</span><strong>0</strong></div>
+        <div class="travel-ledger__row"><span>Photographs</span><strong>0</strong></div>
+        <div class="travel-ledger__row"><span>Format</span><strong>Field notes</strong></div>
+      </aside>
+    </div>
+  </header>
+
+  
+  <section class="travel-empty">
+    <p class="eyebrow">Archive 00</p>
+    <h2>The shelves are ready.</h2>
+    <p>The first photo dump will appear here when it is added. The archive is intentionally separate from article illustrations.</p>
+  </section>
+  
+</div>
+
+<dialog class="travel-lightbox" id="travel-lightbox" aria-label="Photograph preview">
+  <button class="travel-lightbox__close" type="button" aria-label="Close preview">×</button>
+  <figure>
+    <img alt="" id="travel-lightbox-image">
+    <figcaption id="travel-lightbox-caption"></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  (function () {
+    var dumps = Array.prototype.slice.call(document.querySelectorAll('.travel-dump'));
+    var filters = document.getElementById('travel-filters');
+
+    if (filters && dumps.length) {
+      var years = dumps.map(function (dump) { return dump.dataset.year; }).filter(function (year, index, all) { return all.indexOf(year) === index; });
+      years.forEach(function (year) {
+        var count = dumps.filter(function (dump) { return dump.dataset.year === year; }).length;
+        var button = document.createElement('button');
+        button.className = 'travel-filter';
+        button.type = 'button';
+        button.dataset.year = year;
+        button.textContent = year + ' · ' + count;
+        filters.appendChild(button);
+      });
+      filters.addEventListener('click', function (event) {
+        var button = event.target.closest('.travel-filter');
+        if (!button) return;
+        filters.querySelectorAll('.travel-filter').forEach(function (item) { item.classList.toggle('is-active', item === button); });
+        dumps.forEach(function (dump) { dump.classList.toggle('is-filtered', Boolean(button.dataset.year) && dump.dataset.year !== button.dataset.year); });
+      });
+    }
+
+    document.querySelectorAll('.travel-dump__details').forEach(function (details) {
+      details.addEventListener('toggle', function () {
+        if (!details.open || details.dataset.loaded) return;
+        details.querySelectorAll('source[data-srcset]').forEach(function (source) { source.srcset = source.dataset.srcset; });
+        details.querySelectorAll('img[data-src]').forEach(function (image) { image.src = image.dataset.src; });
+        details.dataset.loaded = 'true';
+      });
+    });
+
+    var lightbox = document.getElementById('travel-lightbox');
+    var lightboxImage = document.getElementById('travel-lightbox-image');
+    var lightboxCaption = document.getElementById('travel-lightbox-caption');
+    document.querySelectorAll('.travel-photo').forEach(function (photo) {
+      photo.addEventListener('click', function () {
+        lightboxImage.src = photo.dataset.full;
+        lightboxImage.alt = photo.querySelector('img').alt;
+        lightboxCaption.textContent = [photo.dataset.takenAt, photo.dataset.location].filter(Boolean).join(' · ');
+        lightbox.showModal();
+      });
+    });
+    if (lightbox) {
+      lightbox.querySelector('.travel-lightbox__close').addEventListener('click', function () { lightbox.close(); });
+      lightbox.addEventListener('click', function (event) { if (event.target === lightbox) lightbox.close(); });
+    }
+  }());
+</script>
+
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__note">Writing about work, books, places, and the life around them.</p>
+    <div class="site-footer__meta">
+      <span>© 2026 Shan Jiang</span>
+      <div class="site-footer__links">
+        <a href="https://github.com/shanjiang21" rel="me">GitHub</a>
+        <a href="https://www.linkedin.com/in/shanj21" rel="me">LinkedIn</a>
+        <a href="mailto:sj2921@columbia.edu">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

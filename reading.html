@@ -5,23 +5,19 @@ permalink: /reading/
 description: A reading log, slowly.
 ---
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-
 <style>
   /* ── Tokens ── */
   :root {
-    --rd-red:    #c8001d;
-    --rd-blue:   #2d6a8f;
-    --rd-ink:    #1a1a1a;
-    --rd-muted:  #767676;
-    --rd-rule:   #d9d3c5;
-    --rd-paper:  #f8efe2;          /* warm peach, matches nav */
-    --rd-card:   #faf6ee;
-    --rd-bg:     #fff;
-    --rd-ff-head:'Fraunces', 'Libre Caslon Text', Georgia, serif;
-    --rd-ff-body:'EB Garamond', Georgia, 'Times New Roman', serif;
+    --rd-red:    var(--coral);
+    --rd-blue:   var(--blue);
+    --rd-ink:    var(--ink);
+    --rd-muted:  var(--muted);
+    --rd-rule:   var(--line);
+    --rd-paper:  var(--soft);
+    --rd-card:   #ffffff;
+    --rd-bg:     var(--bg);
+    --rd-ff-head: var(--sans);
+    --rd-ff-body: var(--sans);
   }
 
   .rd-wrap {
@@ -107,7 +103,7 @@ description: A reading log, slowly.
   /* ── Now reading (featured) ── */
   .rd-now {
     background: var(--rd-paper);
-    border: 1px solid var(--rd-rule);
+    border: 0;
     border-radius: 4px;
     padding: 2rem 2.25rem;
     display: grid;
@@ -116,14 +112,7 @@ description: A reading log, slowly.
     align-items: center;
     position: relative;
   }
-  .rd-now::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1px solid rgba(0,0,0,0.06);
-    border-radius: 2px;
-    pointer-events: none;
-  }
+  .rd-now::before { content: none; }
   .rd-now__cover {
     aspect-ratio: 2/3;
     background: var(--rd-card);
@@ -179,8 +168,9 @@ description: A reading log, slowly.
     font-style: italic;
     color: #2a2a2a;
     margin: 0;
-    border-left: 2px solid var(--rd-blue);
-    padding-left: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--rd-blue) 7%, transparent);
   }
 
   /* ── Year shelf grid ── */
@@ -225,30 +215,30 @@ description: A reading log, slowly.
   }
   .rd-book__cover--placeholder .ph-title {
     font-weight: 600;
-    font-size: 1rem;
-    line-height: 1.18;
+    font-size: 1.18rem;
+    line-height: 1.2;
     letter-spacing: 0.005em;
   }
   .rd-book__cover--placeholder .ph-author {
     font-family: var(--rd-ff-body);
     font-style: italic;
-    font-size: 0.78rem;
+    font-size: 1rem;          /* 12pt floor */
     color: var(--rd-muted);
     line-height: 1.2;
   }
   .rd-book__title {
     font-family: var(--rd-ff-head);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 1.3rem;        /* was 1.05rem — too small */
     line-height: 1.25;
     color: var(--rd-ink);
     margin: 0;
-    font-variation-settings: "opsz" 60;
+    font-variation-settings: "opsz" 72;
   }
   .rd-book__author {
     font-family: var(--rd-ff-body);
     font-style: italic;
-    font-size: 0.95rem;
+    font-size: 1.1rem;        /* was 0.95rem */
     color: var(--rd-muted);
     margin: 0;
   }
@@ -268,9 +258,9 @@ description: A reading log, slowly.
   .rd-book__takeaway {
     font-family: var(--rd-ff-body);
     font-style: italic;
-    font-size: 0.92rem;
-    line-height: 1.45;
-    color: #444;
+    font-size: 1.08rem;       /* bumped from 0.92rem */
+    line-height: 1.5;
+    color: #333;
     max-height: 0;
     opacity: 0;
     overflow: hidden;
@@ -334,11 +324,11 @@ description: A reading log, slowly.
       {% if b.cover %}
       {% assign _now_src = b.cover %}
       {% unless _now_src contains '://' or _now_src contains '/img/' %}{% assign _now_src = b.cover | prepend: '/img/reading/' | prepend: site.baseurl %}{% endunless %}
-      <img class="rd-now__cover" src="{{ _now_src }}" alt="{{ b.title }}">
+      <img class="rd-now__cover" src="{{ _now_src }}" alt="{{ b.title }}" loading="lazy" decoding="async">
       {% elsif b.isbn %}
-      <img class="rd-now__cover" src="https://covers.openlibrary.org/b/isbn/{{ b.isbn }}-L.jpg" alt="{{ b.title }}" loading="lazy" referrerpolicy="no-referrer">
+      <img class="rd-now__cover" src="https://covers.openlibrary.org/b/isbn/{{ b.isbn }}-M.jpg" alt="{{ b.title }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
       {% elsif b.olid %}
-      <img class="rd-now__cover" src="https://covers.openlibrary.org/b/olid/{{ b.olid }}-L.jpg" alt="{{ b.title }}" loading="lazy" referrerpolicy="no-referrer">
+      <img class="rd-now__cover" src="https://covers.openlibrary.org/b/olid/{{ b.olid }}-M.jpg" alt="{{ b.title }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
       {% else %}
       <div class="rd-now__cover rd-now__cover--placeholder">
         {{ b.title }}
@@ -377,11 +367,11 @@ description: A reading log, slowly.
         {% if b.cover %}
         {% assign _src = b.cover %}
         {% unless _src contains '://' or _src contains '/img/' %}{% assign _src = b.cover | prepend: '/img/reading/' | prepend: site.baseurl %}{% endunless %}
-        <img class="rd-book__cover" src="{{ _src }}" alt="{{ b.title }}">
+        <img class="rd-book__cover" src="{{ _src }}" alt="{{ b.title }}" loading="lazy" decoding="async">
         {% elsif b.isbn %}
-        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/{{ b.isbn }}-L.jpg" alt="{{ b.title }}" loading="lazy" referrerpolicy="no-referrer">
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/{{ b.isbn }}-M.jpg" alt="{{ b.title }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         {% elsif b.olid %}
-        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/olid/{{ b.olid }}-L.jpg" alt="{{ b.title }}" loading="lazy" referrerpolicy="no-referrer">
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/olid/{{ b.olid }}-M.jpg" alt="{{ b.title }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         {% else %}
         <div class="rd-book__cover rd-book__cover--placeholder" aria-label="{{ b.title }} by {{ b.author }}">
           <span class="ph-title">{{ b.title }}</span>
@@ -416,11 +406,11 @@ description: A reading log, slowly.
         {% if b.cover %}
         {% assign _src = b.cover %}
         {% unless _src contains '://' or _src contains '/img/' %}{% assign _src = b.cover | prepend: '/img/reading/' | prepend: site.baseurl %}{% endunless %}
-        <img class="rd-book__cover" src="{{ _src }}" alt="{{ b.title }}">
+        <img class="rd-book__cover" src="{{ _src }}" alt="{{ b.title }}" loading="lazy" decoding="async">
         {% elsif b.isbn %}
-        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/{{ b.isbn }}-L.jpg" alt="{{ b.title }}" loading="lazy" referrerpolicy="no-referrer">
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/isbn/{{ b.isbn }}-M.jpg" alt="{{ b.title }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         {% elsif b.olid %}
-        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/olid/{{ b.olid }}-L.jpg" alt="{{ b.title }}" loading="lazy" referrerpolicy="no-referrer">
+        <img class="rd-book__cover" src="https://covers.openlibrary.org/b/olid/{{ b.olid }}-M.jpg" alt="{{ b.title }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         {% else %}
         <div class="rd-book__cover rd-book__cover--placeholder">
           <span class="ph-title">{{ b.title }}</span>

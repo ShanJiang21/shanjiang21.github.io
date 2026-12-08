@@ -1,55 +1,23 @@
 
 #### About me
 
-I'm Shan, a product manager, writer, reader, and (newly) a mother. In 2020 I graduated from the Mailman School of Public Health at Columbia University. From 2020 to 2022 I worked at [TikTok](https://www.tiktok.com/) as a rookie PM; after being locked down in Shanghai for two months, I sought a new place to continue my professional life. I moved to Singapore and spent fifteen months at Shopee on cross-border e-commerce recommendation strategy until October 2023.
+I'm Shan, a product manager, writer, reader, and newly a mother. In 2020 I graduated from the Mailman School of Public Health at Columbia University. From 2020 to 2022 I cut my teeth as a rookie PM at a major short video platform in Beijing. After being locked down in Shanghai for two months, I sought a new place to continue my professional life. I moved to Singapore and spent fifteen months working on cross border ecommerce recommendation strategy until October 2023.
 
-Six months ago I started a new chapter at a new company. **Fully remote, 5/5.** Work and home share the same desk. I'm still trying to adapt to the new tempo.
+Six months ago I started a new chapter at a new company. I now work fully remote five days a week. Work and home share the same desk, and I am still adapting to the new tempo.
 
-But occupational identity is a tiny facet of any of us:
+Occupational identity is only a small part of a life. Right now I am a new mother, a returning runner, and a writer in pause. I have always been a daughter and an exacting reader. Underneath it all, I remain a critical Don Quixote and an antisocial tomboy.
 
-* **Now:** A new mother. A returning runner. A writer in pause.
-* **Always:** A daughter, an annoying reader who still gives harsh comments.
-* **Underneath:** A critical Don Quixote — an anti-social tomboy.
-
-#### Digital footprints
-
-````SAS
-  How many roads must a man walk down
-  Before you call him a man?
-  -- Blowin' in the Wind, Bob Dylan
-````
+#### Places that shaped me
 
 <div class="about-journey" markdown="0">
   <p class="about-journey__eyebrow">Mapping</p>
-  <ol class="about-journey__list">
-    <li><span class="aj-year">1994</span><span class="aj-place">Anhui, China</span><em class="aj-coord">30.64° N · 117.85° E</em></li>
-    <li><span class="aj-year">2014</span><span class="aj-place">Beijing</span><em class="aj-coord">39.93° N · 116.39° E</em></li>
+  <ol class="about-journey__list" data-journey-progress>
+    <li><span class="aj-year">1996</span><span class="aj-place">Anhui, China</span><em class="aj-coord">30.64° N · 117.85° E</em></li>
+    <li><span class="aj-year">2014</span><span class="aj-place">Beijing</span><em class="aj-coord">39.90° N · 116.41° E</em></li>
     <li><span class="aj-year">2018</span><span class="aj-place">New York City</span><em class="aj-coord">40.71° N · 74.01° W</em></li>
-    <li><span class="aj-year">2020</span><span class="aj-place">Beijing</span><em class="aj-coord">returned home</em></li>
+    <li><span class="aj-year">2020</span><span class="aj-place">Beijing</span><em class="aj-coord">39.90° N · 116.41° E</em></li>
+    <li><span class="aj-year">2021</span><span class="aj-place">Shanghai</span><em class="aj-coord">31.23° N · 121.47° E</em></li>
     <li><span class="aj-year">2022</span><span class="aj-place">Singapore</span><em class="aj-coord">1.35° N · 103.82° E</em></li>
   </ol>
-  <a href="/travel/" class="about-journey__link">See the full map <span aria-hidden="true">→</span></a>
+  <a href="/photos/" class="about-journey__link">See the photo archive <span aria-hidden="true">→</span></a>
 </div>
-
-I was Born and raised up in *Anhui, China*(30.64° N, 117.85° E),
-<br>
-Entered college in *Beijing, China*(39°57′N, 116°17′E) and enjoyed four years,
-<br>
-Then studied and interned in *New York City, NY*(40.71° N, 74.01° W) for two years,
-<br>
-In 2020, I returned *Beijing, China*(39°57′N, 116°17′E) and worked for a year,
-<br>
-Now I am living & working in *Singapore, China*(1°17′N, 103°50′E).
-<hr>
-
-> Your time is limited, so don’t waste it living someone else’s life.
-
-#### Blogroll
-* [袁凡](https://yuanfan.rbind.io/)
-* [谢益辉](https://yihui.org/)
-* [于淼](https://yufree.cn/cn/)
-* [R weekly](https://rweekly.org/)
-* [Eugene wei](https://www.eugenewei.com/)
-
-##### Crypto
-* [Vryonis](https://blog.vrypan.net/)

@@ -1,241 +1,154 @@
 ---
-title: Writings
+title: Writing
 layout: default
 permalink: /writings/
-description: For these good old days
+description: Essays, field notes, and unfinished questions.
 ---
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --arch-ink: #111;
-    --arch-muted: #6b6b6b;
-    --arch-rule: #1a1a1a;
-    --arch-red: #c02626;
-    --arch-bg: #fbfaf7;
-    --arch-chip: #f1efe9;
-  }
-  body { background: var(--arch-bg); }
-  .intro-header { display: none !important; }
-
-  .arch-wrap {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 6.5rem 2rem 5rem;
-  }
-
-  .arch-header { text-align: center; margin-bottom: 3.5rem; }
-  .arch-dateline {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 1.05rem;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    color: var(--arch-muted);
-    margin: 0 0 1rem;
-  }
-  .arch-title {
-    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-    letter-spacing: .02em;
-    line-height: 1;
-    color: var(--arch-ink);
-    margin: 0 0 1.1rem;
-  }
-  .arch-subtitle {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 1.35rem;
-    color: var(--arch-muted);
-    margin: 0;
-  }
-
-  .arch-rule {
-    border: 0;
-    border-top: 2px solid var(--arch-rule);
-    margin: 2.5rem auto 2rem;
-    max-width: 100%;
-  }
-
-  /* Tag filter */
-  .arch-tags {
-    display: flex; flex-wrap: wrap; gap: .5rem .55rem;
-    justify-content: center;
-    margin: 0 0 3.5rem;
-    padding: 0;
-  }
-  .arch-tags a {
-    display: inline-flex; align-items: baseline; gap: .35rem;
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 1.1rem;
-    padding: .42rem .95rem;
-    color: var(--arch-ink);
-    background: var(--arch-chip);
-    border-radius: 999px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background .15s ease, color .15s ease;
-    line-height: 1.1;
-  }
-  .arch-tags a sup {
-    font-family: 'Inter', sans-serif;
-    font-size: .85rem;
-    color: var(--arch-muted);
-    font-weight: 500;
-    top: -.2em;
-  }
-  .arch-tags a:hover { background: #111; color: #fff; }
-  .arch-tags a:hover sup { color: rgba(255,255,255,.7); }
-  .arch-tags a.arch-tag--active { background: #111; color: #fff; }
-  .arch-tags a.arch-tag--active sup { color: rgba(255,255,255,.7); }
-
-  /* Year separators */
-  .arch-year {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 2.5rem;
-    padding: 2.5rem 0;
-    border-top: 1px solid #d9d5cc;
-  }
-  .arch-year:first-of-type { border-top: 2px solid var(--arch-rule); }
-  .arch-year__label {
-    font-family: 'Cinzel', 'Playfair Display', serif;
-    font-weight: 600;
-    font-size: 2.2rem;
-    letter-spacing: .03em;
-    color: var(--arch-ink);
-    position: sticky;
-    top: 2rem;
-    align-self: start;
-  }
-  .arch-year__list { display: flex; flex-direction: column; gap: 1.8rem; }
-
-  .arch-item { padding-bottom: 1.6rem; border-bottom: 1px solid #e5e1d7; }
-  .arch-item:last-child { border-bottom: 0; }
-  .arch-item a { text-decoration: none; color: inherit; display: block; }
-  .arch-item__date {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 1.1rem;
-    color: var(--arch-muted);
-    margin: 0 0 .35rem;
-    letter-spacing: .02em;
-  }
-  .arch-item__title {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 700;
-    font-size: 1.55rem;
-    line-height: 1.25;
-    color: var(--arch-ink);
-    margin: 0 0 .35rem;
-    transition: color .15s ease;
-  }
-  .arch-item a:hover .arch-item__title { color: var(--arch-red); }
-  .arch-item__subtitle {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 1.2rem;
-    color: var(--arch-muted);
-    font-style: italic;
-    margin: 0;
-    line-height: 1.4;
-  }
-
-  .arch-hide { display: none !important; }
-
-  @media (max-width: 720px) {
-    .arch-wrap { padding: 5rem 1.2rem 4rem; }
-    .arch-year { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 0; }
-    .arch-year__label { position: static; font-size: 1.6rem; }
-    .arch-item__title { font-size: 1.25rem; }
-  }
-</style>
-
-<div class="arch-wrap">
-  <header class="arch-header">
-    <p class="arch-dateline">The Archive · Since 2018</p>
-    <h1 class="arch-title">Writings</h1>
-    <!-- hero intentionally omitted; layout: default skips intro-header -->
-    <p class="arch-subtitle">For these good old days.</p>
+<div class="archive">
+  <header class="archive__header archive__header--illustrated">
+    <div class="archive__header-copy">
+      <p class="eyebrow">Since 2018</p>
+      <h1 class="display">Writing.</h1>
+      <p class="lede archive__intro">Essays, field notes, and unfinished questions. Arranged by year, without pretending the thinking is ever finished.</p>
+    </div>
+    <figure class="archive__art" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="{{ site.baseurl }}/img/illustrations/writing-connection.webp">
+        <img src="{{ site.baseurl }}/img/illustrations/writing-connection.png" alt="" width="1000" height="684" decoding="async" fetchpriority="high">
+      </picture>
+    </figure>
   </header>
 
-  <nav id="tag_cloud" class="arch-tags js-tags" aria-label="Filter by tag">
-    <a class="tag-button--all arch-tag--active" data-encode="">Show All <sup>{{ site.posts.size }}</sup></a>
+  <nav id="tag-cloud" class="archive-tags" aria-label="Filter writing by tag">
+    <a class="is-active" href="#" data-tag="">All · {{ site.posts.size }}</a>
     {% capture tags %}
-    {% for tag in site.tags %}
-    <a data-sort="{{ site.posts.size | minus: tag[1].size | prepend: '0000' | slice: -4, 4 }}"
-       data-encode="{{ tag[0] | strip | url_encode }}"
-       class="tag-button"
-       title="{{ tag[0] }}" rel="{{ tag[1].size }}">{{ tag[0] }} <sup>{{ tag[1].size }}</sup></a>
-    {% endfor %}
+      {% for tag in site.tags %}
+        <a href="#" data-sort="{{ site.posts.size | minus: tag[1].size | prepend: '0000' | slice: -4, 4 }}" data-tag="{{ tag[0] | strip | url_encode }}">{{ tag[0] }} · {{ tag[1].size }}</a>
+      {% endfor %}
     {% endcapture %}
     {{ tags | split:'</a>' | sort | join:'</a>' }}
   </nav>
 
-  <div class="js-result">
-    {%- assign _sorted_list = site.posts | sort: 'date' | reverse -%}
-    {%- assign _date = '' -%}
-    {%- for _article in _sorted_list -%}
-      {%- assign _tags = '' -%}
-      {%- for _tag in _article.tags -%}
-        {%- assign _tag_encode = _tag | strip | url_encode -%}
-        {%- if forloop.last -%}
-          {%- assign _tags = _tags | append: _tag_encode -%}
-        {%- else -%}
-          {%- assign _tags = _tags | append: _tag_encode | append: ',' -%}
-        {%- endif -%}
-      {%- endfor -%}
-
-      {%- assign _currentdate = _article.date | date: '%Y' -%}
-      {%- if _currentdate != _date -%}
+  <div id="archive-results">
+    {%- assign sorted_posts = site.posts | sort: 'date' | reverse -%}
+    {%- assign current_year = '' -%}
+    {%- for article in sorted_posts -%}
+      {%- capture encoded_tags -%}{%- for tag in article.tags -%}{{ tag | strip | url_encode }}{% unless forloop.last %},{% endunless %}{%- endfor -%}{%- endcapture -%}
+      {%- assign year = article.date | date: '%Y' -%}
+      {%- if year != current_year -%}
         {%- unless forloop.first -%}</div></section>{%- endunless -%}
-        <section class="arch-year">
-          <div class="arch-year__label">{{ _currentdate }}</div>
-          <div class="arch-year__list">
-        {%- assign _date = _currentdate -%}
+        <section class="archive-year">
+          <div class="archive-year__label">{{ year }}</div>
+          <div class="archive-year__list">
+        {%- assign current_year = year -%}
       {%- endif -%}
-
-        <article class="arch-item item" data-tags="{{ _tags }}">
-          <a href="{{ _article.url | prepend: site.baseurl }}">
-            <p class="arch-item__date">{{ _article.date | date: "%B %-d" }}</p>
-            <h2 class="arch-item__title">{{ _article.title }}</h2>
-            {% if _article.subtitle %}<p class="arch-item__subtitle">{{ _article.subtitle }}</p>{% endif %}
+        <article class="archive-item" data-tags="{{ encoded_tags }}">
+          <a href="{{ article.url | prepend: site.baseurl }}">
+            <time class="archive-item__date" datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%b %-d" }}</time>
+            <div>
+              <h2 class="archive-item__title">{{ article.title }}</h2>
+              {% if article.subtitle %}<p class="archive-item__subtitle">{{ article.subtitle }}</p>{% endif %}
+            </div>
           </a>
         </article>
-
       {%- if forloop.last -%}</div></section>{%- endif -%}
     {%- endfor -%}
   </div>
+  <nav id="archive-pagination" class="archive-pagination" aria-label="Writing pages"></nav>
 </div>
 
 <script>
-(function(){
-  var tags = document.querySelectorAll('#tag_cloud a');
-  var items = document.querySelectorAll('.arch-item');
-  var sections = document.querySelectorAll('.arch-year');
+  (function () {
+    var filters = document.querySelectorAll('#tag-cloud a');
+    var items = document.querySelectorAll('.archive-item');
+    var years = document.querySelectorAll('.archive-year');
+    var pagination = document.getElementById('archive-pagination');
+    var perPage = 12;
+    var activeTag = '';
+    var currentPage = 1;
 
-  function filter(encoded){
-    var visibleBySection = [];
-    sections.forEach(function(sec){ visibleBySection.push(0); });
-    items.forEach(function(item){
-      var t = item.getAttribute('data-tags') || '';
-      var match = !encoded || t.split(',').indexOf(encoded) !== -1;
-      item.classList.toggle('arch-hide', !match);
-    });
-    sections.forEach(function(sec){
-      var anyVisible = sec.querySelectorAll('.arch-item:not(.arch-hide)').length > 0;
-      sec.classList.toggle('arch-hide', !anyVisible);
-    });
-  }
+    function matches(item) {
+      var tags = (item.getAttribute('data-tags') || '').split(',');
+      return !activeTag || tags.indexOf(activeTag) !== -1;
+    }
 
-  tags.forEach(function(a){
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      tags.forEach(function(x){ x.classList.remove('arch-tag--active'); });
-      a.classList.add('arch-tag--active');
-      filter(a.getAttribute('data-encode') || '');
+    function updateUrl() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (activeTag) params.set('tag', decodeURIComponent(activeTag)); else params.delete('tag');
+        if (currentPage > 1) params.set('page', currentPage); else params.delete('page');
+        var query = params.toString();
+        history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
+      } catch (error) {}
+    }
+
+    function pageButton(label, page, current, ariaLabel) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.setAttribute('aria-label', ariaLabel || ('Page ' + page));
+      if (current) {
+        button.className = 'is-current';
+        button.setAttribute('aria-current', 'page');
+      }
+      button.addEventListener('click', function () {
+        currentPage = page;
+        render();
+        updateUrl();
+        document.getElementById('archive-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return button;
+    }
+
+    function renderPagination(totalPages) {
+      pagination.innerHTML = '';
+      pagination.classList.toggle('is-hidden', totalPages <= 1);
+      if (totalPages <= 1) return;
+      if (currentPage > 1) pagination.appendChild(pageButton('←', currentPage - 1, false, 'Previous page'));
+      for (var page = 1; page <= totalPages; page += 1) {
+        pagination.appendChild(pageButton(String(page).padStart(2, '0'), page, page === currentPage));
+      }
+      if (currentPage < totalPages) pagination.appendChild(pageButton('→', currentPage + 1, false, 'Next page'));
+    }
+
+    function render() {
+      var visible = Array.prototype.filter.call(items, matches);
+      var totalPages = Math.max(1, Math.ceil(visible.length / perPage));
+      currentPage = Math.min(Math.max(currentPage, 1), totalPages);
+      var start = (currentPage - 1) * perPage;
+      var pageItems = visible.slice(start, start + perPage);
+      items.forEach(function (item) { item.classList.toggle('is-hidden', pageItems.indexOf(item) === -1); });
+      years.forEach(function (year) {
+        year.classList.toggle('is-hidden', !year.querySelector('.archive-item:not(.is-hidden)'));
+      });
+      renderPagination(totalPages);
+    }
+
+    filters.forEach(function (filter) {
+      filter.addEventListener('click', function (event) {
+        event.preventDefault();
+        filters.forEach(function (item) { item.classList.remove('is-active'); });
+        filter.classList.add('is-active');
+        activeTag = filter.getAttribute('data-tag') || '';
+        currentPage = 1;
+        render();
+        updateUrl();
+      });
     });
-  });
-})();
+
+    var params = new URLSearchParams(window.location.search);
+    var initialTag = params.get('tag');
+    var initialPage = parseInt(params.get('page'), 10);
+    if (initialTag) {
+      var target = Array.prototype.find.call(filters, function (filter) { return decodeURIComponent(filter.getAttribute('data-tag') || '') === initialTag; });
+      if (target) {
+        filters.forEach(function (item) { item.classList.remove('is-active'); });
+        target.classList.add('is-active');
+        activeTag = target.getAttribute('data-tag') || '';
+      }
+    }
+    if (!isNaN(initialPage)) currentPage = initialPage;
+    render();
+  }());
 </script>

@@ -26,8 +26,16 @@ permalink: pretty
 paginate: 7
 #specifies how many items should be displayed per page
 paginate_path: "/blog/page:num/"
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md","README.zh.md"]
-anchorjs: true
+exclude:
+  - less
+  - node_modules
+  - Gruntfile.js
+  - package.json
+  - package-lock.json
+  - README.md
+  - README.zh.md
+  - scripts
+anchorjs: false
 
 # Sidebar settings
 sidebar: false                       # whether or not using Sidebar.
@@ -45,7 +53,6 @@ featured-condition-size: 1             # A tag will be featured if the size of i
 plugins:
   - jekyll-paginate
   - jekyll-feed
-  - jekyll-minifier
   - jekyll-sitemap
 
 
@@ -74,7 +81,7 @@ ga_domain: shanj21.com
 
 # Progressive Web Apps
 chrome-tab-theme-color: "#000000"
-service-worker: true
+service-worker: false
 
 ## Gallery Base URL
 #thumbsurl: "../img/thumbs/"
@@ -85,20 +92,10 @@ sass:
   sass_dir: _sass
   style: compressed
 
-## Reduce responsive time
-exclude:
-    - node_modules
-
-## Reduce the local rendering time
-incremental: true
-
-## Responsive_images
-plugins:
-  - jekyll-responsive-image
-
-responsive_image:
-  template: _includes/responsive-image.html
-  sizes:
-    - width: 480
-    - width: 800
-    - width: 1200
+# Every entry in Writing uses the article reading layout by default.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

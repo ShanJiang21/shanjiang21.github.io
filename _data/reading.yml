@@ -36,15 +36,46 @@
   status: reading
   takeaway: "A quiet life can still be a complete one."
 
+- title: "The Elements of Style"
+  author: "William Strunk Jr. & E. B. White"
+  isbn: "9780205309023"
+  year: 2026
+  status: reading
+
 # --- FINISHED -------------------------------------------------------------
 
-- title: "大江大河1949"
-  author: "李英桃"
+- title: "Yellowface"
+  author: "R. F. Kuang"
+  isbn: "9780063250833"
+  year: 2026
+
+- title: "Klara and the Sun"
+  author: "Kazuo Ishiguro"
+  isbn: "9780593318171"
+  year: 2026
+
+- title: "巨流河"
+  author: "齐邦媛"
+  isbn: "9787108043467"
+  year: 2026
+
+- title: "大江大海1949"
+  author: "龙应台"
   cover: "/img/books/lyt_1949.jpg"
   year: 2024
   rating: 5
   favorite: true
   takeaway: "所有的颠沛流离，最终都由大江走向大海。"
+
+- title: "台北人"
+  author: "白先勇"
+  isbn: "9789573305286"
+  year: 2024
+
+- title: "追风筝的人"
+  author: "卡勒德·胡赛尼"
+  isbn: "9787208061644"
+  year: 2024
 
 - title: "Pride and Prejudice"
   author: "Jane Austen"

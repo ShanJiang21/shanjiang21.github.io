@@ -1,0 +1,168 @@
+---
+title: Photos
+layout: default
+description: Travel photographs and a private record of growing up.
+permalink: /photos/
+---
+
+<style>
+  .photos-hub {
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 76px 28px 40px;
+  }
+  .photos-hub__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    align-items: end;
+    gap: 70px;
+    padding: 34px 0 74px;
+  }
+  .photos-hub__intro {
+    margin: 26px 0 0;
+    max-width: 610px;
+  }
+  .photos-hub__note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .photo-paths {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .photo-path {
+    min-height: 410px;
+    padding: 28px;
+    border-radius: 22px;
+    background: #eceff1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-path:first-child {
+    background: #236653;
+    color: #f7f8f9;
+  }
+  .photo-path:nth-child(2) { background: #f3d7cf; }
+  .photo-path:nth-child(3) { background: #dbe8f6; }
+  .photo-path__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .photo-path__status {
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .photo-path--private .photo-path__status {
+    background: rgba(22, 22, 22, 0.08);
+  }
+  .photo-path__number {
+    position: absolute;
+    top: 72px;
+    right: 24px;
+    color: rgba(255, 255, 255, 0.12);
+    font-family: var(--display);
+    font-size: clamp(7rem, 16vw, 12rem);
+    font-weight: 560;
+    line-height: 0.8;
+  }
+  .photo-path--private .photo-path__number {
+    color: rgba(22, 22, 22, 0.06);
+  }
+  .photo-path__title {
+    margin: 0 0 12px;
+    font-family: var(--display);
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+    font-weight: 560;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+  .photo-path__description {
+    max-width: 31ch;
+    margin: 0;
+    color: currentColor;
+    opacity: 0.72;
+    font-size: 0.96rem;
+  }
+  .photo-path__action {
+    margin-top: 28px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .photo-path[href] { transition: transform 0.22s ease; }
+  .photo-path[href]:hover { transform: translateY(-3px); }
+  @media (max-width: 760px) {
+    .photos-hub { padding: 38px 20px 20px; }
+    .photos-hub__header { grid-template-columns: 1fr; gap: 22px; padding: 24px 0 48px; }
+    .photo-paths { grid-template-columns: 1fr; }
+    .photo-path { min-height: 340px; }
+  }
+</style>
+
+<div class="photos-hub">
+  <header class="photos-hub__header">
+    <div>
+      <p class="eyebrow">Photos</p>
+      <h1 class="display">Three ways<br>to remember.</h1>
+      <p class="lede photos-hub__intro">Travel holds the distance. Foodie remembers the table. Growing up keeps the ordinary days close.</p>
+    </div>
+    <p class="photos-hub__note">Three archives for three different rhythms of memory.</p>
+  </header>
+
+  <section class="photo-paths" aria-label="Photo archives">
+    <a class="photo-path" href="{{ site.baseurl }}/travel/">
+      <div class="photo-path__top">
+        <span>Travel</span>
+        <span class="photo-path__status">Public archive</span>
+      </div>
+      <span class="photo-path__number" aria-hidden="true">01</span>
+      <div>
+        <h2 class="photo-path__title">Travel</h2>
+        <p class="photo-path__description">旅行 photo dumps。地点、拍摄时间和沿途留下的照片。</p>
+        <p class="photo-path__action">Open the archive&nbsp;↗</p>
+      </div>
+    </a>
+
+    <a class="photo-path photo-path--private" href="{{ site.baseurl }}/foodie/">
+      <div class="photo-path__top">
+        <span>Foodie</span>
+        <span class="photo-path__status">Food diary</span>
+      </div>
+      <span class="photo-path__number" aria-hidden="true">02</span>
+      <div>
+        <h2 class="photo-path__title">Foodie</h2>
+        <p class="photo-path__description">吃过的、记住的，以及想再回去的一餐。</p>
+        <p class="photo-path__action">Open the diary&nbsp;↗</p>
+      </div>
+    </a>
+
+    <article class="photo-path photo-path--private">
+      <div class="photo-path__top">
+        <span>Growing up</span>
+        <span class="photo-path__status">Family archive</span>
+      </div>
+      <span class="photo-path__number" aria-hidden="true">03</span>
+      <div>
+        <h2 class="photo-path__title">Growing up</h2>
+        <p class="photo-path__description">孩子的成长记录。日常、第一次和慢慢长大的痕迹。</p>
+        <p class="photo-path__action">A family record</p>
+      </div>
+    </article>
+  </section>
+</div>
