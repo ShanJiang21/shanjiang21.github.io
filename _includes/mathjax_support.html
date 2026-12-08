@@ -1,3 +1,13 @@
+<!--
+  Single MathJax entry point (MathJax 2.7.5), loaded from _layouts/post.html
+  when a post sets `mathjax: true` in its front matter.
+
+  kramdown rewrites `$$ ... $$` into `\( ... \)` (inline) or
+  <script type="math/tex; mode=display"> (block) before MathJax runs, so the
+  inline delimiter must be `\(`. A bare `$` is deliberately NOT a delimiter:
+  it collides with currency ("$10,000 per megabyte"). Write inline math as
+  `$$x$$` in Markdown, not `$x$`.
+-->
 <script type="text/x-mathjax-config">
   MathJax.Hub.Config({
     TeX: {
@@ -9,9 +19,9 @@
       scale: 90
     },
     tex2jax: {
-      inlineMath: [ ['$','$'] ],
-      displayMath: [ ['$$','$$'] ],
-      processEscapes: true,
+      inlineMath: [ ['\\(', '\\)'] ],
+      displayMath: [ ['$$', '$$'], ['\\[', '\\]'] ],
+      processEscapes: true
     }
   });
 </script>
