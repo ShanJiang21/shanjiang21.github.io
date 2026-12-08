@@ -1,5 +1,6 @@
 ---
 layout: post
+mathjax: true
 title: NLP neural networks
 date: 2019-10-31 23:32:24.000000000 +09:00
 author: Shan Jiang
@@ -8,7 +9,6 @@ tags:
     - Computational Social Science
 ---
 
-<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script>
 
 ### Neural Networks and NLP
 
@@ -86,7 +86,6 @@ text_2 = re.sub('\W', ' ', text_1)
 
 #### Wrangling Web data
 
-<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script>
 
 
 
