@@ -2,7 +2,7 @@
 title: Amateur in a new metaverse
 subtitle: 我们不是只有现在么？
 author: "Shan J."
-header-img: "img/enlight_85.png"
+header-img: "img/enlight85.PNG"
 date: 2021-08-08 11:48:24.000000000 +08:00
 layout: post
 categories:
