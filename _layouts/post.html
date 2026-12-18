@@ -5,6 +5,11 @@ layout: default
 {% if page.kind == "note" %}
 <article class="note-page">
   <h1 class="sr-only">Note from {{ page.date | date: "%B %-d, %Y" }}</h1>
+  {% if page.image %}
+  <figure class="aside-card__figure">
+    <img src="{{ page.image | prepend: site.baseurl }}" alt="{{ page.image_alt | escape }}" decoding="async">
+  </figure>
+  {% endif %}
   <div class="note-page__text">{{ content }}</div>
   <p class="note-page__meta">
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
