@@ -31,7 +31,12 @@ description: Essays, field notes, and unfinished questions.
     </header>
     <div class="aside-board">
       {% for note in notes %}
-      <article class="aside-card">
+      <article class="aside-card" data-reveal style="--i: {{ forloop.index0 }}">
+        {% if note.image %}
+        <figure class="aside-card__figure">
+          <img src="{{ note.image | prepend: site.baseurl }}" alt="{{ note.image_alt | escape }}" loading="lazy" decoding="async">
+        </figure>
+        {% endif %}
         <div class="aside-card__text">{{ note.content }}</div>
         <p class="aside-card__meta">
           <a href="{{ note.url | prepend: site.baseurl }}"><time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%b %-d, %Y" }}</time></a>
