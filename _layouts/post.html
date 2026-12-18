@@ -2,36 +2,67 @@
 layout: default
 ---
 
+{% if page.kind == "note" %}
+<article class="note-page">
+  <h1 class="sr-only">Note from {{ page.date | date: "%B %-d, %Y" }}</h1>
+  <div class="note-page__text">{{ content }}</div>
+  {%- assign card_images = page.images -%}
+  {%- if card_images == nil or card_images.size == 0 -%}
+    {%- if page.image -%}
+      {%- assign card_images = page.image | split: "||" -%}
+    {%- endif -%}
+  {%- endif -%}
+  {% include aside-photos.html photos=card_images alt=page.image_alt %}
+  <p class="note-page__meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    {% if page.tags.size > 0 %}<span aria-hidden="true"> · </span>{{ page.tags | join: " · " }}{% endif %}
+  </p>
+  <a class="note-page__back" href="{{ site.baseurl }}/writings/">← All writing</a>
+</article>
+{% else %}
 <article class="article">
   <header class="article__header">
-    <p class="eyebrow">{{ site.title }}</p>
+    <p class="article__section">{{ page.section_label | default: 'Essay' | escape }}</p>
     <h1 class="article__title">{{ page.title }}</h1>
-    {% if page.subtitle %}<p class="article__subtitle">{{ page.subtitle }}</p>{% endif %}
+    {% if page.subtitle %}<p class="article__subtitle">{{ page.subtitle }}</p>{% elsif page.dek %}<p class="article__subtitle">{{ page.dek | escape }}</p>{% endif %}
     {% assign words = content | number_of_words %}
     {% assign minutes = words | divided_by: 220 %}
     {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
     {% assign article_author = page.author | default: "Shan Jiang" %}
     <div class="article__byline">
-      <a class="article__author-avatar" href="{{ site.baseurl }}/about/" aria-label="About {{ article_author | escape }}">
-        <picture>
-          <source type="image/webp" srcset="{{ site.baseurl }}/img/generated/640/avatar.jpg.webp">
-          <img src="{{ site.baseurl }}{{ site.sidebar-avatar }}" alt="{{ article_author | escape }}" width="514" height="640" decoding="async">
-        </picture>
-      </a>
       <div class="article__author-copy">
-        <a class="article__author-name" href="{{ site.baseurl }}/about/">{{ article_author }}</a>
+        <a class="article__author-name" href="{{ site.baseurl }}/about/">By {{ article_author }}</a>
         <div class="article__meta">
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
           <span class="article__meta-separator" aria-hidden="true">·</span>
           <span>{{ minutes }} min read</span>
         </div>
       </div>
-      <button class="article__share-trigger" type="button" aria-haspopup="dialog" aria-controls="article-share-dialog">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 12.8 15.8 8m-7.3 3.2 7.3 4.8M6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm11.5-5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
-        <span>Share</span>
-      </button>
+
     </div>
   </header>
+
+  {% assign hero_clean = page.header-img | default: '' | strip | remove_first: 'img/' %}
+  {% if hero_clean != '' %}
+  <figure class="article__hero{% if hero_clean contains 'illustrations/' %} article__hero--art{% endif %}">
+    <a href="{{ page.header-img | relative_url }}" aria-label="View full cover">
+    <picture>
+      {% unless hero_clean contains '.svg' %}
+      <source type="image/webp"
+        srcset="{{ site.baseurl }}/img/generated/640/{{ hero_clean }}.webp 640w, {{ site.baseurl }}/img/generated/1200/{{ hero_clean }}.webp 1200w"
+        sizes="(max-width: 1200px) 100vw, 1200px">
+      {% endunless %}
+      <img src="{{ site.baseurl }}/{{ page.header-img }}" alt="{{ page.header-img-alt | escape }}" width="1200" height="800" decoding="async" fetchpriority="high">
+    </picture>
+    </a>
+    {% if page.header-img-credit %}
+      {% assign source = page.header-img-credit-href %}
+      {% assign first_char = source | slice: 0 %}
+      {% if first_char == '/' %}{% assign source = source | relative_url %}{% elsif source and source contains '://' %}{% elsif source %}{% assign source = source | prepend: 'https://' %}{% endif %}
+      <figcaption>{% if hero_clean contains 'illustrations/' %}Illustration by{% else %}Image by{% endif %} {% if source %}<a href="{{ source | escape }}" rel="noopener">{{ page.header-img-credit | escape }}</a>{% else %}{{ page.header-img-credit | escape }}{% endif %}</figcaption>
+    {% endif %}
+  </figure>
+  {% endif %}
 
   <div class="article__reading">
     <aside class="article__outline" aria-label="Article navigation" hidden>
@@ -54,30 +85,28 @@ layout: default
             {% for tag in page.tags %}<a href="{{ site.baseurl }}/writings/?tag={{ tag | strip | url_encode }}">{{ tag | escape }}</a>{% else %}<span class="article-details__empty">No tags yet.</span>{% endfor %}
           </dd>
         </dl>
+      <button class="article__share-trigger" type="button" aria-haspopup="dialog" aria-controls="article-share-dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 12.8 15.8 8m-7.3 3.2 7.3 4.8M6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm11.5-5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
+        <span>Share</span>
+      </button>
         <a class="article-details__back" href="{{ site.baseurl }}/writings/">← All writing</a>
       </div>
     </aside>
 
     <div class="article__main">
-  {% assign hero_clean = page.header-img | default: '' | strip | remove_first: 'img/' %}
-  {% if hero_clean != '' %}
-  <figure class="article__hero">
-    <picture>
-      <source type="image/webp"
-        srcset="{{ site.baseurl }}/img/generated/640/{{ hero_clean }}.webp 640w, {{ site.baseurl }}/img/generated/1200/{{ hero_clean }}.webp 1200w"
-        sizes="(max-width: 760px) 100vw, 720px">
-      <img src="{{ site.baseurl }}/{{ page.header-img }}" alt="" width="1200" height="800" decoding="async" fetchpriority="high">
-    </picture>
-    {% if page.header-img-credit %}<figcaption>Image by <a href="//{{ page.header-img-credit-href }}" rel="noopener">{{ page.header-img-credit }}</a></figcaption>{% endif %}
-  </figure>
-  {% endif %}
-
   {% if page.multilingual %}
   <div class="post-container">{% include multilingual-sel.html %}</div>
   {% endif %}
 
-    <div id="article-content" class="article__body post-container" tabindex="-1">
-      {{ content }}
+    {% assign body_lang = page.lang %}
+    {% unless body_lang %}
+      {% assign sample = content | strip_html | truncate: 1200, '' %}
+      {% if sample contains '。' or sample contains '，' or sample contains '、' %}
+        {% assign body_lang = 'zh-Hans' %}
+      {% endif %}
+    {% endunless %}
+    <div id="article-content" class="article__body post-container" tabindex="-1"{% if body_lang %} lang="{{ body_lang | escape }}"{% endif %}>
+      {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
     </div>
     </div>
   </div>
@@ -120,3 +149,4 @@ layout: default
 {% if page.mathjax %}{% include mathjax_support.html %}{% endif %}
 
 <script defer src="{{ site.baseurl }}/js/article-navigation.js?v=20261208a"></script>
+{% endif %}
