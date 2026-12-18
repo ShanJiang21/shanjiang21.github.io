@@ -295,140 +295,6 @@ multilingual: true
   .post-container details.ab-archive h4,
   .post-container details.ab-archive h5 { margin-top: 1.6rem; }
 
-  /* A compact chronological map. */
-  .about-journey {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    margin: 1.5rem 0 2.4rem;
-    position: relative;
-  }
-  .about-journey::before { content: none; }
-  .about-journey__eyebrow {
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 0.92rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ab-ink);
-    font-weight: 600;
-    margin: 0 0 0.8rem;
-  }
-  .about-journey__list {
-    --journey-progress: 0;
-    position: relative;
-    display: block;
-    list-style: none;
-    padding: 0.15rem 0;
-    margin: 0 0 1.1rem;
-    overflow: visible;
-  }
-  .about-journey__list::before {
-    content: "";
-    position: absolute;
-    left: 4.15rem;
-    top: 1.75rem;
-    bottom: 1.75rem;
-    width: 1px;
-    background: color-mix(in srgb, var(--ab-rule) 90%, transparent);
-  }
-  .about-journey__list::after {
-    content: "";
-    position: absolute;
-    left: 4.15rem;
-    top: 1.75rem;
-    width: 1px;
-    height: calc((100% - 3.5rem) * var(--journey-progress));
-    background: var(--ab-blue);
-    transition: height 0.12s linear;
-  }
-  .about-journey__list li {
-    display: grid;
-    grid-template-columns: 4.15rem minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 1.65rem;
-    min-width: 0;
-    min-height: 3.45rem;
-    padding: 0.55rem 0;
-    border-bottom: 0;
-    text-align: left;
-    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
-    position: relative;
-  }
-  .about-journey__list li:last-child { border-bottom: 0; }
-  .about-journey__list li::before {
-    content: "";
-    position: absolute;
-    left: calc(4.15rem - 4px);
-    top: calc(50% - 4px);
-    width: 8px;
-    height: 8px;
-    border: 2px solid var(--ab-bg);
-    border-radius: 50%;
-    background: var(--ab-bg);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ab-blue) 55%, var(--ab-rule));
-    z-index: 2;
-    transition: transform 0.28s ease,background-color 0.28s ease,box-shadow 0.28s ease;
-  }
-  .about-journey__list li::after { content: none; }
-  .about-journey__list li:hover::before { transform: scale(1.3); }
-  .about-journey__list li.is-passed::before {
-    background: var(--ab-blue);
-    box-shadow: 0 0 0 1px var(--ab-blue),0 0 0 4px color-mix(in srgb, var(--ab-blue) 12%, transparent);
-  }
-  .aj-year {
-    grid-column: 1;
-    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
-    font-weight: 700;
-    font-size: 0.8rem;
-    color: var(--ab-ink);
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
-  }
-  .aj-place {
-    grid-column: 2;
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 0.94rem;
-    color: var(--ab-ink);
-    letter-spacing: -0.012em;
-  }
-  .aj-coord {
-    grid-column: 3;
-    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 0.7rem;
-    letter-spacing: 0.025em;
-    color: var(--ab-muted);
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
-  .about-journey__link {
-    font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace;
-    font-size: 0.76rem;
-    font-weight: 650;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ab-ink) !important;
-    border-bottom: 1px solid var(--ab-ink) !important;
-    padding-bottom: 2px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    transition: color 0.2s, border-color 0.2s, gap 0.2s;
-  }
-  .about-journey__link:hover { color: var(--ab-blue) !important; border-color: var(--ab-blue) !important; gap: 0.7rem; }
-  @media (max-width: 640px) {
-    .about-journey__list::before { left: 3.4rem; }
-    .about-journey__list::after { left: 3.4rem; }
-    .about-journey__list li { grid-template-columns: 3.4rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 1.2rem; padding: 0.65rem 0; }
-    .about-journey__list li::before { left: calc(3.4rem - 4px); }
-    .aj-year { grid-column: 1; grid-row: 1 / span 2; }
-    .aj-place { grid-column: 2; grid-row: 1; }
-    .aj-coord { grid-column: 2; grid-row: 2; margin-top: 0.12rem; }
-  }
-
   .ab-history {
     width: calc(100% - 194px);
     max-width: 706px;
@@ -504,15 +370,15 @@ multilingual: true
       <article class="life-timeline__item">
         <p class="life-timeline__time">2022 至 2023</p>
         <div>
-          <h3>跨境电商</h3>
+          <h3>新加坡，跨境电商</h3>
           <p>我搬到新加坡，负责跨境电商的推荐策略。</p>
         </div>
       </article>
       <article class="life-timeline__item">
         <p class="life-timeline__time">2020 至 2022</p>
         <div>
-          <h3>初做产品经理</h3>
-          <p>回到北京后，我在互联网公司开始做产品，也在上海生活过一段时间。</p>
+          <h3>北京和上海，初做产品经理</h3>
+          <p>回到北京后，我在互联网公司开始做产品，2021 年也在上海生活过一段时间。</p>
         </div>
       </article>
       <article class="life-timeline__item">
@@ -523,10 +389,17 @@ multilingual: true
         </div>
       </article>
       <article class="life-timeline__item">
-        <p class="life-timeline__time">更早以前</p>
+        <p class="life-timeline__time">2014</p>
         <div>
-          <h3>安徽和北京</h3>
-          <p>我在皖南长大，后来到北京读社会学。</p>
+          <h3>北京</h3>
+          <p>我到北京读社会学。</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">1996</p>
+        <div>
+          <h3>安徽</h3>
+          <p>我在皖南长大。</p>
         </div>
       </article>
     </div>
@@ -549,15 +422,15 @@ multilingual: true
       <article class="life-timeline__item">
         <p class="life-timeline__time">2022 to 2023</p>
         <div>
-          <h3>Cross-border products</h3>
+          <h3>Singapore, cross-border products</h3>
           <p>Moved to Singapore and worked on recommendation strategy for cross-border e-commerce.</p>
         </div>
       </article>
       <article class="life-timeline__item">
         <p class="life-timeline__time">2020 to 2022</p>
         <div>
-          <h3>Learning product work</h3>
-          <p>Returned to Beijing and started out as a product manager in consumer internet, with a stop in Shanghai.</p>
+          <h3>Beijing and Shanghai, learning product work</h3>
+          <p>Returned to Beijing and started out as a product manager in consumer internet, with a stop in Shanghai in 2021.</p>
         </div>
       </article>
       <article class="life-timeline__item">
@@ -568,10 +441,17 @@ multilingual: true
         </div>
       </article>
       <article class="life-timeline__item">
-        <p class="life-timeline__time">Before</p>
+        <p class="life-timeline__time">2014</p>
         <div>
-          <h3>Anhui and Beijing</h3>
-          <p>Grew up in southern Anhui, then studied sociology in Beijing.</p>
+          <h3>Beijing</h3>
+          <p>Studied sociology in Beijing.</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">1996</p>
+        <div>
+          <h3>Anhui</h3>
+          <p>Grew up in southern Anhui.</p>
         </div>
       </article>
     </div>
