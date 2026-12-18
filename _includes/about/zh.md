@@ -17,18 +17,3 @@
 </blockquote>
 
 𓅷𓆏𓃰𓃠𓅿𓂻𓃱𓃗𓅓𓃯𓃰𓃱𓃲𓃵
-
-#### 人生足迹 ｜ Life Journey
-
-<div class="about-journey" markdown="0">
-  <p class="about-journey__eyebrow">Mapping</p>
-  <ol class="about-journey__list" data-journey-progress>
-    <li><span class="aj-year">1996</span><span class="aj-place">Anhui, China</span><em class="aj-coord">30.64° N · 117.85° E</em></li>
-    <li><span class="aj-year">2014</span><span class="aj-place">Beijing</span><em class="aj-coord">39.90° N · 116.41° E</em></li>
-    <li><span class="aj-year">2018</span><span class="aj-place">New York City</span><em class="aj-coord">40.71° N · 74.01° W</em></li>
-    <li><span class="aj-year">2020</span><span class="aj-place">Beijing</span><em class="aj-coord">39.90° N · 116.41° E</em></li>
-    <li><span class="aj-year">2021</span><span class="aj-place">Shanghai</span><em class="aj-coord">31.23° N · 121.47° E</em></li>
-    <li><span class="aj-year">2022</span><span class="aj-place">Singapore</span><em class="aj-coord">1.35° N · 103.82° E</em></li>
-  </ol>
-  <a href="/photos/" class="about-journey__link">查看照片档案 <span aria-hidden="true">→</span></a>
-</div>
