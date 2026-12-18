@@ -11,6 +11,16 @@
   const [prev, next] = controls.querySelectorAll('button');
   let index = 0;
   const buttons = books.map((book,i) => {
+    const toggle = book.querySelector('.book-toggle');
+    const details = book.querySelector('.book-details');
+    details.id = 'book-details-' + i;
+    details.hidden = true;
+    toggle.hidden = false;
+    toggle.setAttribute('aria-controls', details.id);
+    toggle.onclick = () => {
+      details.hidden = !details.hidden;
+      toggle.setAttribute('aria-expanded', String(!details.hidden));
+    };
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'case-book';
@@ -34,7 +44,12 @@
     solid.append(cover,spine);
     button.append(solid);
     track.append(button);
-    button.onclick = () => select(i);
+    button.onclick = () => {
+      select(i);
+      if (caption.getBoundingClientRect().bottom > innerHeight) {
+        caption.scrollIntoView({block:'nearest', behavior:'instant'});
+      }
+    };
     return button;
   });
   function select(i) {
@@ -53,7 +68,10 @@
     });
     controls.querySelector('.case-count').textContent = String(index+1).padStart(2,'0') + ' / ' + limit;
     prev.disabled = next.disabled = limit < 2;
-    caption.replaceChildren(...[...books[index].querySelectorAll('.volume-info,.margin-note')].map(node=>node.cloneNode(true)));
+    caption.replaceChildren(...[...books[index].querySelectorAll('.volume-info,.book-details')].map(node=>node.cloneNode(true)));
+    const details = caption.querySelector('.book-details');
+    details.removeAttribute('id');
+    details.hidden = false;
     const info = caption.querySelector('.volume-info p');
     const title = document.createElement('span');
     title.textContent = caption.querySelector('h3,h4').textContent;

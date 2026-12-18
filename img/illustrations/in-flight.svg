@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="1200" height="800">
+<title>An open novel below an airplane window at dusk</title>
+<defs>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="grain" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" filter="url(#paper)" opacity=".29"/></pattern>
+</defs>
+<rect width="900" height="600" fill="#aa4332"/>
+<defs><clipPath id="window"><rect x="284" y="32" width="332" height="464" rx="156"/></clipPath></defs>
+<path d="M105 0Q-55 300 83 600H0V0M795 0Q965 300 817 600H900V0" fill="#793539"/>
+<rect x="227" y="-20" width="446" height="567" rx="210" fill="#7e3432"/>
+<rect x="239" y="-10" width="422" height="549" rx="198" fill="#e48b52"/>
+<rect x="263" y="15" width="374" height="500" rx="175" fill="#f7d89b"/>
+<g clip-path="url(#window)">
+<rect x="275" width="350" height="500" fill="#678e9a"/>
+<circle cx="490" cy="159" r="67" fill="#ffdf96"/>
+<path fill="#edab84" d="M270 223Q325 200 386 219T628 209V490H270"/>
+<path fill="#f6dfa9" d="M250 254Q283 202 345 226Q375 180 429 219Q475 197 501 240Q537 217 558 235Q612 175 654 233V341H250"/>
+<path fill="#586a76" d="M259 316L350 281L418 307L533 246L645 318V480H259"/>
+<path fill="#334952" d="M280 361L471 304L524 327L650 295V497H275"/>
+<path fill="#fdf0cc" d="M625 325L317 151L309 120L335 140L347 155L633 237"/>
+<path fill="#b64633" d="M317 151L309 120L335 140L347 155Z"/>
+<path fill="none" stroke="#74878a" stroke-width="2" d="M385 178L623 277M481 193L495 245"/>
+</g>
+<path d="M0 511L900 459V600H0" fill="#432f36"/>
+<g transform="translate(445 467) rotate(-6)">
+<path fill="#173f42" d="M-256 -63L0 -33L240 -82L287 119L0 160L-292 135Z"/>
+<g transform="scale(-1 1)"><path fill="#f2c885" d="M0 -32L234 -75L275 106L0 141Z"/><path fill="#ffedbe" d="M0 -32Q58 -95 213 -93L263 86Q93 76 0 135Z"/><g transform="translate(42 -34) rotate(-7) skewX(11)"><path d="M0 0h143" stroke="#af7751" stroke-width="2.6"/><path d="M0 13h138" stroke="#af7751" stroke-width="2.6"/><path d="M0 26h133" stroke="#af7751" stroke-width="2.6"/><path d="M0 39h128" stroke="#af7751" stroke-width="2.6"/><path d="M0 52h143" stroke="#af7751" stroke-width="2.6"/><path d="M0 65h138" stroke="#af7751" stroke-width="2.6"/><path d="M0 78h133" stroke="#af7751" stroke-width="2.6"/><path d="M0 91h128" stroke="#af7751" stroke-width="2.6"/><path d="M0 104h143" stroke="#af7751" stroke-width="2.6"/></g></g><g transform="scale(1 1)"><path fill="#f2c885" d="M0 -32L234 -75L275 106L0 141Z"/><path fill="#ffedbe" d="M0 -32Q58 -95 213 -93L263 86Q93 76 0 135Z"/><g transform="translate(42 -34) rotate(-7) skewX(11)"><path d="M0 0h143" stroke="#af7751" stroke-width="2.6"/><path d="M0 13h138" stroke="#af7751" stroke-width="2.6"/><path d="M0 26h133" stroke="#af7751" stroke-width="2.6"/><path d="M0 39h128" stroke="#af7751" stroke-width="2.6"/><path d="M0 52h143" stroke="#af7751" stroke-width="2.6"/><path d="M0 65h138" stroke="#af7751" stroke-width="2.6"/><path d="M0 78h133" stroke="#af7751" stroke-width="2.6"/><path d="M0 91h128" stroke="#af7751" stroke-width="2.6"/><path d="M0 104h143" stroke="#af7751" stroke-width="2.6"/></g></g>
+<path d="M-1 -31L0 134" stroke="#c98551" stroke-width="4"/>
+<path d="M15 -41L30 126L41 110L54 119L34 -52" fill="#ba4530"/>
+</g>
+
+<rect width="900" height="600" fill="url(#grain)" style="mix-blend-mode:multiply"/>
+</svg>

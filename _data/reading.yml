@@ -16,6 +16,7 @@
 #   status   — "reading" | "finished"  (default: finished)
 #   favorite — true to surface in the Favourites filter
 #   month    — 1-12 (used to sort within a year)
+#   summary  — a short description of the book
 #   takeaway — ONE sentence — the thing that stuck
 #   highlights — list of short quotes you marked
 #   notes_url — internal post link if you've written a longer review
@@ -30,6 +31,7 @@
 # --- CURRENTLY READING ----------------------------------------------------
 
 - title: "Stoner"
+  summary: William Stoner leaves his family’s farm to study agriculture in Missouri. A literature class changes the course of his life, leading him into teaching, a difficult marriage and a bitter dispute over what he owes his students.
   author: "John Williams"
   isbn: "9781590171998"
   year: 2026
@@ -37,6 +39,7 @@
   takeaway: "A quiet life can still be a complete one."
 
 - title: "The Elements of Style"
+  summary: Strunk and White work through the small decisions that shape a sentence. Pairs of examples show how moving a phrase, choosing a concrete verb or cutting a needless word can change what the reader hears.
   author: "William Strunk Jr. & E. B. White"
   isbn: "9780205309023"
   year: 2026
@@ -45,42 +48,50 @@
 # --- FINISHED -------------------------------------------------------------
 
 - title: "走出戈壁"
+  summary: 少年单伟建从北京来到戈壁，在农场度过了六年时光。他写下开荒、修渠和饥饿的日常，也记下了在学校之外靠借书和自学延续的求学路。
   author: "单伟建"
   isbn: "9787520178976"
   year: 2026
 
 - title: "Empire of AI"
+  summary: Karen Hao follows OpenAI from its early research ambitions to the release of ChatGPT. She traces the work behind the models from data labelling offices to the communities supplying water and power to data centres.
   author: "Karen Hao"
   isbn: "9780593657508"
   year: 2026
 
 - title: "Mythos"
+  summary: Stephen Fry retells the Greek myths from the birth of the world to the tangled lives of gods and mortals. A stolen flame, a forbidden box and a disastrous wish reveal the costs of living alongside the gods.
   author: "Stephen Fry"
   isbn: "9781405934138"
   year: 2026
 
 - title: "夜阑京华"
+  summary: 民国年间，何未与谢骛清相遇。战事一次次打乱两人的生活，家业、故土和彼此的安危，都成了他们在聚散之间必须面对的选择。
   author: "墨宝非宝"
   isbn: "9787551163552"
   year: 2026
 
 - title: "Yellowface"
+  summary: After witnessing the death of her more successful friend Athena Liu, June Hayward takes Athena’s unfinished manuscript and publishes it under her own name. The novel follows June as she tries to control the story of how the book came to be.
   author: "R. F. Kuang"
   isbn: "9780063250833"
   notes_url: "/2024/06/23/Real-magic/"
   year: 2025
 
 - title: "Klara and the Sun"
+  summary: Klara, a solar-powered Artificial Friend, watches the street from a shop window until a girl named Josie chooses her. In Josie’s home, Klara sets out to understand an illness and the strange hopes the family has placed in her.
   author: "Kazuo Ishiguro"
   isbn: "9780593318171"
   year: 2025
 
 - title: "巨流河"
+  summary: 齐邦媛从父辈在东北的往事写起，沿着战时求学的足迹一路写到台湾。巨流河与哑口海之间，串起了她一生牵挂的亲友、师长和文学。
   author: "齐邦媛"
   isbn: "9787108043467"
   year: 2025
 
 - title: "大江大海1949"
+  summary: 龙应台从父母的离散经历出发，走访海峡两岸及海外的亲历者。不同阵营的小兵、辗转迁徙的家庭和失去故乡的孩子，讲述了各自经历的1949年。
   author: "龙应台"
   cover: "/img/books/lyt_1949.jpg"
   year: 2024
@@ -89,16 +100,21 @@
   takeaway: "所有的颠沛流离，最终都由大江走向大海。"
 
 - title: "台北人"
+  summary: 白先勇用十四篇小说写一群从大陆来到台北的人。宴席、舞厅和旧友重逢的片刻，让他们记忆里的旧日生活与眼前的城市短暂重叠。
   author: "白先勇"
   isbn: "9789573305286"
   year: 2024
+  takeaway: "最近总是躺在《台北人》怀里睡着，中《一把青》的毒很深。"
+  notes_url: "/side%20notes%20for%20work/yolo/new%20year's%20resolution/2022/01/03/the-big-jump/"
 
 - title: "追风筝的人"
+  summary: 喀布尔的一场风筝比赛后，阿米尔的沉默改变了他与哈桑的友谊。多年后，已在美国定居的他接到一通电话，重新踏上回乡的路。
   author: "卡勒德·胡赛尼"
   isbn: "9787208061644"
   year: 2024
 
 - title: "Pride and Prejudice"
+  summary: With five daughters and an estate destined for a male cousin, Mrs Bennet is determined to arrange good marriages. Elizabeth’s encounters with Mr Darcy put her confidence in her own judgement to the test.
   author: "Jane Austen"
   isbn: "9780141439518"
   year: 2023
@@ -106,6 +122,7 @@
   takeaway: "A witty, insightful commentary on 19th-century English society."
 
 - title: "1984"
+  summary: Winston Smith rewrites old newspaper reports for the Ministry of Truth. Keeping a diary and falling in love with Julia give him a private life in a society determined to control even memory.
   author: "George Orwell"
   isbn: "9780451524935"
   year: 2023
@@ -114,6 +131,7 @@
   takeaway: "A dystopian masterpiece that remains relevant today."
 
 - title: "Little Women"
+  summary: While their father is away during the American Civil War, Meg, Jo, Beth and Amy March grow up in Massachusetts. Each sister imagines a different future and begins to discover what it might cost.
   author: "Louisa May Alcott"
   isbn: "9780316489263"
   year: 2022
@@ -121,6 +139,7 @@
   takeaway: "Sisters as a structure for thinking about ambition."
 
 - title: "The Catcher in the Rye"
+  summary: Expelled from another school, Holden Caulfield spends several days wandering New York before going home. Beneath his complaints about the people he meets runs a longing to protect his younger sister Phoebe.
   author: "J. D. Salinger"
   isbn: "9780316769174"
   year: 2022
@@ -134,6 +153,7 @@
 #   month: 6
 #   rating: 5
 #   favorite: true
+#   summary  — a short description of the book
 #   takeaway: "A single sentence."
 #   highlights:
 #     - "A quote you marked."

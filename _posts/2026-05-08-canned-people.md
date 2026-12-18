@@ -1,5 +1,6 @@
 ---
 kind: note
+home_aside: true
 title: ""
 ---
 

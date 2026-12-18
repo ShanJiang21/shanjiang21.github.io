@@ -6,93 +6,70 @@ description: Essays, field notes, and unfinished questions.
 ---
 
 <div class="archive">
-  <header class="archive__header archive__header--illustrated">
-    <div class="archive__header-copy">
-      <p class="eyebrow">Since 2018</p>
-      <h1 class="display">Writing.</h1>
-      <p class="lede archive__intro">Essays, field notes, and unfinished questions. Longer pieces keep their tags and pages. The short lines stay on cards.</p>
-    </div>
-    <figure class="archive__art" aria-hidden="true">
-      <picture>
-        <source type="image/webp" srcset="{{ site.baseurl }}/img/illustrations/writing-connection.webp">
-        <img src="{{ site.baseurl }}/img/illustrations/writing-connection.png" alt="" width="1000" height="684" decoding="async" fetchpriority="high">
-      </picture>
-    </figure>
-  </header>
-
   {%- assign essays = site.posts | where_exp: "post", "post.kind != 'note'" -%}
   {%- assign notes = site.posts | where_exp: "post", "post.kind == 'note'" -%}
+  {% assign feature = essays.first %}
+  <header class="archive__header">
+    <h1>Writing</h1>
+    <span>Since 2018</span>
+  </header>
+  {% if feature %}
+  <a class="archive-feature" href="{{ feature.url | relative_url }}">
+    {% include post-thumb.html post=feature class="archive-feature__image" loading="eager" %}
+    <div>
+      <span>Latest essay</span>
+      <h2>{{ feature.title | escape }}</h2>
+      <p>{{ feature.dek | default: feature.subtitle | default: feature.content | strip_html | strip | truncate: 110 | escape_once }}</p>
+      <time datetime="{{ feature.date | date_to_xmlschema }}">{{ feature.date | date: "%b %-d, %Y" }}</time>
+    </div>
+  </a>
+  {% endif %}
 
   {% if notes.size > 0 %}
-  <section class="asides" aria-labelledby="asides-title">
-    <header class="archive-section archive-section--asides">
-      <div class="archive-section__heading">
-        <span class="archive-section__icon" aria-hidden="true"></span>
-        <h2 id="asides-title">Asides.</h2>
-        <span class="archive-section__rule" aria-hidden="true"></span>
-      </div>
-      <p>A line of short notes. Open one sheet at a time.</p>
-    </header>
-    <ol class="aside-line">
-      {%- assign aside_year = "" -%}
-      {% for note in notes %}
-      {%- assign note_year = note.date | date: "%Y" -%}
-      {%- if note_year != aside_year -%}
-      <li class="aside-year">{{ note_year }}</li>
-      {%- assign aside_year = note_year -%}
-      {%- endif -%}
-      <li class="aside-stop">
-        <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%b %-d" }}</time>
-        <article class="aside-paper">
-          <button type="button" class="aside-paper__toggle" aria-expanded="false">
-            <span class="aside-paper__preview">{{ note.content | strip_html | strip | truncate: 72 }}</span>
-          </button>
-          <div class="aside-paper__body">
-            <div class="aside-paper__text">{{ note.content }}</div>
-            {%- assign card_images = note.images -%}
-            {%- if card_images == nil or card_images.size == 0 -%}
-              {%- if note.image -%}
-                {%- assign card_images = note.image | split: "||" -%}
-              {%- endif -%}
-            {%- endif -%}
-            {%- if card_images and card_images.size > 0 -%}
-            <div class="aside-card__photos{% if card_images.size > 1 %} aside-card__photos--grid{% endif %}">
-              {%- for photo in card_images -%}
-              {%- assign photo_path = photo | strip -%}
-              {%- if photo_path != "" -%}
-              <figure class="aside-card__figure">
-                <img src="{{ photo_path | prepend: site.baseurl }}" alt="{% if card_images.size == 1 %}{{ note.image_alt | escape }}{% endif %}" loading="lazy" decoding="async">
-              </figure>
-              {%- endif -%}
-              {%- endfor -%}
-            </div>
-            {%- endif -%}
-          </div>
-        </article>
-      </li>
-      {% endfor %}
-    </ol>
-    <script>
-      (function () {
-        var stops = document.querySelectorAll('.aside-stop');
-        stops.forEach(function (stop) {
-          var button = stop.querySelector('.aside-paper__toggle');
-          button.addEventListener('click', function () {
-            var open = stop.classList.contains('is-open');
-            stops.forEach(function (other) {
-              other.classList.remove('is-open');
-              var otherButton = other.querySelector('.aside-paper__toggle');
-              if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
-            });
-            if (!open) {
-              stop.classList.add('is-open');
-              button.setAttribute('aria-expanded', 'true');
-            }
-          });
-        });
-      }());
-    </script>
-  </section>
+  <details class="asides" open id="asides">
+    <summary class="archive-section archive-section--asides">
+      <span class="archive-section__icon" aria-hidden="true"></span>
+      <span id="asides-title">Asides.</span>
+      <span class="aside-count">{{ notes.size }}</span>
+      <span class="aside-chevron" aria-hidden="true"></span>
+    </summary>
+    {% for note in notes %}
+      {% if forloop.index == 6 %}
+      <details class="older-asides">
+        <summary><span>Older asides</span> <span class="aside-count">{{ notes.size | minus: 5 }}</span><span class="aside-chevron" aria-hidden="true"></span></summary>
+      {% endif %}
+      {% assign photos = note.images %}
+      {% if photos.size == 0 or photos == nil %}{% assign photos = note.image | default: '' | split: '||' %}{% endif %}
+      {% assign plain = note.content | strip_html | strip %}
+      {% assign teaser = note.aside_summary | default: note.title | strip %}
+      {% capture stamp %}<time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%b %-d, %Y" }}</time>{% endcapture %}
+      {% if plain.size <= 155 and photos.size == 0 and teaser == '' %}
+        <a class="aside-entry aside-brief" href="{{ note.url | relative_url }}">
+          {{ stamp }}<span class="aside-teaser">{{ note.aside_preview | default: plain | escape_once }}</span>
+        </a>
+      {% else %}
+      {% if teaser == '' %}{% assign teaser = plain | split: '•' | join: ' ' | strip | truncate: 105 %}{% endif %}
+      <details class="aside-entry">
+        <summary>
+          {{ stamp }}
+          <span class="aside-teaser">{{ teaser | default: 'Photo note' | escape_once }}</span>
+          {% if photos.size > 0 %}
+            {% assign thumb = photos.first.src | default: photos.first | strip %}
+            {% unless thumb contains '://' %}{% assign thumb = thumb | relative_url %}{% endunless %}
+            <span class="aside-thumb"><img src="{{ thumb | escape }}" alt="" loading="lazy">{% if photos.size > 1 %}<small>+{{ photos.size | minus: 1 }}</small>{% endif %}</span>
+          {% endif %}
+          <span class="aside-sign" aria-hidden="true"></span>
+        </summary>
+        <div class="aside-content">
+          {{ note.content }}
+          {% include aside-photos.html photos=photos alt=note.image_alt %}
+          <a class="aside-link" href="{{ note.url | relative_url }}">Open note ↗</a>
+        </div>
+      </details>
+      {% endif %}
+      {% if forloop.last and forloop.index > 5 %}</details>{% endif %}
+    {% endfor %}
+  </details>
   {% endif %}
 
   <section class="essays" aria-labelledby="essays-title">
@@ -100,13 +77,19 @@ description: Essays, field notes, and unfinished questions.
     <div class="archive-section__heading">
       <span class="archive-section__icon" aria-hidden="true"></span>
       <h2 id="essays-title">Essays.</h2>
-      <span class="archive-section__rule" aria-hidden="true"></span>
+      <span class="aside-count">{{ essays.size }}</span>
     </div>
-    <p>Arranged by year, with tags and pages for reading.</p>
-  </header>
-
-  <nav id="tag-cloud" class="archive-tags" aria-label="Filter writing by tag">
-    <a class="is-active" href="#" data-tag="">All · {{ essays.size }}</a>
+    <div class="tag-filter">
+    <button class="tag-clear" type="button" aria-label="Clear tag filter" hidden>×</button>
+    <details class="tag-picker">
+      <summary><span>All tags</span></summary>
+      <div class="tag-panel">
+        <label class="tag-search">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg>
+          <input type="search" aria-label="Search tags" placeholder="Search tags" autocomplete="off">
+        </label>
+        <div class="tag-options">
+          <button type="button" value=""><span>All tags</span><small>{{ essays.size }}</small></button>
     {% assign seen = "" %}
     {% assign tag_rows = "" | split: "," %}
     {% for article in essays %}
@@ -128,11 +111,17 @@ description: Essays, field notes, and unfinished questions.
     {% assign tag_rows = tag_rows | sort %}
     {% for row in tag_rows %}
       {% assign parts = row | split: "|" %}
-      <a href="#" data-tag="{{ parts[1] }}">{{ parts[3] }} · {{ parts[2] }}</a>
+      <button type="button" value="{{ parts[1] }}"><span>{{ parts[3] | escape }}</span><small>{{ parts[2] }}</small></button>
     {% endfor %}
-  </nav>
+        </div>
+        <p role="status" hidden>No matching tags</p>
+      </div>
+    </details>
+    </div>
+  </header>
 
   <div id="archive-results">
+    {% assign artwork = "Dayan-Green-Field.jpeg,coffee.jpg,love_trees.jpg,nyc01.jpg,fireworks.JPG,img3.JPG,Lotus.JPG,DSCF1637.JPG,cali1.jpg,Orchid_1.JPG" | split: "," %}
     {%- assign sorted_posts = essays | sort: 'date' | reverse -%}
     {%- assign current_year = '' -%}
     {%- for article in sorted_posts -%}
@@ -147,6 +136,10 @@ description: Essays, field notes, and unfinished questions.
       {%- endif -%}
         <article class="archive-item" data-tags="{{ encoded_tags }}">
           <a href="{{ article.url | prepend: site.baseurl }}">
+            {% assign slot = forloop.index0 | modulo: artwork.size %}
+            {% assign image = article.header-img | remove_first: "./" | remove_first: "img/" | strip %}
+            {% if image == '' %}{% assign image = artwork[slot] %}{% endif %}
+            <img class="essay-thumb" width="48" height="48" loading="lazy" alt="" src="{{ site.baseurl }}/img/{% if image contains '.svg' %}{{ image | escape }}{% else %}generated/640/{{ image | escape }}.webp{% endif %}" onerror="this.onerror=null;this.src='{{ site.baseurl }}/img/generated/640/{{ artwork[slot] }}.webp'">
             <time class="archive-item__date" datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%b %-d" }}</time>
             <div>
               <h2 class="archive-item__title">{{ article.title }}</h2>
@@ -163,7 +156,58 @@ description: Essays, field notes, and unfinished questions.
 
 <script>
   (function () {
-    var filters = document.querySelectorAll('#tag-cloud a');
+    const picker = document.querySelector('.tag-picker');
+    const trigger = picker.querySelector('summary');
+    const search = picker.querySelector('input');
+    const options = [...picker.querySelectorAll('button')];
+    const clearTag = document.querySelector('.tag-clear');
+    clearTag.addEventListener('click', () => options[0].click());
+    picker.addEventListener('focusout', event => {
+      if (event.relatedTarget && !picker.contains(event.relatedTarget)) picker.open = false;
+    });
+    function searchTags() {
+      const text = search.value.toLowerCase().trim();
+      options.forEach(option => option.hidden = !option.firstElementChild.textContent.toLowerCase().includes(text));
+      picker.querySelector('[role=status]').hidden = options.some(option => !option.hidden);
+    }
+    search.addEventListener('input', searchTags);
+    picker.addEventListener('toggle', () => {
+      if (picker.open) {
+        search.value = '';
+        searchTags();
+        picker.querySelector('.tag-options').scrollTop = 0;
+        picker.classList.toggle('opens-up', trigger.getBoundingClientRect().bottom > innerHeight * .58);
+        if (matchMedia('(pointer:fine)').matches) search.focus({preventScroll:true});
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!picker.contains(event.target)) picker.open = false;
+    });
+    picker.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const visible = options.filter(item => !item.hidden);
+        const index = visible.indexOf(event.target);
+        const next = index + (event.key === 'ArrowDown' ? 1 : -1);
+        (visible[next] || search).focus();
+      }
+      if (event.key === 'Escape') {
+        picker.open = false;
+        trigger.focus({preventScroll:true});
+      }
+      if (event.key === 'Enter' && event.target === search) {
+        options.find(option => !option.hidden)?.click();
+      }
+    });
+    function choose(option) {
+      activeTag = option.value;
+      clearTag.hidden = !activeTag;
+      options.forEach(item => item.setAttribute('aria-pressed', item === option));
+      trigger.replaceChildren(...Array.from(option.children, child => child.cloneNode(true)));
+      if (!activeTag) trigger.querySelector("small")?.remove();
+    }
+    function decodeTag(value) { return decodeURIComponent(value.replace(/\+/g, ' ')); }
     var items = document.querySelectorAll('.archive-item');
     var years = document.querySelectorAll('.archive-year');
     var pagination = document.getElementById('archive-pagination');
@@ -179,7 +223,7 @@ description: Essays, field notes, and unfinished questions.
     function updateUrl() {
       try {
         var params = new URLSearchParams(window.location.search);
-        if (activeTag) params.set('tag', decodeURIComponent(activeTag)); else params.delete('tag');
+        if (activeTag) params.set('tag', decodeTag(activeTag)); else params.delete('tag');
         if (currentPage > 1) params.set('page', currentPage); else params.delete('page');
         var query = params.toString();
         history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
@@ -228,29 +272,19 @@ description: Essays, field notes, and unfinished questions.
       renderPagination(totalPages);
     }
 
-    filters.forEach(function (filter) {
-      filter.addEventListener('click', function (event) {
-        event.preventDefault();
-        filters.forEach(function (item) { item.classList.remove('is-active'); });
-        filter.classList.add('is-active');
-        activeTag = filter.getAttribute('data-tag') || '';
-        currentPage = 1;
-        render();
-        updateUrl();
-      });
-    });
+    options.forEach(option => option.addEventListener('click', () => {
+      choose(option);
+      picker.open = false;
+      trigger.focus({preventScroll:true});
+      currentPage = 1;
+      render();
+      updateUrl();
+    }));
 
     var params = new URLSearchParams(window.location.search);
-    var initialTag = params.get('tag');
     var initialPage = parseInt(params.get('page'), 10);
-    if (initialTag) {
-      var target = Array.prototype.find.call(filters, function (filter) { return decodeURIComponent(filter.getAttribute('data-tag') || '') === initialTag; });
-      if (target) {
-        filters.forEach(function (item) { item.classList.remove('is-active'); });
-        target.classList.add('is-active');
-        activeTag = target.getAttribute('data-tag') || '';
-      }
-    }
+    var selected = options.find(option => decodeTag(option.value) === params.get('tag'));
+    choose(selected || options[0]);
     if (!isNaN(initialPage)) currentPage = initialPage;
     render();
   }());
