@@ -14,7 +14,7 @@
 #   olid     — Open Library edition ID (e.g. "OL27448W"). Same fallback.
 #   rating   — 1-5 (renders dots; omit to hide)
 #   status   — "reading" | "finished"  (default: finished)
-#   favorite — true to surface in the All-Time Favourites row
+#   favorite — true to surface in the Favourites filter
 #   month    — 1-12 (used to sort within a year)
 #   takeaway — ONE sentence — the thing that stuck
 #   highlights — list of short quotes you marked
@@ -44,20 +44,41 @@
 
 # --- FINISHED -------------------------------------------------------------
 
+- title: "走出戈壁"
+  author: "单伟建"
+  isbn: "9787520178976"
+  year: 2026
+
+- title: "Empire of AI"
+  author: "Karen Hao"
+  isbn: "9780593657508"
+  year: 2026
+
+- title: "Mythos"
+  author: "Stephen Fry"
+  isbn: "9781405934138"
+  year: 2026
+
+- title: "夜阑京华"
+  author: "墨宝非宝"
+  isbn: "9787551163552"
+  year: 2026
+
 - title: "Yellowface"
   author: "R. F. Kuang"
   isbn: "9780063250833"
-  year: 2026
+  notes_url: "/2024/06/23/Real-magic/"
+  year: 2025
 
 - title: "Klara and the Sun"
   author: "Kazuo Ishiguro"
   isbn: "9780593318171"
-  year: 2026
+  year: 2025
 
 - title: "巨流河"
   author: "齐邦媛"
   isbn: "9787108043467"
-  year: 2026
+  year: 2025
 
 - title: "大江大海1949"
   author: "龙应台"
