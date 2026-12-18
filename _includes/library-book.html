@@ -11,6 +11,7 @@
   {% capture cover %}https://covers.openlibrary.org/b/olid/{{ book.olid }}-M.jpg?default=false{% endcapture %}
 {% endif %}
 <article class="volume"{% if book.favorite %} data-favorite{% endif %}{% if book.takeaway or book.notes_url or book.highlights.size > 0 %} data-notes{% endif %}>
+  <button type="button" class="book-toggle" aria-expanded="false" aria-label="{{ book.title | escape }}" hidden></button>
   <div class="binding" aria-hidden="true">
     <span>{{ book.title | escape }}</span>
     {% if cover != '' %}<img src="{{ cover | escape }}" alt="" {% unless book.status == 'reading' %}loading="lazy"{% endunless %} referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
@@ -21,11 +22,15 @@
     {% if book.rating %}<span class="stars" role="img" aria-label="{{ book.rating }} out of 5">{% for i in (1..5) %}{% if i <= book.rating %}★{% else %}☆{% endif %}{% endfor %}</span>{% endif %}
     {% if book.favorite %}<span class="favourite">♥ Favourite</span>{% endif %}
   </div>
-  {% if book.takeaway or book.notes_url or book.highlights.size > 0 %}
-  <div class="margin-note">
+  <div class="book-details">
+    {% if book.summary %}<div><h5>About the book</h5><p>{{ book.summary | escape }}</p></div>{% endif %}
+    {% if book.takeaway or book.notes_url or book.highlights.size > 0 %}
+    <div class="margin-note">
+      <h5>My notes</h5>
     {% if book.takeaway %}<p>{{ book.takeaway | escape }}</p>{% endif %}
     {% if book.highlights.size > 0 %}<details><summary>Highlights</summary>{% for quote in book.highlights %}<blockquote>{{ quote | escape }}</blockquote>{% endfor %}</details>{% endif %}
     {% if book.notes_url %}<a href="{{ book.notes_url | relative_url }}">Read my notes ↗</a>{% endif %}
+    </div>
+    {% endif %}
   </div>
-  {% endif %}
 </article>

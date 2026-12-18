@@ -1,6 +1,10 @@
 ---
 layout: post
 title: 中国家庭的变迁
+header-img: "img/illustrations/night-hours.svg"
+header-img-alt: "A lamp lights a cradle at three in the morning."
+header-img-credit: "OpenAI Codex"
+header-img-credit-href: "/img/illustrations/night-hours.svg"
 date: 2020-07-04 13:32:24.000000000 +09:00
 author: Shan J.
 tags:
