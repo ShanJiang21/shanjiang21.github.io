@@ -10,7 +10,7 @@ description: Essays, field notes, and unfinished questions.
     <div class="archive__header-copy">
       <p class="eyebrow">Since 2018</p>
       <h1 class="display">Writing.</h1>
-      <p class="lede archive__intro">Essays, field notes, and unfinished questions. Arranged by year, without pretending the thinking is ever finished.</p>
+      <p class="lede archive__intro">Essays, field notes, and unfinished questions. Longer pieces keep their tags and pages. The short lines stay on cards.</p>
     </div>
     <figure class="archive__art" aria-hidden="true">
       <picture>
@@ -20,18 +20,64 @@ description: Essays, field notes, and unfinished questions.
     </figure>
   </header>
 
-  <nav id="tag-cloud" class="archive-tags" aria-label="Filter writing by tag">
-    <a class="is-active" href="#" data-tag="">All · {{ site.posts.size }}</a>
-    {% capture tags %}
-      {% for tag in site.tags %}
-        <a href="#" data-sort="{{ site.posts.size | minus: tag[1].size | prepend: '0000' | slice: -4, 4 }}" data-tag="{{ tag[0] | strip | url_encode }}">{{ tag[0] }} · {{ tag[1].size }}</a>
+  {%- assign essays = site.posts | where_exp: "post", "post.kind != 'note'" -%}
+  {%- assign notes = site.posts | where_exp: "post", "post.kind == 'note'" -%}
+
+  {% if notes.size > 0 %}
+  <section class="asides" aria-labelledby="asides-title">
+    <header class="archive-section">
+      <h2 id="asides-title">Asides.</h2>
+      <p>One or two sentences, left on the card.</p>
+    </header>
+    <div class="aside-board">
+      {% for note in notes %}
+      <article class="aside-card">
+        <div class="aside-card__text">{{ note.content }}</div>
+        <p class="aside-card__meta">
+          <a href="{{ note.url | prepend: site.baseurl }}"><time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%b %-d, %Y" }}</time></a>
+          {% if note.tags.size > 0 %}<span aria-hidden="true"> · </span>{{ note.tags | join: " · " }}{% endif %}
+        </p>
+      </article>
       {% endfor %}
-    {% endcapture %}
-    {{ tags | split:'</a>' | sort | join:'</a>' }}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="essays" aria-labelledby="essays-title">
+  <header class="archive-section">
+    <h2 id="essays-title">Essays.</h2>
+    <p>Arranged by year, with tags and pages for reading.</p>
+  </header>
+
+  <nav id="tag-cloud" class="archive-tags" aria-label="Filter writing by tag">
+    <a class="is-active" href="#" data-tag="">All · {{ essays.size }}</a>
+    {% assign seen = "" %}
+    {% assign tag_rows = "" | split: "," %}
+    {% for article in essays %}
+      {% for tag in article.tags %}
+        {% assign marker = tag | prepend: "||" | append: "||" %}
+        {% unless seen contains marker %}
+          {% assign seen = seen | append: marker %}
+          {% assign count = 0 %}
+          {% for candidate in essays %}
+            {% if candidate.tags contains tag %}
+              {% assign count = count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          {% capture row %}{{ essays.size | minus: count | prepend: "0000" | slice: -4, 4 }}|{{ tag | strip | url_encode }}|{{ count }}|{{ tag }}{% endcapture %}
+          {% assign tag_rows = tag_rows | push: row %}
+        {% endunless %}
+      {% endfor %}
+    {% endfor %}
+    {% assign tag_rows = tag_rows | sort %}
+    {% for row in tag_rows %}
+      {% assign parts = row | split: "|" %}
+      <a href="#" data-tag="{{ parts[1] }}">{{ parts[3] }} · {{ parts[2] }}</a>
+    {% endfor %}
   </nav>
 
   <div id="archive-results">
-    {%- assign sorted_posts = site.posts | sort: 'date' | reverse -%}
+    {%- assign sorted_posts = essays | sort: 'date' | reverse -%}
     {%- assign current_year = '' -%}
     {%- for article in sorted_posts -%}
       {%- capture encoded_tags -%}{%- for tag in article.tags -%}{{ tag | strip | url_encode }}{% unless forloop.last %},{% endunless %}{%- endfor -%}{%- endcapture -%}
@@ -56,6 +102,7 @@ description: Essays, field notes, and unfinished questions.
     {%- endfor -%}
   </div>
   <nav id="archive-pagination" class="archive-pagination" aria-label="Writing pages"></nav>
+  </section>
 </div>
 
 <script>

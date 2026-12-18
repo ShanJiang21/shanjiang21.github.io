@@ -3,30 +3,33 @@ layout: default
 description: "Notes on work, books, places, and becoming."
 ---
 
-{% assign home_posts = site.posts | slice: 0, 6 %}
+{% assign essay_posts = site.posts | where_exp: "post", "post.kind != 'note'" %}
+{% assign home_posts = essay_posts | slice: 0, 6 %}
 
 <div class="home">
   <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-doodles" aria-hidden="true">
-      <span class="home-doodle home-doodle--pencil" data-scroll-doodle data-scroll-speed="38"></span>
-      <span class="home-doodle home-doodle--notes" data-scroll-doodle data-scroll-speed="30"></span>
-      <span class="home-doodle home-doodle--camera" data-scroll-doodle data-scroll-speed="35"></span>
-      <span class="home-doodle home-doodle--plane" data-scroll-doodle data-scroll-speed="28"></span>
-      <span class="home-doodle home-doodle--bookmark" data-scroll-doodle data-scroll-speed="32"></span>
-    </div>
     <div class="home-hero__copy" data-reveal>
       <p class="eyebrow">Writing from 1°17′N</p>
       <h1 class="display" id="home-title">Ideas from a working life.</h1>
       <p class="lede home-hero__intro">I’m Shan, a product manager, reader, runner, daughter, and new mother. This is where I keep the observations that deserve more than a passing thought.</p>
       <a class="text-link" href="{{ site.baseurl }}/about/">More about me</a>
     </div>
-    <aside class="home-hero__index" aria-label="Topics and location" data-reveal>
-      <span>Product</span>
-      <span>Work</span>
-      <span>Books</span>
-      <span>Singapore</span>
-      <small>Notes since 2018</small>
-    </aside>
+    <nav class="orbit" aria-label="Explore Shan’s site">
+      <svg aria-hidden="true" width="100%" height="100%">
+        <line x1="50%" y1="50%" x2="21%" y2="20%"/>
+        <line x1="50%" y1="50%" x2="77%" y2="24%"/>
+        <line x1="50%" y1="50%" x2="23%" y2="74%"/>
+        <line x1="50%" y1="50%" x2="79%" y2="80%"/>
+      </svg>
+      <span class="orbit-node" aria-hidden="true">Shan.</span>
+      {% assign sections = "writing,reading,photos,about" | split: "," %}
+      {% for section in sections %}
+      <a class="orbit-node" href="{{ site.baseurl }}/{{ section }}{% if section == 'writing' %}s{% endif %}/">
+        <span class="site-nav__icon site-nav__icon--{{ section }}" aria-hidden="true"></span>{{ section | capitalize }}
+      </a>
+      {% endfor %}
+    </nav>
+    <script defer src="{{ site.baseurl }}/js/orbit.js"></script>
   </section>
 
   <section class="home-section home-section--latest" aria-labelledby="latest-title" data-reveal>
