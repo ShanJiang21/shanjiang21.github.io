@@ -8,8 +8,8 @@ multilingual: true
 
 <style>
   :root {
-    --ab-red:    var(--coral);
-    --ab-blue:   var(--blue);
+    --ab-red:    var(--accent);
+    --ab-blue:   var(--accent);
     --ab-ink:    var(--ink);
     --ab-muted:  var(--muted);
     --ab-rule:   var(--line);
@@ -232,7 +232,7 @@ multilingual: true
   .post-container pre,
   .post-container .highlight,
   .post-container .highlighter-rouge {
-    background: #f3f5f6;
+    background: var(--soft);
     border: 0;
     border-radius: 0;
     padding: 1.6rem 1.8rem;
@@ -263,7 +263,7 @@ multilingual: true
     padding: 1.2rem 1.4rem;
     border: 1px solid var(--ab-rule);
     border-radius: 4px;
-    background: #f7f8f9;
+    background: var(--bg);
   }
   .post-container details.ab-archive[open] { background: #fff; }
   .post-container details.ab-archive > summary {
@@ -429,6 +429,23 @@ multilingual: true
     .aj-coord { grid-column: 2; grid-row: 2; margin-top: 0.12rem; }
   }
 
+  .ab-history {
+    width: calc(100% - 194px);
+    max-width: 706px;
+    margin: 0.4rem 0 2.4rem 194px;
+  }
+  .ab-history .home-section__head { margin: 0 0 10px; }
+  .ab-history .section-title { font-size: 1.2rem; letter-spacing: -.02em; }
+  .ab-history .life-timeline__item h3 { font-size: 1rem; letter-spacing:0; }
+  .ab-history .life-timeline__item div p { font-size:.86rem; line-height:1.55; }
+  .ab-history .life-timeline { border-top: 1px solid var(--line); }
+  .ab-history .life-timeline__item { grid-template-columns: 7.4rem minmax(0, 1fr); gap: 18px; padding: 12px 0; }
+  .ab-history .life-timeline__time { margin: 4px 0 0; color: var(--muted); font-size: .8rem; font-weight: 650; letter-spacing: 0; text-transform: none; }
+  @media (max-width: 640px) {
+    .ab-history { width: 100%; margin-left: 0; }
+    .ab-history .life-timeline__item { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 12px; }
+  }
+
   .site-footer { padding-top: 0.75rem; }
   .site-footer__inner { border-top: 0; }
   .site-footer__note {
@@ -469,6 +486,96 @@ multilingual: true
   <div class="post-container en">
     {{ about_en | markdownify }}
   </div>
+
+  <section class="ab-history ab-lang-copy" data-copy-lang="zh" aria-labelledby="timeline-zh">
+    <header class="home-section__head">
+      <div>
+        <h2 class="section-title" id="timeline-zh">现在与过去。</h2>
+      </div>
+    </header>
+    <div class="life-timeline">
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">现在</p>
+        <div>
+          <h3>新加坡，新的生活节奏</h3>
+          <p>我在家办公，学着做妈妈，重新开始跑步，也把日常观察记下来，慢慢写成文章。</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">2022 至 2023</p>
+        <div>
+          <h3>跨境电商</h3>
+          <p>我搬到新加坡，负责跨境电商的推荐策略。</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">2020 至 2022</p>
+        <div>
+          <h3>初做产品经理</h3>
+          <p>回到北京后，我在互联网公司开始做产品，也在上海生活过一段时间。</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">2018 至 2020</p>
+        <div>
+          <h3>纽约</h3>
+          <p>我在哥伦比亚大学梅尔曼公共卫生学院学习生物统计。</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">更早以前</p>
+        <div>
+          <h3>安徽和北京</h3>
+          <p>我在皖南长大，后来到北京读社会学。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ab-history ab-lang-copy" data-copy-lang="en" hidden aria-labelledby="timeline-title">
+    <header class="home-section__head">
+      <div>
+        <h2 class="section-title" id="timeline-title">Now and then.</h2>
+      </div>
+    </header>
+    <div class="life-timeline">
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">Now</p>
+        <div>
+          <h3>Singapore, at a new tempo</h3>
+          <p>Working remotely, learning motherhood, returning to running, and collecting fragments before they become essays.</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">2022 to 2023</p>
+        <div>
+          <h3>Cross-border products</h3>
+          <p>Moved to Singapore and worked on recommendation strategy for cross-border e-commerce.</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">2020 to 2022</p>
+        <div>
+          <h3>Learning product work</h3>
+          <p>Returned to Beijing and started out as a product manager in consumer internet, with a stop in Shanghai.</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">2018 to 2020</p>
+        <div>
+          <h3>New York</h3>
+          <p>Studied biostatistics at Columbia’s Mailman School of Public Health.</p>
+        </div>
+      </article>
+      <article class="life-timeline__item">
+        <p class="life-timeline__time">Before</p>
+        <div>
+          <h3>Anhui and Beijing</h3>
+          <p>Grew up in southern Anhui, then studied sociology in Beijing.</p>
+        </div>
+      </article>
+    </div>
+  </section>
 
 </div>
 

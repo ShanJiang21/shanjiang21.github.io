@@ -1,0 +1,16 @@
+{% if include.photos.size > 0 %}
+<div class="aside-card__photos{% if include.photos.size > 1 %} aside-card__photos--grid{% endif %}">
+  {% for photo in include.photos %}
+    {% assign path = photo.src | default: photo | strip %}
+    {% if path != '' %}
+      {% unless path contains '://' %}{% assign path = path | relative_url %}{% endunless %}
+      <figure class="aside-card__figure">
+        <a href="{{ path | escape }}" aria-label="View full image {{ forloop.index }}{% if photo.alt %}, {{ photo.alt | escape }}{% endif %}">
+          <img src="{{ path | escape }}" alt="{{ photo.alt | default: include.alt | escape }}" loading="lazy" decoding="async">
+        </a>
+        {% if photo.caption %}<figcaption>{{ photo.caption | escape }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
