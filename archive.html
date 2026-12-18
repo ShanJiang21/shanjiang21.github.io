@@ -25,32 +25,83 @@ description: Essays, field notes, and unfinished questions.
 
   {% if notes.size > 0 %}
   <section class="asides" aria-labelledby="asides-title">
-    <header class="archive-section">
-      <h2 id="asides-title">Asides.</h2>
-      <p>One or two sentences, left on the card.</p>
+    <header class="archive-section archive-section--asides">
+      <div class="archive-section__heading">
+        <span class="archive-section__icon" aria-hidden="true"></span>
+        <h2 id="asides-title">Asides.</h2>
+        <span class="archive-section__rule" aria-hidden="true"></span>
+      </div>
+      <p>A line of short notes. Open one sheet at a time.</p>
     </header>
-    <div class="aside-board">
+    <ol class="aside-line">
+      {%- assign aside_year = "" -%}
       {% for note in notes %}
-      <article class="aside-card" data-reveal style="--i: {{ forloop.index0 }}">
-        {% if note.image %}
-        <figure class="aside-card__figure">
-          <img src="{{ note.image | prepend: site.baseurl }}" alt="{{ note.image_alt | escape }}" loading="lazy" decoding="async">
-        </figure>
-        {% endif %}
-        <div class="aside-card__text">{{ note.content }}</div>
-        <p class="aside-card__meta">
-          <a href="{{ note.url | prepend: site.baseurl }}"><time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%b %-d, %Y" }}</time></a>
-          {% if note.tags.size > 0 %}<span aria-hidden="true"> · </span>{{ note.tags | join: " · " }}{% endif %}
-        </p>
-      </article>
+      {%- assign note_year = note.date | date: "%Y" -%}
+      {%- if note_year != aside_year -%}
+      <li class="aside-year">{{ note_year }}</li>
+      {%- assign aside_year = note_year -%}
+      {%- endif -%}
+      <li class="aside-stop">
+        <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%b %-d" }}</time>
+        <article class="aside-paper">
+          <button type="button" class="aside-paper__toggle" aria-expanded="false">
+            <span class="aside-paper__preview">{{ note.content | strip_html | strip | truncate: 72 }}</span>
+          </button>
+          <div class="aside-paper__body">
+            <div class="aside-paper__text">{{ note.content }}</div>
+            {%- assign card_images = note.images -%}
+            {%- if card_images == nil or card_images.size == 0 -%}
+              {%- if note.image -%}
+                {%- assign card_images = note.image | split: "||" -%}
+              {%- endif -%}
+            {%- endif -%}
+            {%- if card_images and card_images.size > 0 -%}
+            <div class="aside-card__photos{% if card_images.size > 1 %} aside-card__photos--grid{% endif %}">
+              {%- for photo in card_images -%}
+              {%- assign photo_path = photo | strip -%}
+              {%- if photo_path != "" -%}
+              <figure class="aside-card__figure">
+                <img src="{{ photo_path | prepend: site.baseurl }}" alt="{% if card_images.size == 1 %}{{ note.image_alt | escape }}{% endif %}" loading="lazy" decoding="async">
+              </figure>
+              {%- endif -%}
+              {%- endfor -%}
+            </div>
+            {%- endif -%}
+          </div>
+        </article>
+      </li>
       {% endfor %}
-    </div>
+    </ol>
+    <script>
+      (function () {
+        var stops = document.querySelectorAll('.aside-stop');
+        stops.forEach(function (stop) {
+          var button = stop.querySelector('.aside-paper__toggle');
+          button.addEventListener('click', function () {
+            var open = stop.classList.contains('is-open');
+            stops.forEach(function (other) {
+              other.classList.remove('is-open');
+              var otherButton = other.querySelector('.aside-paper__toggle');
+              if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
+            });
+            if (!open) {
+              stop.classList.add('is-open');
+              button.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+      }());
+    </script>
   </section>
   {% endif %}
 
   <section class="essays" aria-labelledby="essays-title">
-  <header class="archive-section">
-    <h2 id="essays-title">Essays.</h2>
+  <header class="archive-section archive-section--essays">
+    <div class="archive-section__heading">
+      <span class="archive-section__icon" aria-hidden="true"></span>
+      <h2 id="essays-title">Essays.</h2>
+      <span class="archive-section__rule" aria-hidden="true"></span>
+    </div>
     <p>Arranged by year, with tags and pages for reading.</p>
   </header>
 

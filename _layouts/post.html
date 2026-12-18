@@ -5,12 +5,25 @@ layout: default
 {% if page.kind == "note" %}
 <article class="note-page">
   <h1 class="sr-only">Note from {{ page.date | date: "%B %-d, %Y" }}</h1>
-  {% if page.image %}
-  <figure class="aside-card__figure">
-    <img src="{{ page.image | prepend: site.baseurl }}" alt="{{ page.image_alt | escape }}" decoding="async">
-  </figure>
-  {% endif %}
   <div class="note-page__text">{{ content }}</div>
+  {%- assign card_images = page.images -%}
+  {%- if card_images == nil or card_images.size == 0 -%}
+    {%- if page.image -%}
+      {%- assign card_images = page.image | split: "||" -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if card_images and card_images.size > 0 -%}
+  <div class="aside-card__photos{% if card_images.size > 1 %} aside-card__photos--grid{% endif %}">
+    {%- for photo in card_images -%}
+    {%- assign photo_path = photo | strip -%}
+    {%- if photo_path != "" -%}
+    <figure class="aside-card__figure">
+      <img src="{{ photo_path | prepend: site.baseurl }}" alt="{% if card_images.size == 1 %}{{ page.image_alt | escape }}{% endif %}" decoding="async">
+    </figure>
+    {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
   <p class="note-page__meta">
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
     {% if page.tags.size > 0 %}<span aria-hidden="true"> · </span>{{ page.tags | join: " · " }}{% endif %}
