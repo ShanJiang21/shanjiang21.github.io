@@ -1,0 +1,4 @@
+<a rel="{{ include.direction }}" href="{{ include.item.url | relative_url }}">
+  <small>{{ include.label }}</small>
+  <span>{{ include.item.aside_preview | default: include.item.aside_summary | default: include.item.title | default: include.item.content | strip_html | strip | truncate: 90 | default: "Photo note" | escape_once }}</span>
+</a>

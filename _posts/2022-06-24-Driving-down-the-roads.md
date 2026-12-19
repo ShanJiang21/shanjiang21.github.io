@@ -3,6 +3,7 @@ title: 出上海记
 subtitle: Jump into my finale episode @SH
 author: "Shan J."
 header-img: "img/LIF.png"
+hero_layout: stacked
 date: 2022-06-24 17:37:24.000000000 +08:00
 layout: post
 categories:

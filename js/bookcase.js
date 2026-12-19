@@ -66,7 +66,8 @@
       button.setAttribute('aria-pressed',k === index);
       button.tabIndex = k === index ? 0 : -1;
     });
-    controls.querySelector('.case-count').textContent = String(index+1).padStart(2,'0') + ' / ' + limit;
+    controls.querySelector('.case-current').textContent = String(index+1).padStart(2,'0');
+    controls.querySelector('.case-total').textContent = String(limit).padStart(2,'0');
     prev.disabled = next.disabled = limit < 2;
     caption.replaceChildren(...[...books[index].querySelectorAll('.volume-info,.book-details')].map(node=>node.cloneNode(true)));
     const details = caption.querySelector('.book-details');

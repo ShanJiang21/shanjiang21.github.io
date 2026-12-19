@@ -3,6 +3,7 @@ title: 2022 New Year OP-ED
 subtitle: 简单爱你心所爱
 author: "Shan J."
 header-img: "img/sunset_bj.jpeg"
+hero_layout: stacked
 date: 2022-01-03 22:07:24.000000000 +08:00
 layout: post
 categories:

@@ -3,8 +3,21 @@ layout: default
 ---
 
 {% if page.kind == "note" %}
+{% assign notes = site.posts | where: "kind", "note" %}
+{% for note in notes %}
+  {% if note.url == page.url %}
+    {% assign position = forloop.index %}
+    {% assign older = notes[position] %}
+    {% break %}
+  {% endif %}
+  {% assign newer = note %}
+{% endfor %}
 <article class="note-page">
-  <h1 class="sr-only">Note from {{ page.date | date: "%B %-d, %Y" }}</h1>
+  <header class="note-head">
+    <a href="{{ '/writings/' | relative_url }}#asides">← Asides</a>
+    <span>{{ position }} / {{ notes.size }}</span>
+  </header>
+  <h1 class="note-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% include note-doodle.html %}</h1>
   <div class="note-page__text">{{ content }}</div>
   {%- assign card_images = page.images -%}
   {%- if card_images == nil or card_images.size == 0 -%}
@@ -13,14 +26,18 @@ layout: default
     {%- endif -%}
   {%- endif -%}
   {% include aside-photos.html photos=card_images alt=page.image_alt %}
-  <p class="note-page__meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-    {% if page.tags.size > 0 %}<span aria-hidden="true"> · </span>{{ page.tags | join: " · " }}{% endif %}
-  </p>
-  <a class="note-page__back" href="{{ site.baseurl }}/writings/">← All writing</a>
+  {% if page.tags.size > 0 %}<p class="note-page__meta">{{ page.tags | join: " · " | escape }}</p>{% endif %}
+  <nav class="note-turn" aria-label="Browse asides">
+    {% if newer %}{% include note-turn.html item=newer direction="prev" label="← Newer" %}{% endif %}
+    {% if older %}{% include note-turn.html item=older direction="next" label="Older →" %}{% endif %}
+  </nav>
 </article>
+<script defer src="{{ '/js/asides.js' | relative_url }}"></script>
 {% else %}
 <article class="article">
+  {% assign hero_clean = page.header-img | default: '' | strip | remove_first: 'img/' %}
+  {% assign hero_layout = page.hero_layout | default: 'auto' %}
+  <div class="essay-cover" data-layout="{% if hero_clean == '' %}text{% else %}{{ hero_layout | escape }}{% endif %}">
   <header class="article__header">
     <p class="article__section">{{ page.section_label | default: 'Essay' | escape }}</p>
     <h1 class="article__title">{{ page.title }}</h1>
@@ -42,7 +59,6 @@ layout: default
     </div>
   </header>
 
-  {% assign hero_clean = page.header-img | default: '' | strip | remove_first: 'img/' %}
   {% if hero_clean != '' %}
   <figure class="article__hero{% if hero_clean contains 'illustrations/' %} article__hero--art{% endif %}">
     <a href="{{ page.header-img | relative_url }}" aria-label="View full cover">
@@ -50,7 +66,7 @@ layout: default
       {% unless hero_clean contains '.svg' %}
       <source type="image/webp"
         srcset="{{ site.baseurl }}/img/generated/640/{{ hero_clean }}.webp 640w, {{ site.baseurl }}/img/generated/1200/{{ hero_clean }}.webp 1200w"
-        sizes="(max-width: 1200px) 100vw, 1200px">
+        sizes="{% if hero_layout == 'split' %}(max-width: 959px) 100vw, 50vw{% else %}(max-width: 1200px) 100vw, 1200px{% endif %}">
       {% endunless %}
       <img src="{{ site.baseurl }}/{{ page.header-img }}" alt="{{ page.header-img-alt | escape }}" width="1200" height="800" decoding="async" fetchpriority="high">
     </picture>
@@ -64,6 +80,8 @@ layout: default
   </figure>
   {% endif %}
 
+  </div>
+
   <div class="article__reading">
     <aside class="article__outline" aria-label="Article navigation" hidden>
       <details class="article-toc" open>
@@ -76,8 +94,6 @@ layout: default
       <div class="article-details">
         <h2 id="article-details-title">About this article</h2>
         <dl>
-          <dt>Published</dt>
-          <dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></dd>
           <dt>Category</dt>
           <dd>{% if page.categories.size > 0 %}{% for category in page.categories %}<span class="article-details__category">{{ category | escape }}</span>{% endfor %}{% else %}Writing{% endif %}</dd>
           <dt>Tags</dt>
@@ -86,8 +102,11 @@ layout: default
           </dd>
         </dl>
       <button class="article__share-trigger" type="button" aria-haspopup="dialog" aria-controls="article-share-dialog">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 12.8 15.8 8m-7.3 3.2 7.3 4.8M6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm11.5-5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
-        <span>Share</span>
+        <svg aria-hidden="true" viewBox="0 0 28 26">
+          <path d="M2 11.6Q12 7 25.5 2.3L19 23l-7.3-6.5-3 4.2.1-6.6Z"/>
+          <path d="M8.8 14.1Q16 8.6 25.5 2.3L11.7 16.5"/>
+        </svg>
+        <span>Share this essay</span>
       </button>
         <a class="article-details__back" href="{{ site.baseurl }}/writings/">← All writing</a>
       </div>
@@ -114,7 +133,7 @@ layout: default
 
 <dialog class="share-dialog" id="article-share-dialog" aria-labelledby="article-share-title" data-share-title="{{ page.title | escape }}">
   <div class="share-dialog__header">
-    <h2 id="article-share-title">Share this post</h2>
+    <h2 id="article-share-title">Share this essay</h2>
     <button class="share-dialog__close" type="button" data-share-close aria-label="Close share options">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg>
     </button>
@@ -148,5 +167,5 @@ layout: default
 
 {% if page.mathjax %}{% include mathjax_support.html %}{% endif %}
 
-<script defer src="{{ site.baseurl }}/js/article-navigation.js?v=20261208a"></script>
+<script defer src="{{ site.baseurl }}/js/article-navigation.js?v=20261219c"></script>
 {% endif %}

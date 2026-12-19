@@ -29,29 +29,32 @@ description: Essays, field notes, and unfinished questions.
   <details class="asides" open id="asides">
     <summary class="archive-section archive-section--asides">
       <span class="archive-section__icon" aria-hidden="true"></span>
-      <span id="asides-title">Asides.</span>
-      <span class="aside-count">{{ notes.size }}</span>
+      <span id="asides-title">Asides</span>
+      <span class="aside-count">({{ notes.size }})</span>
       <span class="aside-chevron" aria-hidden="true"></span>
     </summary>
+    <div class="aside-digest">
     {% for note in notes %}
       {% if forloop.index == 6 %}
       <details class="older-asides">
-        <summary><span>Older asides</span> <span class="aside-count">{{ notes.size | minus: 5 }}</span><span class="aside-chevron" aria-hidden="true"></span></summary>
+        <summary><span>Older asides</span> <span class="aside-count">({{ notes.size | minus: 5 }})</span><span class="aside-chevron" aria-hidden="true"></span></summary>
+        <div class="aside-history">
       {% endif %}
       {% assign photos = note.images %}
       {% if photos.size == 0 or photos == nil %}{% assign photos = note.image | default: '' | split: '||' %}{% endif %}
       {% assign plain = note.content | strip_html | strip %}
       {% assign teaser = note.aside_summary | default: note.title | strip %}
       {% capture stamp %}<time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%b %-d, %Y" }}</time>{% endcapture %}
+      <article class="aside-note">
+        {{ stamp }}
       {% if plain.size <= 155 and photos.size == 0 and teaser == '' %}
         <a class="aside-entry aside-brief" href="{{ note.url | relative_url }}">
-          {{ stamp }}<span class="aside-teaser">{{ note.aside_preview | default: plain | escape_once }}</span>
+          <span class="aside-teaser">{{ note.aside_preview | default: plain | escape_once }}</span>
         </a>
       {% else %}
       {% if teaser == '' %}{% assign teaser = plain | split: '•' | join: ' ' | strip | truncate: 105 %}{% endif %}
       <details class="aside-entry">
         <summary>
-          {{ stamp }}
           <span class="aside-teaser">{{ teaser | default: 'Photo note' | escape_once }}</span>
           {% if photos.size > 0 %}
             {% assign thumb = photos.first.src | default: photos.first | strip %}
@@ -67,7 +70,11 @@ description: Essays, field notes, and unfinished questions.
         </div>
       </details>
       {% endif %}
-      {% if forloop.last and forloop.index > 5 %}</details>{% endif %}
+      </article>
+      {% if forloop.last %}
+        {% if notes.size > 5 %}</div></details>{% endif %}
+    </div>
+      {% endif %}
     {% endfor %}
   </details>
   {% endif %}
@@ -76,8 +83,8 @@ description: Essays, field notes, and unfinished questions.
   <header class="archive-section archive-section--essays">
     <div class="archive-section__heading">
       <span class="archive-section__icon" aria-hidden="true"></span>
-      <h2 id="essays-title">Essays.</h2>
-      <span class="aside-count">{{ essays.size }}</span>
+      <h2 id="essays-title">Essays</h2>
+      <span class="aside-count">({{ essays.size }})</span>
     </div>
     <div class="tag-filter">
     <button class="tag-clear" type="button" aria-label="Clear tag filter" hidden>×</button>
@@ -261,6 +268,7 @@ description: Essays, field notes, and unfinished questions.
 
     function render() {
       var visible = Array.prototype.filter.call(items, matches);
+      document.querySelector('.essays .aside-count').textContent = '(' + visible.length + ')';
       var totalPages = Math.max(1, Math.ceil(visible.length / perPage));
       currentPage = Math.min(Math.max(currentPage, 1), totalPages);
       var start = (currentPage - 1) * perPage;

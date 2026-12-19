@@ -3,6 +3,7 @@ title: Xenophobia never ends
 subtitle: 思乐泮水，薄采其芹
 author: "Shan J."
 header-img: "img/gun_violence_surge.jpeg"
+hero_layout: stacked
 date: 2021-3-26 10:53:24.000000000 +08:00
 layout: post
 categories:

@@ -2,6 +2,7 @@
 title: 命运的巧合
 author: "Shan J."
 header-img: "img/illustrations/autumn-park.jpg"
+hero_layout: split
 header-img-alt: "秋日的城市公园，橘红色树冠下，人们在阳光里散步。"
 header-img-credit: "Yukiko Noritake"
 header-img-credit-href: "https://www.yukikonoritake.com/"

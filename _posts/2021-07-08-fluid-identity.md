@@ -3,6 +3,7 @@ title: Fluid Identity brings dramatic change
 subtitle: 互联网是身份的实验场
 author: "Shan J."
 header-img: "img/Yolo.JPG"
+hero_layout: stacked
 date: 2021-07-12 10:08:24.000000000 +08:00
 layout: post
 categories:

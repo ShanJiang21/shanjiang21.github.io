@@ -3,6 +3,7 @@ title: April story
 subtitle: 四月物语
 author: "Shan J."
 header-img: "img/DSCF1498.JPG"
+hero_layout: stacked
 date: 2023-04-20 21:46:24.000000000 +08:00
 layout: post
 tags:

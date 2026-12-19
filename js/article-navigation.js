@@ -1,13 +1,29 @@
+// Use the rendered image dimensions, including responsive WebP variants.
+(function () {
+  const cover = document.querySelector('.essay-cover[data-layout="auto"]');
+  const image = cover?.querySelector('img');
+  if (!image) return;
+  const length = selector => (cover.querySelector(selector)?.textContent || '')
+    .trim().replace(/[^\x00-\x7F]/g, 'xx').length;
+  function chooseLayout() {
+    const ratio = image.naturalWidth / image.naturalHeight;
+    const compact = length('h1') <= 64 && length('.article__subtitle') <= 180;
+    cover.dataset.layout = compact && ratio > 0 && ratio <= 1.25 ? 'split' : 'stacked';
+  }
+  if (image.complete) chooseLayout();
+  else image.addEventListener('load', chooseLayout, { once:true });
+})();
+
 (function () {
   const body = document.querySelector('.article__body');
   const outline = document.querySelector('.article__outline');
   if (!body || !outline) return;
 
-  const headings = Array.from(body.querySelectorAll('h1, h2, h3, h4, h5, h6'))
+  const targets = Array.from(body.querySelectorAll('h1, h2, h3, h4, h5, h6'))
     .filter(heading => heading.textContent.trim() && !heading.closest('.footnotes'));
+  if (targets.length < 2) return;
   const list = outline.querySelector('ol');
-  const topLevel = headings.length ? Math.min(...headings.map(heading => Number(heading.tagName.slice(1)))) : 1;
-  const targets = headings.length ? headings : [body];
+  const topLevel = Math.min(...targets.map(heading => Number(heading.tagName.slice(1))));
   const links = targets.map((target, index) => {
     if (!target.id) {
       let id = 'article-section-' + index;
@@ -15,10 +31,10 @@
       target.id = id;
     }
     const item = document.createElement('li');
-    if (target !== body && Number(target.tagName.slice(1)) > topLevel) item.className = 'is-nested';
+    if (Number(target.tagName.slice(1)) > topLevel) item.className = 'is-nested';
     const link = document.createElement('a');
     link.href = '#' + encodeURIComponent(target.id);
-    link.textContent = target === body ? 'Read article' : target.textContent.trim();
+    link.textContent = target.textContent.trim();
     item.appendChild(link);
     list.appendChild(item);
     return link;

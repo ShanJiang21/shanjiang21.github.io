@@ -3,6 +3,7 @@ title: Practicing self love
 subtitle: 他卷任他卷，躺平不丢脸
 author: "Shan J."
 header-img: "img/iron_sh.jpeg"
+hero_layout: split
 date: 2021-08-22 21:48:24.000000000 +08:00
 layout: post
 categories:

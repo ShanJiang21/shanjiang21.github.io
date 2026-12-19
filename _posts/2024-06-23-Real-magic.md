@@ -3,6 +3,7 @@ title: Yellow face You and Me
 subtitle: 《扮黄脸》欺骗、嫉妒和白人至上
 author: "Shan J."
 header-img: "img/yellow.png"
+hero_layout: split
 date: 2024-06-23 15:06:24.000000000 +08:00
 layout: post
 tags:
