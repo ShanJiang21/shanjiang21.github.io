@@ -1,0 +1,2 @@
+{%- assign photo_path = include.folder | append: include.photo.id -%}
+{{ photo_path }}-640.webp 640w, {{ photo_path }}-1200.webp {{ include.photo.max_width | default: 1200 }}w{% unless include.photo.max_width %}, {{ photo_path }}-1800.webp 1800w{% endunless -%}

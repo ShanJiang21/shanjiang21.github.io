@@ -3,6 +3,7 @@ title: Archived ByteDance Life 1 — Bio Culture
 subtitle: 字节生活存档小记1 - 签名文化
 author: "Shan J."
 header-img: "img/Zilla.jpeg"
+hero_layout: stacked
 date: 2022-05-03 17:37:24.000000000 +08:00
 layout: post
 categories:

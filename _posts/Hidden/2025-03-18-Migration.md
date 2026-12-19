@@ -3,6 +3,7 @@ title: Welcome to the new-themed website
 subtitle: 博客新装修
 author: "Shan J."
 header-img: "img/illustrations/return-to-writing.svg"
+hero_layout: stacked
 header-img-alt: "A notebook, coffee and flowers on a sunlit writing desk."
 header-img-credit: "OpenAI Codex"
 header-img-credit-href: "/img/illustrations/return-to-writing.svg"

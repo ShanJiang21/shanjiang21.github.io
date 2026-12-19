@@ -3,6 +3,7 @@ title: Age Is Just a Number
 subtitle: 我该怎么面对时间？
 author: "Shan J."
 header-img: "img/post_ime.jpg"
+hero_layout: stacked
 date: 2021-2-07 14:24:24.000000000 +08:00
 excerpt: "A looong week for God's Sake, while the good news is Spring comes"
 layout: post

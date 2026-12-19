@@ -3,6 +3,7 @@ title: 困在胡同，至少不会迷路
 subtitle: underlying paradox in attention factory
 author: "Shan J."
 header-img: "img/Cep-RavenBookstore.jpg"
+hero_layout: stacked
 date: 2021-3-13 11:12:24.000000000 +08:00
 layout: post
 categories:

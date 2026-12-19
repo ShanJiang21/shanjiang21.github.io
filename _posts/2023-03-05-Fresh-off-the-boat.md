@@ -3,6 +3,7 @@ title: Thoughts on migrant workers in Singapore
 subtitle: 你我皆是外劳
 author: "Shan J."
 header-img: "img/cover_0320.jpg"
+hero_layout: stacked
 date: 2023-03-05 21:46:24.000000000 +08:00
 layout: post
 tags:

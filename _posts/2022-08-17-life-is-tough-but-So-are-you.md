@@ -3,6 +3,7 @@ title: Life Is Tough, but So Are You
 subtitle: 云在青天水在瓶
 author: "Shan J."
 header-img: "img/sun.jpeg"
+hero_layout: stacked
 date: 2022-08-17 17:37:24.000000000 +08:00
 layout: post
 tags:

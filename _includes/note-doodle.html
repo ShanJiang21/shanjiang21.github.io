@@ -1,0 +1,51 @@
+{% assign subject = content | strip_html | downcase %}
+{% assign motif = page.aside_icon %}
+{% unless motif %}
+  {% if subject contains 'split keyboard' %}
+    {% assign motif = 'keyboard' %}
+  {% elsif subject contains '大雪' or subject contains '暴雪' %}
+    {% assign motif = 'snow' %}
+  {% elsif subject contains 'spotify' %}
+    {% assign motif = 'music' %}
+  {% elsif subject contains 'baby' or subject contains 'babies' %}
+    {% assign motif = 'home' %}
+  {% elsif subject contains 'onsite' or subject contains 'flight' %}
+    {% assign motif = 'plane' %}
+  {% elsif subject contains 'roadmap' %}
+    {% assign motif = 'map' %}
+  {% elsif subject contains 'review' or subject contains 'writing' %}
+    {% assign motif = 'pencil' %}
+  {% elsif subject contains 'working' or subject contains 'planning' %}
+    {% assign motif = 'notes' %}
+  {% else %}
+    {% assign motif = 'coffee' %}
+  {% endif %}
+{% endunless %}
+<svg class="note-doodle" viewBox="0 0 80 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  {% case motif %}
+  {% when 'keyboard' %}
+    {% for angle in (1..2) %}
+      <g transform="{% if angle == 2 %}translate(80 0) scale(-1 1) {% endif %}rotate(-12 21 40)">
+        <path d="M6 28Q5 25 9 25L34 24Q37 24 37 28L36 51Q36 54 32 54L7 53Q4 53 5 49Z"/>
+        <path stroke-width="3.6" stroke-dasharray="1 6" d="M10 31h23M10 37h23M10 43h23"/>
+        <path stroke="var(--accent)" stroke-width="3.4" d="M22 49h9"/>
+      </g>
+    {% endfor %}
+    <path stroke="var(--accent)" d="M34 15l-5-6m11 4 1-9m5 11 6-6"/>
+  {% when 'snow' %}
+    <path d="M10 54q12-5 26-2t35-1M23 51V35l15-14 16 14v17M16 37l22-21 23 21M45 24v-8h6v13"/>
+    <path fill="var(--accent)" stroke="none" d="M33 36h11v10H33z"/>
+    <path stroke="var(--site-bg)" stroke-width="1.5" d="M38 36v10m-5-5h11"/>
+    <path d="M13 13l8 9m0-9-8 9m4-11v13m-7-7h14M62 9v12m-6-6h12M9 44h1M69 35h1M32 7h1"/>
+  {% when 'music' %}
+    <path d="M13 40C6 4 59-7 62 35M17 33Q16 17 32 14M13 34q-7 2-3 13t14 6l-3-20q-2-3-8 1ZM60 32q9 0 5 15t-14 5l2-19q1-4 7-1Z"/>
+    <g stroke="var(--accent)">
+      <path d="M34 45V30l12-3v15"/>
+      <ellipse cx="31" cy="45" rx="3" ry="2" fill="var(--accent)"/>
+      <ellipse cx="43" cy="42" rx="3" ry="2" fill="var(--accent)"/>
+    </g>
+  {% else %}
+    <image href="{{ '/img/doodles/' | relative_url }}{{ motif | slugify }}.svg" x="9" y="9" width="55" height="51"/>
+    <path stroke="var(--accent)" d="M63 4q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8Z"/>
+  {% endcase %}
+</svg>

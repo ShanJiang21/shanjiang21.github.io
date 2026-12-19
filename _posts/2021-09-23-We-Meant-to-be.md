@@ -3,6 +3,7 @@ title: Be a cool long ranger
 subtitle: 26岁你好
 author: "Shan J."
 header-img: "img/songhua_river.jpeg"
+hero_layout: stacked
 date: 2021-09-22 22:01:24.000000000 +08:00
 layout: post
 categories:

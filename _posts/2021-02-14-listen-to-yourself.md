@@ -3,6 +3,7 @@ title: 探索和认识自己
 subtitle: We die. That may be the meaning of life.
 author: "Shan J."
 header-img: "img/post_love_0214.jpg"
+hero_layout: stacked
 date: 2021-2-14 17:54:24.000000000 +08:00
 excerpt: "We die. That may be the meaning of life."
 layout: post

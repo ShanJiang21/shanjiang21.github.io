@@ -3,6 +3,7 @@ title: Slammed and luddite as I am
 subtitle: 数字时代规训中的我
 author: "Shan J."
 header-img: "img/original_self.jpeg"
+hero_layout: stacked
 date: 2021-10-31 22:01:24.000000000 +08:00
 layout: post
 categories:

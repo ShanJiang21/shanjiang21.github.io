@@ -3,6 +3,7 @@ title: Embrace Chaotic life
 subtitle: 穷忙上海
 author: "Shan J."
 header-img: "img/fear.jpeg"
+hero_layout: stacked
 date: 2022-04-24 11:37:24.000000000 +08:00
 layout: post
 categories:

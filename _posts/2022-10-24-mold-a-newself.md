@@ -3,6 +3,7 @@ title: Wave bye to a bumpy year
 subtitle: 长作东南别
 author: "Shan J."
 header-img: "img/post_street4_2020_view2.jpg"
+hero_layout: stacked
 date: 2022-10-24 17:37:24.000000000 +08:00
 layout: post
 tags:

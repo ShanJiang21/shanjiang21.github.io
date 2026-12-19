@@ -32,7 +32,7 @@ multilingual: true
     align-items: center;
     column-gap: 2.6rem;
     text-align: left;
-    margin: 0 0 3.8rem;
+    margin: 0 0 1.75rem;
   }
   .ab-head picture {
     grid-column: 1;
@@ -89,7 +89,7 @@ multilingual: true
     background: transparent;
     border-radius: 0;
     padding: 0;
-    margin: 0 0 3rem 194px;
+    margin: 0 0 1rem 194px;
     border: 0;
     position: relative;
   }
@@ -120,6 +120,7 @@ multilingual: true
 
   /* ── Markdown content (flat editorial) ── */
   .post-container { width: calc(100% - 194px); max-width: 706px; margin-left: 194px; text-align: left; }
+  .ab-wrap .post-container > h4:first-child { margin: 0 0 .65rem; }
   .post-container h4,
   .post-container h5 {
     /* CJK fallback ensures Chinese headings render in a serif companion
@@ -207,12 +208,12 @@ multilingual: true
   .post-container blockquote.ab-pull .ab-pull__rule { display: none; }
   @media (max-width: 640px) {
     .ab-wrap { padding: 3rem 1.25rem 1.25rem; }
-    .ab-head { grid-template-columns: 1fr; gap: 0; margin-bottom: 2.8rem; }
+    .ab-head { grid-template-columns: 1fr; gap: 0; margin-bottom: 1.25rem; }
     .ab-head picture { grid-column: 1; grid-row: 1; }
     .ab-head__photo { width: 112px; height: 136px; margin-bottom: 1.5rem; border-radius: 14px; }
     .ab-head__kicker, .ab-head__name, .ab-head__lede { grid-column: 1; }
     .ab-head__name { font-size: 3rem; }
-    .ab-tabs { margin: 0 0 2.7rem; }
+    .ab-tabs { margin: 0 0 .875rem; }
     .post-container { width: 100%; margin-left: 0; }
     .post-container blockquote.ab-pull { padding-left: 1rem; }
     .post-container blockquote.ab-pull > .ab-pull__body { font-size: 1.05rem; }
