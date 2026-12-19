@@ -3,6 +3,7 @@ title: Bye Mad March
 subtitle: 增加判断力
 author: "Shan J."
 header-img: "img/Venus_Mars_cupid.jpeg"
+hero_layout: stacked
 date: 2023-04-02 21:46:24.000000000 +08:00
 layout: post
 tags:

@@ -3,6 +3,7 @@ title: Wired society with No intimacy
 subtitle: 当路由器还是当胶水呢？
 author: "Shan J."
 header-img: "img/beer.JPG"
+hero_layout: stacked
 date: 2021-06-24 0:38:24.000000000 +08:00
 layout: post
 location: Beijing, China

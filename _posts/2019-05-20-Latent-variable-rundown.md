@@ -4,6 +4,7 @@ title: Sharing
 author: Shan J.
 mathjax: true
 header-img: "img/head_1.jpg"
+hero_layout: stacked
 tags:
     - Statistics
     - Python

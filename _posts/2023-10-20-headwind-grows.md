@@ -3,6 +3,7 @@ title: For Remembrance
 subtitle: 亦狂亦侠亦温文
 author: "Shan J."
 header-img: "img/NASA_Christmas.png"
+hero_layout: split
 date: 2023-10-29 16:46:24.000000000 +08:00
 layout: post
 tags:

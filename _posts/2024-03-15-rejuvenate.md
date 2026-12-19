@@ -3,6 +3,7 @@ title: Rejuvenated
 subtitle: 一点浩然气，千里快哉风
 author: "Shan J."
 header-img: "img/hero-2021-land-of-the-polar-bears.jpg"
+hero_layout: stacked
 date: 2024-03-15 11:06:24.000000000 +08:00
 layout: post
 tags:

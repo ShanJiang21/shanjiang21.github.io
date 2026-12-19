@@ -70,18 +70,18 @@ description: "Notes on work, books, places, and becoming."
     </div>
   </section>
 
-  {% assign selected_notes = site.posts | where: "home_aside", true | slice: 0, 2 %}
-  {% if selected_notes.size > 0 %}
+  {% assign recent_notes = site.posts | where: "kind", "note" | slice: 0, 2 %}
+  {% if recent_notes.size > 0 %}
   <section class="home-asides home-section--latest" aria-labelledby="home-asides-title">
     <header class="home-section__head">
-      <h2 class="section-title" id="home-asides-title">Asides</h2>
+      <h2 class="section-title" id="home-asides-title">Recent asides</h2>
       <a class="text-link" href="{{ '/writings/#asides' | relative_url }}">All asides</a>
     </header>
     <div class="home-fragments">
-      {% for note in selected_notes %}
+      {% for note in recent_notes %}
       <a href="{{ note.url | relative_url }}">
         <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%b %-d, %Y" }}</time>
-        <span>{{ note.content | strip_html | strip | truncate: 180 | escape_once }}</span>
+        <span>{{ note.aside_preview | default: note.aside_summary | default: note.title | default: note.content | strip_html | strip | truncate: 105 | default: "Photo note" | escape_once }}</span>
       </a>
       {% endfor %}
     </div>

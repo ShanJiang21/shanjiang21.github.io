@@ -3,6 +3,7 @@ title: Escape the mundane
 subtitle: 心在天山，身老沧洲
 author: "Shan J."
 header-img: "img/milky_way.png"
+hero_layout: stacked
 date: 2023-07-20 15:46:24.000000000 +08:00
 layout: post
 tags:

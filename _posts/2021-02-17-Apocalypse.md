@@ -3,6 +3,7 @@ title: 缩小意义参考的比例尺
 subtitle: What if Adolf Hitler cures cancer?
 author: "Shan J."
 header-img: "img/post-Kalb-GrandmaCalls.jpg"
+hero_layout: stacked
 date: 2021-2-21 11:29:24.000000000 +08:00
 excerpt: "What if Adolf Hitler cures cancer? The power of leaning-in-action"
 layout: post

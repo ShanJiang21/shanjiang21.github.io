@@ -2,6 +2,7 @@
 layout: post
 title: 中国家庭的变迁
 header-img: "img/illustrations/night-hours.svg"
+hero_layout: stacked
 header-img-alt: "A lamp lights a cradle at three in the morning."
 header-img-credit: "OpenAI Codex"
 header-img-credit-href: "/img/illustrations/night-hours.svg"

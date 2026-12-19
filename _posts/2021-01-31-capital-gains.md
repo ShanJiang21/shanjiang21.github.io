@@ -4,6 +4,7 @@ mathjax: true
 title:  💎🙌Wandering in a blistering-hot Stonk Market
 subtitle: Is it a Class Warfare or Gamma squeeze?
 header-img: "img/post_0131.jpg"
+hero_layout: stacked
 date: 2021-2-01 10:59:24.000000000 +08:00
 author: Shan J.
 excerpt: This week I witnessed some of the most volatile stonks on my first journey in the Dow.

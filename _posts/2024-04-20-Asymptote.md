@@ -3,6 +3,7 @@ title: Cast No Shadow
 subtitle: 没有阴影,只有骄傲
 author: "Shan J."
 header-img: "img/Gordan_hunt.jpg"
+hero_layout: split
 date: 2024-04-21 23:06:24.000000000 +08:00
 layout: post
 tags:
