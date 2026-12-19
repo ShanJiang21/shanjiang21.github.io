@@ -1,0 +1,26 @@
+{% assign status = site.data.status %}
+{% capture status_flower %}
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="holly" x2=".8" y2="1"><stop stop-color="#e6b47a"/><stop offset=".47" stop-color="#c96f50"/><stop offset="1" stop-color="#985449"/></linearGradient></defs>
+        <path fill="url(#holly)" d="M50 13C67-12 93 6 83 29C111 29 111 66 84 68C98 93 68 111 50 87C31 111 2 94 16 68C-11 66-11 30 17 29C6 6 34-12 50 13Z"/>
+        <path fill="var(--card-paper)" d="M50 27Q52 48 71 50Q52 52 50 73Q48 52 29 50Q48 48 50 27"/>
+      </svg>
+{% endcapture %}
+<div class="home-status">
+  {% if status.url %}<a class="winter-card status-link" href="{{ status.url | relative_url | escape }}">
+  {% else %}<div class="winter-card status-link">{% endif %}
+    <span class="winter-face">
+      <span>{{ status.title | escape }}<small>{{ status.text | escape }}</small></span>
+      {{ status_flower | replace: 'holly', 'star-glow' }}
+    </span>
+  {% if status.url %}</a>{% else %}</div>{% endif %}
+  <button hidden class="winter-card" type="button" aria-label="Merry Christmas, falling snow" aria-pressed="false">
+    <svg class="winter-trim" viewBox="40 0 246 54" aria-hidden="true">
+      <path fill="#fff" stroke="#dce5f2" d="M42 41q3-9 12-6 9-10 20-1 8-5 14 1 17-9 25 2 9-2 12 4H96q-4 11-7 0Zm112 0q6-9 16-6 8-8 16 0 15-8 21 2 6-1 10 4zm78 0q3-8 14-6 12-13 26 0 7-2 12 6Z"/>
+    </svg>
+    <span class="winter-face">
+      <span>Merry Christmas<small></small></span>
+      {{ status_flower }}
+    </span>
+  </button>
+</div>

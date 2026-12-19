@@ -1,5 +1,6 @@
 {% assign cover = '' %}
-{% if book.cover %}
+{% if book.cover == false %}
+{% elsif book.cover %}
   {% assign cover = book.cover %}
   {% unless cover contains '://' %}
     {% unless cover contains '/img/' %}{% assign cover = cover | prepend: '/img/reading/' %}{% endunless %}
@@ -11,7 +12,6 @@
   {% capture cover %}https://covers.openlibrary.org/b/olid/{{ book.olid }}-M.jpg?default=false{% endcapture %}
 {% endif %}
 <article class="volume"{% if book.favorite %} data-favorite{% endif %}{% if book.takeaway or book.notes_url or book.highlights.size > 0 %} data-notes{% endif %}>
-  <button type="button" class="book-toggle" aria-expanded="false" aria-label="{{ book.title | escape }}" hidden></button>
   <div class="binding" aria-hidden="true">
     <span>{{ book.title | escape }}</span>
     {% if cover != '' %}<img src="{{ cover | escape }}" alt="" {% unless book.status == 'reading' %}loading="lazy"{% endunless %} referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}

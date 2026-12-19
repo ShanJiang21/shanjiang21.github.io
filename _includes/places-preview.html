@@ -1,0 +1,178 @@
+<section id="places" hidden>
+  <h2 lang="en">How many roads…</h2>
+  <div class="map-modes">
+    <button type="button" aria-pressed="true"></button>
+    <button type="button" aria-pressed="false"></button>
+  </div>
+  <svg viewBox="0 0 720 248" aria-hidden="true">
+    <defs>
+      <pattern id="coast" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="currentColor"/></pattern>
+    </defs>
+    <g fill="url(#coast)" stroke="currentColor" stroke-width=".6" opacity=".42">
+      <path d="M5 35L40 25 62 36 84 20 139 14 152 22 201 8 233 26 267 22 302 39 276 44 254 39 246 64 238 73 228 46 203 64 201 78 189 94 180 79 164 94 174 104 181 124 171 140 148 147 146 159 132 172 119 160 124 186 110 171 103 151 85 139 66 177 52 158 43 133 23 126 5 99Z"/>
+      <path d="M198 108l14-8 9-18 3 9-8 18-19 6ZM173 163l9-13 3 23-8 9ZM98 184l32 17 18 17-25-5ZM137 194l19-15 8 18-15 11ZM183 226l24-13 25 7 10-13 13 27-68 5Z"/>
+      <path d="M380 39L412 18 456 31 491 17 522 25 550 9 579 29 613 18 604 38 632 44 652 73 680 70 659 91 638 95 624 111 607 124 601 146 592 132 570 134 559 153 586 179 578 186 541 159 514 136 498 99 470 74 452 53 433 51 408 61 422 43Z"/>
+      <path d="M581 188l25-12 35 14 26 24-16 26h-47l-18-22Z"/>
+    </g>
+    <text x="358" y="180" text-anchor="middle" fill="currentColor" opacity=".55" font-size="12" letter-spacing="4">PACIFIC</text>
+    <path class="journey" d="M150 122Q128 102 157 91C271 5 511 3 624 111C490 48 298 37 157 91Q176 93 173 122Q186 189 124 194"/>
+    <g class="pins"></g>
+  </svg>
+  <div class="visits" hidden>
+    <select aria-label="Destination">
+      {% for visit in site.data.map_visits %}
+        <option data-x="{{ visit.x }}" data-y="{{ visit.y }}" data-en="{{ visit.city | escape }}" data-zh="{{ visit.zh | escape }}" data-url="{{ visit.url | escape }}" data-caption="{{ visit.label | escape }}" data-caption-zh="{{ visit.label_zh | escape }}" data-date="{{ visit.date }}">{{ visit.city }}</option>
+      {% endfor %}
+    </select>
+    <span></span>
+    <a hidden></a>
+  </div>
+  <div class="years"></div>
+  <div class="place-story" aria-live="polite"></div>
+</section>
+<style>
+#places { margin:48px auto; max-width:740px; scroll-margin-top:30px; }
+#places h2 {
+  margin:0 0 clamp(16px,2vw,24px);
+  font:600 clamp(1.8rem,3.2vw,2.6rem)/1.08 var(--article-serif);
+  letter-spacing:-.035em;
+  text-align:center;
+  text-wrap:balance;
+}
+ .map-modes { display:flex; justify-content:center; gap:26px; }
+.map-modes button { color:var(--muted); background:none; border:0; padding:0; min-height:44px; font:500 .9rem var(--sans); cursor:pointer; }
+.map-modes button[aria-pressed=true] { color:var(--accent); text-decoration:underline; text-underline-offset:6px; }
+.visits:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.visits select { color:var(--ink); background:var(--bg); padding:8px; font:1.08rem var(--article-serif); border:0; max-width:100%; }
+.visits span { color:var(--muted); font-size:.82rem; }
+.visits a { margin-left:auto; color:var(--accent); }
+#places .pins .visited { fill:var(--accent); opacity:.6; stroke:none; cursor:pointer; }
+#places .years[hidden],#places[data-mode="travel"] .journey { display:none; }
+@media(max-width:540px) { .visits:not([hidden]) { display:grid; gap:0; } }
+#places svg { width:100%; display:block; color:var(--muted); }
+.journey { fill:none; stroke:var(--accent); stroke-width:1.6; stroke-dasharray:5 5; }
+.pins { fill:var(--ink); font:500 15px var(--sans); }
+.pins circle { fill:var(--accent); stroke:var(--bg); stroke-width:2; }
+.pins .halo { fill:none; stroke:var(--accent); transform-box:fill-box; transform-origin:center; }
+.years { display:flex; justify-content:space-between; }
+.years button { padding:0; min-height:44px; min-width:40px; background:none; border:0; color:var(--muted); font:clamp(.75rem,2vw,.9rem) monospace; cursor:pointer; }
+.years button:is(:hover,[aria-pressed=true]) { color:var(--accent); text-decoration:underline; text-underline-offset:6px; }
+.place-story { margin-top:16px; min-height:128px; }
+.place-story h3 { margin:0; font:500 1.35rem var(--article-serif); }
+.place-story p { margin-top:6px; color:var(--muted); }
+@media(max-width:600px) { .pins { font-size:21px; } }
+@media(prefers-reduced-motion:no-preference){
+  .halo { animation:breathe 2s ease-out infinite; }
+  @keyframes breathe { to { transform:scale(2); opacity:0; } }
+}
+</style>
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has('places')) return;
+  const pane = document.querySelector('#places');
+  pane.hidden = false;
+  document.querySelectorAll('.ab-history').forEach(el => el.style.display = 'none');
+  const stops = [[150,122,134,133,'Anhui','安徽'],[157,91,146,83,'Beijing','北京'],[624,111,636,117,'New York','纽约'],[173,122,189,134,'Shanghai','上海'],[124,194,110,201,'Singapore','新加坡']];
+  const years = pane.querySelector('.years');
+  const story = pane.querySelector('.place-story');
+  const pins = pane.querySelector('.pins');
+  const modes = pane.querySelectorAll('.map-modes button');
+  const visits = pane.querySelector('.visits');
+  const destination = visits.querySelector('select');
+  destination.onchange = () => select(current);
+  let travel = new URLSearchParams(location.search).get('places') === 'travel';
+  let current = 5;
+  modes.forEach((button,index)=>button.onclick=()=>{
+    travel = index === 1;
+    const url = new URL(location.href);
+    url.searchParams.set('places',travel ? 'travel' : 'life');
+    history.replaceState(history.state,'',url);
+    select(current);
+  });
+  function select(i) {
+    current = i;
+    const zh = document.documentElement.lang.startsWith('zh');
+    const rows = [...document.querySelectorAll('.ab-history[data-copy-lang="'+(zh?'zh':'en')+'"] article')].reverse();
+    pane.dataset.mode = travel ? 'travel' : 'life';
+    modes[0].textContent = zh ? '生活和工作过的城市' : 'Lived & worked';
+    modes[1].textContent = zh ? '旅行足迹' : 'Visited';
+    modes.forEach((button,index)=>button.setAttribute('aria-pressed',String(index === Number(travel))));
+    years.hidden = story.hidden = travel;
+    visits.hidden = !travel;
+    if (travel) {
+      pins.replaceChildren();
+      const options = [...destination.options];
+      destination.setAttribute('aria-label',zh ? '旅行地点' : 'Destination');
+      options.forEach((option,index) => {
+        const d = option.dataset;
+        option.textContent = zh ? d.zh : d.en;
+        const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        dot.setAttribute('class','visited');
+        dot.setAttribute('cx',d.x);
+        dot.setAttribute('cy',d.y);
+        dot.setAttribute('r',3.3);
+        dot.onclick = () => { destination.selectedIndex = index; select(current); };
+        pins.append(dot);
+      });
+      const selected = destination.selectedOptions[0];
+      const d = selected.dataset;
+      const x = Number(d.x), y = Number(d.y);
+      const marker = document.createElementNS('http://www.w3.org/2000/svg','g');
+      marker.setAttribute('transform','translate('+x+' '+y+')');
+      marker.setAttribute('pointer-events','none');
+      marker.innerHTML = '<circle class="halo" r="9"/><circle r="5"/><text/>';
+      const text = marker.querySelector('text');
+      text.textContent = selected.textContent;
+      text.setAttribute('x',x>360?-14:14);
+      text.setAttribute('y',y>200?-18:25);
+      text.setAttribute('text-anchor',x>360?'end':'start');
+      text.setAttribute('style','paint-order:stroke;stroke:var(--bg);stroke-width:4px');
+      pins.append(marker);
+      visits.querySelector('span').textContent = [d.date, options.length + (zh?' 个地点':' places')].filter(Boolean).join(' · ');
+      const link = visits.querySelector('a');
+      link.hidden = !d.url;
+      if (d.url) {
+        link.href = d.url;
+        link.textContent = (zh ? d.captionZh : d.caption) + ' ↗';
+      }
+      return;
+    }
+    years.lastChild.textContent = zh ? '现在' : 'Now';
+    [...years.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+    story.replaceChildren(rows[i].querySelector('div').cloneNode(true));
+    pins.innerHTML = stops.map(([x,y,tx,ty,en,cn],j)=>`
+      <g transform="translate(${x} ${y})">
+        ${Math.min(i,4)===j?'<circle class="halo" r="9"/>':''}
+        <circle r="5"/><text x="${tx-x}" y="${ty-y}" text-anchor="${tx<x?'end':'start'}">${zh?cn:en}</text>
+      </g>`).join('');
+  }
+  ['1996','2014','2018','2020','2022','Now'].forEach((label,i)=>{
+    const b=document.createElement('button');
+    b.textContent=label;
+    b.onclick=()=>select(i);
+    years.append(b);
+  });
+  pane.querySelector('svg').addEventListener('click',e=>{
+    if(travel)return;
+    const rect=e.currentTarget.getBoundingClientRect();
+    const x=(e.clientX-rect.left)*720/rect.width, y=(e.clientY-rect.top)*248/rect.height;
+    const j=stops.findIndex(([px,py])=>Math.hypot(px-x,py-y)<13);
+    if(j>=0)select(j===4?5:j);
+  });
+  let start;
+  pane.addEventListener('touchstart',e=>start=e.touches[0],{passive:true});
+  pane.addEventListener('touchend',e=>{
+    if(travel || !start)return;
+    const t=e.changedTouches[0], dx=t.clientX-start.clientX;
+    if(Math.abs(dx)>Math.max(45,Math.abs(t.clientY-start.clientY)*2))select(Math.max(0,Math.min(5,current+(dx<0?1:-1))));
+    start=null;
+  });
+  new MutationObserver(()=>select(current)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  select(current);
+  const line=pane.querySelector('.journey');
+  if(!travel && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const length=line.getTotalLength();
+    line.animate([{strokeDasharray:'0 '+length},{strokeDasharray:length+' '+length}],{duration:1800});
+  }
+})();
+</script>

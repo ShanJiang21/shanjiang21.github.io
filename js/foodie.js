@@ -120,5 +120,7 @@
     if (start != null && Math.abs(e.clientX - start) > 45) move(e.clientX < start ? 1 : -1);
     start = null;
   };
+  const requested = new URLSearchParams(location.search).get('country');
+  if (countries.has(requested)) country = requested;
   render(1);
 })();
