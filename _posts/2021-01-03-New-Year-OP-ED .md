@@ -3,6 +3,7 @@ layout: post
 title: 2021 New Year OP-ED
 subtitle: 学着勇敢
 header-img: "img/ny_2021.jpg"
+hero_layout: stacked
 date: 2021-1-03 11:49:24.000000000 +09:00
 author: Shan J.
 ---

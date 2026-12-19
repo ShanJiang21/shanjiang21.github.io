@@ -3,6 +3,7 @@ title: Contemplations on The Burnout Society
 subtitle: 一名大厂女工的自我反省--读完《倦怠社会》之后
 author: "Shan J."
 header-img: "img/burn.png"
+hero_layout: stacked
 date: 2023-09-24 17:46:24.000000000 +08:00
 layout: post
 tags:

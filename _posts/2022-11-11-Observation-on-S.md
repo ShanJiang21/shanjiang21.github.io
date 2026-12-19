@@ -3,6 +3,7 @@ title: 步入衰退公司的人类学观察
 subtitle: Facing recession like an anthropologist
 author: "Shan J."
 header-img: "img/post_street4_2020_view2.jpg"
+hero_layout: stacked
 date: 2022-11-11 22:46:24.000000000 +08:00
 layout: post
 tags:

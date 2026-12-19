@@ -3,6 +3,7 @@ title: When I Win the Lottery
 subtitle: 无论去与住，俱是梦中人
 author: "Shan J."
 header-img: "img/better-you.png"
+hero_layout: stacked
 date: 2024-01-07 16:46:24.000000000 +08:00
 layout: post
 tags:

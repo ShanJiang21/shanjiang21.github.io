@@ -4,6 +4,7 @@ title: Seeing the unseeable
 date: 2019-04-10 21:32:24.000000000 +09:00
 author: Shan J.
 header-img: "img/post_blackhole.jpg"
+hero_layout: stacked
 ---
 
 ## The first blackhole picture captured

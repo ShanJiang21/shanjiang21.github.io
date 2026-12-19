@@ -3,6 +3,7 @@ title: Trees need sunlight
 subtitle: 我们都是树，都要找到自己需要的土
 author: "Shan J."
 header-img: "img/window_dwarf.jpeg"
+hero_layout: stacked
 date: 2021-12-26 12:10:24.000000000 +08:00
 layout: post
 categories:

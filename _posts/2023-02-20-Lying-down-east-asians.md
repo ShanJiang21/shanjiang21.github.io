@@ -3,6 +3,7 @@ title: 拒绝年龄歧视
 subtitle: Say your age, f**k age crisis
 author: "Shan J."
 header-img: "img/home.jpg"
+hero_layout: stacked
 date: 2023-02-20 21:46:24.000000000 +08:00
 layout: post
 tags:

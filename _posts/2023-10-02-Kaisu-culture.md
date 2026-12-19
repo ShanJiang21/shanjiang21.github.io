@@ -3,6 +3,7 @@ title: Mr. Kiasu in Singapore
 subtitle: 新加坡人的怕输文化
 author: "Shan J."
 header-img: "img/eyes.png"
+hero_layout: stacked
 date: 2023-10-02 16:46:24.000000000 +08:00
 layout: post
 tags:

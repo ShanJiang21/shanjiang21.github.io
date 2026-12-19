@@ -3,6 +3,7 @@ title: Prick ByteDance and Covid Bubble
 subtitle: 不要被你们发明变成电脑儿童
 author: "Shan J."
 header-img: "img/supertree.jpeg"
+hero_layout: stacked
 date: 2022-02-13 11:37:24.000000000 +08:00
 layout: post
 categories:

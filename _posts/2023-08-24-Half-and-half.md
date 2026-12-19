@@ -3,6 +3,7 @@ title: Auld Lang Syne
 subtitle: 只能顺着浪潮，沉默不语
 author: "Shan J."
 header-img: "img/wild_geese.png"
+hero_layout: stacked
 date: 2023-08-24 23:46:24.000000000 +08:00
 layout: post
 tags:
