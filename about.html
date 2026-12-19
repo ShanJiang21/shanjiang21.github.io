@@ -20,7 +20,7 @@ multilingual: true
   .ab-wrap {
     max-width: 900px;
     margin: 0 auto;
-    padding: 4.5rem 1.5rem 1.25rem;
+    padding: var(--page-top) var(--gutter) 1.25rem;
     color: var(--ab-ink);
     font-family: var(--sans);
   }
@@ -51,7 +51,8 @@ multilingual: true
   }
   .ab-head__photo:hover { filter: grayscale(0) contrast(1); transform: translateY(-2px); }
   .ab-head__kicker {
-    grid-column: 2;
+    grid-area: 1 / 2;
+    padding-right: 90px;
     font-family: var(--sans);
     font-size: 0.74rem;
     letter-spacing: 0.14em;
@@ -89,7 +90,10 @@ multilingual: true
     background: transparent;
     border-radius: 0;
     padding: 0;
-    margin: 0 0 1rem 194px;
+    grid-area: 1 / 2;
+    justify-self: end;
+    align-self: start;
+    margin: 0;
     border: 0;
     position: relative;
   }
@@ -139,7 +143,7 @@ multilingual: true
     font-family: 'EB Garamond', 'Songti SC', 'STSong', 'PingFang SC', 'Noto Serif SC', Georgia, serif;
     font-size: 1.08rem;          /* ≈ 13pt */
     line-height: 1.7;
-    color: #2a2a2a;
+    color: var(--ink);
   }
   .post-container ul, .post-container ol { padding-left: 1.4em; }
   .post-container blockquote {
@@ -150,7 +154,7 @@ multilingual: true
     padding: 0.9em 1.1em;
     margin: 1.5em 0;
     background: color-mix(in srgb, var(--ab-blue) 7%, transparent);
-    color: #444;
+    color: var(--ink);
   }
 
   /* Quiet editorial pull quote. */
@@ -172,7 +176,7 @@ multilingual: true
     font-weight: 450;
     font-size: 1.15rem;
     line-height: 1.65;
-    color: #1a1a1a;
+    color: var(--ink);
     margin: 0 0 .8rem;
     padding: 0;
   }
@@ -207,13 +211,14 @@ multilingual: true
   }
   .post-container blockquote.ab-pull .ab-pull__rule { display: none; }
   @media (max-width: 640px) {
-    .ab-wrap { padding: 3rem 1.25rem 1.25rem; }
+
     .ab-head { grid-template-columns: 1fr; gap: 0; margin-bottom: 1.25rem; }
     .ab-head picture { grid-column: 1; grid-row: 1; }
     .ab-head__photo { width: 112px; height: 136px; margin-bottom: 1.5rem; border-radius: 14px; }
     .ab-head__kicker, .ab-head__name, .ab-head__lede { grid-column: 1; }
     .ab-head__name { font-size: 3rem; }
-    .ab-tabs { margin: 0 0 .875rem; }
+    .ab-tabs { grid-area: 1 / 1; }
+    .ab-head__kicker { grid-row: 2; padding-right: 0; }
     .post-container { width: 100%; margin-left: 0; }
     .post-container blockquote.ab-pull { padding-left: 1rem; }
     .post-container blockquote.ab-pull > .ab-pull__body { font-size: 1.05rem; }
@@ -247,7 +252,7 @@ multilingual: true
     font-family: 'EB Garamond', 'Songti SC', 'STSong', 'Cambria', Georgia, serif;
     font-size: 1.1rem;
     line-height: 1.85;
-    color: #3a3a3a;
+    color: var(--ink);
     background: transparent;
     padding: 0;
     white-space: pre-wrap;
@@ -266,7 +271,7 @@ multilingual: true
     border-radius: 4px;
     background: var(--bg);
   }
-  .post-container details.ab-archive[open] { background: #fff; }
+  .post-container details.ab-archive[open] { background: var(--surface); }
   .post-container details.ab-archive > summary {
     cursor: pointer;
     list-style: none;
@@ -329,32 +334,29 @@ multilingual: true
       <source type="image/webp" srcset="{{ site.baseurl }}/img/generated/640/avatar.jpg.webp 640w">
       <img class="ab-head__photo" src="{{ site.baseurl }}/img/avatar.jpg" alt="Shan" width="514" height="640" decoding="async">
     </picture>
-    <p class="ab-head__kicker"><span class="ab-lang-copy" data-copy-lang="zh">关于作者</span><span class="ab-lang-copy" data-copy-lang="en" hidden>About the writer</span></p>
+    <p class="ab-head__kicker"><span class="ab-lang-copy" data-copy-lang="zh" hidden>关于作者</span><span class="ab-lang-copy" data-copy-lang="en">About me</span></p>
+    <div class="ab-tabs" role="group" aria-label="Language">
+      <button type="button" class="ab-tab is-active" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" class="ab-tab" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+    </div>
     <h1 class="ab-head__name">Shan Jiang</h1>
     <p class="ab-head__lede">
-      <span class="ab-lang-copy" data-copy-lang="zh">新手<em>妈妈</em>，重新开始跑步的人，女儿，也是一个依然会认真对待每一句话的挑剔读者。</span>
-      <span class="ab-lang-copy" data-copy-lang="en" hidden>A new <em>mother</em>, a returning <em>runner</em>, a daughter, and a demanding reader who still cares about every sentence.</span>
+      <span class="ab-lang-copy" data-copy-lang="zh" hidden>新手<em>妈妈</em>，重新开始跑步的人，女儿，也是一个依然会认真对待每一句话的挑剔读者。</span>
+      <span class="ab-lang-copy" data-copy-lang="en">A new <em>mother</em>, a returning <em>runner</em>, a daughter, and a demanding reader who still cares about every sentence.</span>
     </p>
   </header>
 
-  <div>
-    <div class="ab-tabs" role="tablist" aria-label="Language">
-      <button type="button" class="ab-tab is-active" data-lang="zh" role="tab" aria-selected="true">中文</button>
-      <button type="button" class="ab-tab" data-lang="en" role="tab" aria-selected="false">EN</button>
-    </div>
-  </div>
-
   {% capture about_zh %}{% include about/zh.md %}{% endcapture %}
-  <div class="post-container zh active">
+  <div class="post-container zh" hidden>
     {{ about_zh | markdownify }}
   </div>
 
   {% capture about_en %}{% include about/en.md %}{% endcapture %}
-  <div class="post-container en">
+  <div class="post-container en active">
     {{ about_en | markdownify }}
   </div>
 
-  <section class="ab-history ab-lang-copy" data-copy-lang="zh" aria-labelledby="timeline-zh">
+  <section class="ab-history ab-lang-copy" data-copy-lang="zh" hidden aria-labelledby="timeline-zh">
     <header class="home-section__head">
       <div>
         <h2 class="section-title" id="timeline-zh">现在与过去。</h2>
@@ -406,7 +408,7 @@ multilingual: true
     </div>
   </section>
 
-  <section class="ab-history ab-lang-copy" data-copy-lang="en" hidden aria-labelledby="timeline-title">
+  <section class="ab-history ab-lang-copy" data-copy-lang="en" aria-labelledby="timeline-title">
     <header class="home-section__head">
       <div>
         <h2 class="section-title" id="timeline-title">Now and then.</h2>
@@ -457,6 +459,7 @@ multilingual: true
       </article>
     </div>
   </section>
+  {% include places-preview.html %}
 
 </div>
 
@@ -470,34 +473,29 @@ multilingual: true
 
     function show(lang) {
       var isEn = lang === 'en';
-      zhPane.style.display = isEn ? 'none' : 'block';
-      enPane.style.display = isEn ? 'block' : 'none';
+      zhPane.hidden = isEn;
+      enPane.hidden = !isEn;
       zhPane.classList.toggle('active', !isEn);
       enPane.classList.toggle('active', isEn);
       tabs.forEach(function(t){
         var on = t.dataset.lang === lang;
         t.classList.toggle('is-active', on);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       copies.forEach(function(copy){ copy.hidden = copy.dataset.copyLang !== lang; });
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      try {
-        var p = new URLSearchParams(location.search);
-        p.set('lang', lang);
-        history.replaceState(null, '', '?' + p.toString() + location.hash);
-        localStorage.setItem('shan-language', lang);
-      } catch(e){}
     }
 
     tabs.forEach(function(t){
-      t.addEventListener('click', function(){ show(t.dataset.lang); });
+      t.addEventListener('click', function(){
+        show(t.dataset.lang);
+        var url = new URL(location.href);
+        if (t.dataset.lang === 'zh') url.searchParams.set('lang', 'zh');
+        else url.searchParams.delete('lang');
+        history.replaceState(history.state, '', url);
+      });
     });
 
-    // Initial state from URL or default zh
-    var initial = (new URLSearchParams(location.search).get('lang'));
-    if (!initial) { try { initial = localStorage.getItem('shan-language'); } catch(e){} }
-    if (!initial) initial = 'zh';
-    if (initial !== 'zh' && initial !== 'en') initial = 'zh';
-    show(initial);
+    show(new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en');
   })();
 </script>

@@ -9,6 +9,8 @@
 #   cover    — path under img/reading/  (e.g. "stoner.jpg"). If absent,
 #              the page falls back to isbn/olid (Open Library covers API),
 #              then a typographic placeholder card.
+#              Set cover: false to keep that placeholder when the fetched
+#              thumbnail is too blurry to read as a book.
 #   isbn     — ISBN-13 or ISBN-10. Cover auto-fetched from
 #              https://covers.openlibrary.org/b/isbn/<isbn>-L.jpg
 #   olid     — Open Library edition ID (e.g. "OL27448W"). Same fallback.
@@ -34,6 +36,7 @@
   summary: William Stoner leaves his family’s farm to study agriculture in Missouri. A literature class changes the course of his life, leading him into teaching, a difficult marriage and a bitter dispute over what he owes his students.
   author: "John Williams"
   isbn: "9781590171998"
+  cover: false
   year: 2026
   status: reading
   takeaway: "A quiet life can still be a complete one."
@@ -88,6 +91,7 @@
   summary: 齐邦媛从父辈在东北的往事写起，沿着战时求学的足迹一路写到台湾。巨流河与哑口海之间，串起了她一生牵挂的亲友、师长和文学。
   author: "齐邦媛"
   isbn: "9787108043467"
+  cover: false
   year: 2025
 
 - title: "大江大海1949"
@@ -117,6 +121,7 @@
   summary: With five daughters and an estate destined for a male cousin, Mrs Bennet is determined to arrange good marriages. Elizabeth’s encounters with Mr Darcy put her confidence in her own judgement to the test.
   author: "Jane Austen"
   isbn: "9780141439518"
+  cover: false
   year: 2023
   rating: 4
   takeaway: "A witty, insightful commentary on 19th-century English society."

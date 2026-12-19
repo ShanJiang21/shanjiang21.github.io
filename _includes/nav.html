@@ -1,8 +1,38 @@
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-brand" href="{{ site.baseurl }}/" aria-label="Shan — home">
+      <svg class="brand-hat" viewBox="0 0 70 54" aria-hidden="true">
+      <defs>
+        <linearGradient id="velvet" x2=".3" y2="1"><stop stop-color="#ff8974"/><stop offset=".5" stop-color="#e54440"/><stop offset="1" stop-color="#9e212d"/></linearGradient>
+        <radialGradient id="fleece" cx=".4" cy=".3" r=".7"><stop stop-color="white"/><stop offset=".7" stop-color="#fffaf5"/><stop offset="1" stop-color="#d6dfef"/></radialGradient>
+        <filter id="fluff" x="-25%" y="-35%" width="150%" height="170%">
+          <feTurbulence baseFrequency=".65" numOctaves="3" result="fibres"/>
+          <feDisplacementMap in="SourceGraphic" in2="fibres" scale="3"/>
+        </filter>
+      </defs>
+      <g class="santa-bounce">
+        <g class="santa-tip">
+          <path fill="url(#velvet)" d="M6 32C4 4 28-6 50 20L59 32 19 45Q16 30 21 19Q14 20 12 33Z"/>
+          <path fill="none" stroke="#ffad94" stroke-width="2" stroke-linecap="round" d="M12 19Q18 4 33 11"/>
+          <path fill="#a82132" d="M19 40Q16 30 22 18Q20 28 32 34Z"/>
+          <g class="santa-pom" filter="url(#fluff)">
+            <circle cx="9" cy="34" r="9" fill="url(#fleece)"/>
+            <path d="M3 33q1-6 7-5" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+        <g transform="rotate(-22 37 37)" filter="url(#fluff)">
+          <path fill="url(#fleece)" d="M12 38Q9 29 18 29Q21 25 27 28Q32 24 38 27Q43 24 49 27Q56 25 59 29Q68 30 65 39Q65 46 57 45Q51 49 46 46Q41 49 35 47Q29 50 24 47Q15 50 12 43Z"/>
+          <path d="M17 35Q20 31 25 33Q30 29 35 32M44 31Q49 29 53 32" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
       <span>Shan</span><span class="site-brand__dot" aria-hidden="true">.</span>
     </a>
+    <button class="snow-toggle" type="button" hidden aria-label="Falling snow" aria-pressed="false">
+      <svg aria-hidden="true" width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        {% for arm in (1..6) %}<path transform="rotate({{ arm | times: 60 }})" d="M0 0V-10M-3-7l3 3 3-3"/>{% endfor %}
+      </svg>
+    </button>
     <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-navigation">
       <span class="sr-only">Toggle navigation</span>
       <span></span><span></span>
@@ -21,6 +51,14 @@
         <span class="site-nav__icon site-nav__icon--about" aria-hidden="true"></span><span>About</span>
       </a>
     </nav>
+    <button type="button" class="theme-toggle">
+      <span class="sr-only theme-moon">Switch to dark mode</span>
+      <span class="sr-only theme-sun">Switch to light mode</span>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="theme-moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>
+        <g class="theme-sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      </svg>
+    </button>
   </div>
 </header>
 <script>

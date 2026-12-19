@@ -11,16 +11,6 @@
   const [prev, next] = controls.querySelectorAll('button');
   let index = 0;
   const buttons = books.map((book,i) => {
-    const toggle = book.querySelector('.book-toggle');
-    const details = book.querySelector('.book-details');
-    details.id = 'book-details-' + i;
-    details.hidden = true;
-    toggle.hidden = false;
-    toggle.setAttribute('aria-controls', details.id);
-    toggle.onclick = () => {
-      details.hidden = !details.hidden;
-      toggle.setAttribute('aria-expanded', String(!details.hidden));
-    };
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'case-book';
