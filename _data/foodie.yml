@@ -27,3 +27,151 @@
     - source: "IMG_0032.JPG"
       matches: "IMG_0033.JPG"
       action: "kept outside the public set"
+
+- title: "Garlic lobster in Qingyang"
+  date: "2026-10-01"
+  time: "18:51"
+  place: "Qingyang, Anhui"
+  cuisine: "Chinese"
+  slug: "garlic-lobster-2026-10-01"
+  cover: "001"
+  note: "A lobster split and covered in garlic and chili, set on a round table at home."
+  labels:
+    - dinner
+    - Chinese
+    - seafood
+  photos:
+    - id: "001"
+      label: "Garlic lobster"
+      source: "IMG_0086.HEIC"
+      taken_at: "2026-10-01T18:51:20+08:00"
+      location: "Qingyang, Anhui"
+
+- title: "A Japanese hambagu plate"
+  date: "2026-11-07"
+  time: "19:02"
+  place: "Not recorded"
+  cuisine: "Japanese"
+  slug: "hambagu-2026-11-07"
+  cover: "001"
+  note: "Hambagu in brown sauce, a swirl of egg, lotus root, corn, broccoli, and tomatoes. The photo does not say where."
+  labels:
+    - dinner
+    - Japanese
+    - meat
+  photos:
+    - id: "001"
+      label: "Hambagu plate"
+      source: "IMG_0445.JPG"
+      taken_at: "2026-11-07T19:02:01+08:00"
+      location: "Not recorded"
+
+- title: "Fried rice"
+  date: "2026-11-08"
+  time: "21:26"
+  place: "Not recorded"
+  cuisine: "Chinese"
+  slug: "fried-rice-2026-11-08"
+  cover: "001"
+  note: "Fried rice with ham, egg, and sausage. The photo does not say where."
+  labels:
+    - dinner
+    - Chinese
+    - rice
+  photos:
+    - id: "001"
+      label: "Fried rice"
+      source: "IMG_0462.JPG"
+      taken_at: "2026-11-08T21:26:43+08:00"
+      location: "Not recorded"
+
+- title: "Braised beef in Chiang Mai"
+  date: "2026-11-11"
+  time: "18:32"
+  place: "Chiang Mai"
+  cuisine: "Chinese"
+  slug: "chiang-mai-beef-2026-11-11"
+  cover: "001"
+  note: "Braised beef with pickled greens, yu choy, and four jammy eggs."
+  labels:
+    - dinner
+    - Chinese
+    - beef
+  photos:
+    - id: "001"
+      label: "Braised beef"
+      source: "IMG_0525.HEIC"
+      taken_at: "2026-11-11T18:32:44+08:00"
+      location: "Chang Khlan, Chiang Mai"
+
+- title: "A dessert plate outside Chiang Mai"
+  date: "2026-11-12"
+  time: "20:39"
+  place: "Doi Saket, Chiang Mai"
+  cuisine: "Thai"
+  slug: "chiang-mai-dessert-2026-11-12"
+  cover: "001"
+  note: "Dragon fruit, papaya, pineapple, and two flower-shaped sweets on a banana leaf."
+  labels:
+    - dessert
+    - Thai
+    - fruit
+  photos:
+    - id: "001"
+      label: "Dessert plate"
+      source: "IMG_0578.HEIC"
+      taken_at: "2026-11-12T20:39:01+08:00"
+      location: "Doi Saket, Chiang Mai"
+
+- title: "A fruit cup at Ngee Ann City"
+  date: "2026-11-28"
+  time: "17:14"
+  place: "Orchard, Singapore"
+  cuisine: "Fruit"
+  slug: "orchard-fruit-2026-11-28"
+  cover: "001"
+  note: "Banana, mango, grapes, blueberry, goji, and chia, held in a cup."
+  labels:
+    - snack
+    - fruit
+  photos:
+    - id: "001"
+      label: "Fruit cup"
+      source: "IMG_0703.HEIC"
+      taken_at: "2026-11-28T17:14:10+08:00"
+      location: "Ngee Ann City, Singapore"
+
+- title: "Three small desserts on Amoy Street"
+  date: "2026-11-29"
+  time: "15:07"
+  place: "Amoy Street, Singapore"
+  cuisine: "Dessert"
+  slug: "amoy-dessert-2026-11-29"
+  cover: "001"
+  note: "Coconut balls, a glazed fruit with flowers, and a custard on a black stone table."
+  labels:
+    - dessert
+  photos:
+    - id: "001"
+      label: "Three desserts"
+      source: "IMG_0706.HEIC"
+      taken_at: "2026-11-29T15:07:46+08:00"
+      location: "Amoy Street, Singapore"
+
+- title: "A New Zealand steak in Tampines"
+  date: "2026-12-04"
+  time: "19:56"
+  place: "Tampines, Singapore"
+  cuisine: "Steak"
+  slug: "tampines-steak-2026-12-04"
+  cover: "001"
+  note: "A grilled steak with a New Zealand flag, fries, and brussels sprouts."
+  labels:
+    - dinner
+    - steak
+  photos:
+    - id: "001"
+      label: "Steak and fries"
+      source: "IMG_0728.HEIC"
+      taken_at: "2026-12-04T19:56:20+08:00"
+      location: "Tampines, Singapore"
