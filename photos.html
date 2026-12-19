@@ -6,29 +6,8 @@ permalink: /photos/
 ---
 
 <style>
-  .photos-hub {
-    max-width: var(--wide);
-    margin: 0 auto;
-    padding: 76px 28px 40px;
-  }
-  .photos-hub__header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 330px;
-    align-items: end;
-    gap: 70px;
-    padding: 34px 0 74px;
-  }
-  .photos-hub .display { font-size: clamp(2.35rem, 4.6vw, 3.5rem); }
-  .photos-hub__intro {
-    margin: 26px 0 0;
-    max-width: 610px;
-  }
-  .photos-hub__note {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.65;
-  }
+  .photos-hub { padding-bottom:40px; }
+  .photos-hub .food-heading { margin-bottom:32px; }
   .photo-paths {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -109,21 +88,16 @@ permalink: /photos/
   .photo-path[href] { transition: transform 0.22s ease; }
   .photo-path[href]:hover { transform: translateY(-3px); }
   @media (max-width: 760px) {
-    .photos-hub { padding: 38px 20px 20px; }
-    .photos-hub__header { grid-template-columns: 1fr; gap: 22px; padding: 24px 0 48px; }
+    .photos-hub .food-heading { flex-direction:column; margin-bottom:22px; }
     .photo-paths { grid-template-columns: 1fr; }
     .photo-path { min-height: 340px; }
   }
 </style>
 
 <div class="photos-hub">
-  <header class="photos-hub__header">
-    <div>
-      <p class="eyebrow">Photos</p>
-      <h1 class="display">Three ways<br>to remember.</h1>
-      <p class="lede photos-hub__intro">Travel holds the distance. Foodie remembers the table. Growing up keeps the ordinary days close.</p>
-    </div>
-    <p class="photos-hub__note">Three archives for three different rhythms of memory.</p>
+  <header class="food-heading">
+    <h1>Photos</h1>
+    <p>Three ways to remember.</p>
   </header>
 
   <section class="photo-paths" aria-label="Photo archives">

@@ -17,8 +17,8 @@ permalink: /travel/
 {%- endfor -%}
 
 <style>
-  .travel { max-width: var(--wide); margin: 0 auto; padding: 78px 28px 30px; }
-  .travel-header { display: grid; grid-template-columns: minmax(0,1fr) 280px; align-items: end; gap: 70px; padding: 34px 0 82px; }
+  .travel { padding-bottom:30px; }
+  .travel-header { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 70px; padding: 0 0 48px; align-items:start; }
   .travel-header__intro { max-width: 590px; margin: 26px 0 0; }
   .travel-header__aside { display: grid; gap: 26px; align-items: end; }
   .travel-header__art { width: 178px; margin: 0 12px 0 auto; }
@@ -67,8 +67,8 @@ permalink: /travel/
   .travel-lightbox__close { position: fixed; top: 18px; right: 20px; z-index: 2; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(0,0,0,.3); color: #fff; cursor: pointer; }
   .is-filtered { display: none; }
   @media (max-width:760px) {
-    .travel { padding: 38px 20px 10px; }
-    .travel-header { grid-template-columns: 1fr; gap: 36px; padding: 24px 0 54px; }
+    .travel { padding-bottom:10px; }
+    .travel-header { grid-template-columns: 1fr; gap: 36px; padding: 0 0 36px; }
     .travel-header__aside { grid-template-columns: minmax(0,178px) minmax(0,260px); align-items: end; gap: 28px; }
     .travel-header__art { width: 100%; margin: 0; }
     .travel-ledger { max-width: 260px; }

@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="{% if page.lang %}{{ page.lang }}{% else %}en{% endif %}">
 {% include head.html %}
-<body class="page-{{ page.layout | default: 'default' }}">
+<body class="{% if page.url == '/' %}is-home {% endif %}page-{{ page.layout | default: 'default' }}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   {% include nav.html %}
   <main id="main-content">
     {{ content }}
   </main>
   {% include footer.html %}
+  <script defer src="{{ '/js/christmas.js' | relative_url }}?v=6"></script>
 </body>
 </html>
