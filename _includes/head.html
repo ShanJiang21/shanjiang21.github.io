@@ -1,8 +1,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f6">
+  <script>
+    (() => {
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      let choice;
+      try { choice = localStorage.getItem('shan-theme'); } catch {}
+      function apply() {
+        const dark = choice ? choice === 'dark' : system.matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#211f1d' : '#faf9f6';
+      }
+      apply();
+      system.addEventListener('change', apply);
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.querySelector('.theme-toggle');
+        if (!toggle) return;
+        toggle.addEventListener('click', () => {
+          choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          apply();
+          try { localStorage.setItem('shan-theme', choice); } catch {}
+        });
+      });
+    })();
+  </script>
   <meta name="description" content="{% if page.description %}{{ page.description | strip_html | escape }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 | escape }}{% else %}{{ site.description | escape }}{% endif %}">
   <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
@@ -20,6 +43,6 @@
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url }}">
   <meta property="og:image" content="{% if page.header-img and page.header-img != 'img/' %}{{ page.header-img | absolute_url }}{% else %}{{ site.sidebar-avatar | absolute_url }}{% endif %}">
-  <link rel="stylesheet" href="{{ site.baseurl }}/css/site.css?v=20261219k">
+  <link rel="stylesheet" href="{{ site.baseurl }}/css/site.css?v=20261219u">
   <script defer src="{{ site.baseurl }}/js/site-motion.js?v=20261023d"></script>
 </head>
